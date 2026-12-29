@@ -5,19 +5,19 @@ Bài thuyết trình web tương tác (11 slide, chuẩn 16:9, single-file HTML/
 ## Mở xem trực tiếp (GitHub Pages)
 👉 **https://buinhatcuong.github.io/giu-lua-tinh-ban/**
 
-## Điểm nổi bật & hiệu ứng điện ảnh Toán học
-- **Bảng màu tươi sáng đậm chất Toán học:** Kết hợp **giấy ô li milimet xanh trời** (slide sáng), **bản vẽ Blueprint xanh cô-ban – teal** (slide điểm nhấn), điểm xuyết **đỏ san hô, vàng nắng và xanh ngọc**.
-- **Thanh timeline cố định & ngôi sao lướt sáng:** Thanh tiến trình `MỞ MÀN → BỐI CẢNH → … → ĐẠI THẮNG → QUIZ → KẾT` ở cạnh dưới với ngôi sao vàng trượt mượt tới từng mốc (bấm trực tiếp để nhảy slide).
-- **Chuyển cảnh morph-zoom điện ảnh:** Phóng/thu nhẹ, lướt chéo, mờ nét dần kèm tia sáng iris vàng – xanh dịu mắt.
-- **Đóng dấu `Stamp Slam` rung nhẹ khung hình:** Các dấu `ĐÃ CHỐT SỐ`, `MAX ?`, `ĐÃ XÁC ĐỊNH ĐỈNH`, `TOÀN THẮNG`, `TỐI ƯU 100%`, `XUẤT SẮC` dập xuống sắc nét.
-- **Dải cuộn công thức (Slide 1):** Cuộn liên tục các mốc công thức & tọa độ cùng thẻ ảnh hồ sơ ghim đinh tán đỏ, băng dính vàng và kẹp giấy.
-- **Hạt hình học phát sáng (Canvas) & vòng đo góc (Slide 9):** Các hạt `+`, `○`, chấm vàng/xanh bay nhẹ trên nền Blueprint và vòng compa – thước đo góc xoay chậm quanh ngôi sao `B(4; 3)`.
-- **Bản đồ miền nghiệm vẽ tuyến động (Slide 6):** Hiệu ứng tự vẽ các đường biên `d₁`, `d₂`, vòng radar pulse ở đỉnh tối ưu `B(4; 3)` và nút trình diễn từng bước `1 → 4`.
-- **Slide 4:** Nút chuyển đổi giữa dạng gốc (`15x + 10y ≤ 90`) và rút gọn (`3x + 2y ≤ 18`).
-- **Slide 7 (Bàn tác chiến tương tác):** Chạm/kéo điểm `(x; y)`, kéo thanh trượt quét đường mục tiêu `2x + 3y = k` và nút **Quét tự động**.
-- **Slide 10 (Thử thách chiến thuật):** 2 câu trắc nghiệm tương tác kèm phản hồi và hiệu ứng tia sáng khi trả lời đúng.
+## Hiệu ứng tự động & tối ưu hóa 60fps
+- **Tự động trình diễn trong từng slide (không cần bấm nút):**
+  - **Slide 4:** Tự hiện dạng gốc (`15x + 10y ≤ 90`) rồi tự rút gọn có hiệu ứng nhấn sáng sang `3x + 2y ≤ 18`.
+  - **Slide 6:** Tự dựng lần lượt từng bước `d₁` → `d₂` → tô `MIỀN NGHIỆM OABC` → bật 4 đỉnh & radar `B(4; 3)`.
+  - **Slide 7:** Tự quét mượt đường mục tiêu `2x + 3y = k` (`0 → 17` bằng `requestAnimationFrame`) rồi chốt đỉnh `B(4; 3)` kèm tia sáng vàng.
+  - **Slide 8:** Tự chạy đèn spotlight lần lượt qua 4 đỉnh `O → A → C → B(4; 3)`.
+  - **Slide 9:** Vòng thước đo góc xoay chậm quanh ngôi sao `B(4; 3)` + vòng tia sáng vàng tỏa ra.
+  - *(Chạm bất kỳ nút, thanh trượt hay kéo điểm nào sẽ nhường quyền điều khiển ngay lập tức cho người thuyết trình.)*
+- **Chế độ tự động chuyển cả bài (`▶` trên góc phải hoặc phím `A`):** Tự chuyển slide theo thời lượng riêng cho từng slide, kèm thanh đếm ngược vàng mượt ở cạnh trên timeline. Tự dừng khi người thuyết trình thao tác.
+- **Tối ưu hiệu năng GPU:** Bỏ `filter: blur` trên slide 1920×1080, chỉ bật `will-change` khi đang chuyển cảnh, `contain: layout style paint` cho từng slide, tự tạm dừng animation ngoài màn hình, canvas hạt `+`/`○` tự **ngủ** trên slide sáng khi không có tia sáng, timeline chạy bằng `transform: scaleX / translate3d` thay cho `width/left`.
 
 ## Phím tắt khi thuyết trình
-- `→` / `↓` / `Space`: Slide tiếp · `←` / `↑`: Slide trước · `Home` / `End`: Đầu / Cuối · `F`: Toàn màn hình
+- `→` / `↓` / `Space`: Slide tiếp · `←` / `↑`: Slide trước · `Home` / `End`: Đầu / Cuối
+- `A`: Bật/tắt tự động chuyển slide · `F`: Toàn màn hình
 - `E` (hoặc rê góc trên trái): Sửa chữ trực tiếp (tự lưu `localStorage`)
-- Thêm `?slide=9` hoặc `#slide=9` ở cuối URL để mở thẳng slide bất kỳ.
+- Thêm `?slide=6` hoặc `#slide=6` ở cuối URL để mở thẳng slide bất kỳ.
