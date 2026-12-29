@@ -5,17 +5,25 @@ Bài thuyết trình web tương tác (11 slide, chuẩn 16:9, single-file HTML/
 ## Mở xem trực tiếp (GitHub Pages)
 👉 **https://buinhatcuong.github.io/giu-lua-tinh-ban/**
 
-## Điều khiển hiệu ứng, meme & âm thanh vui nhộn
-- **Âm thanh tích hợp sẵn (`🔊` / phím `S`):** Bộ tổng hợp âm thanh Web Audio API (100% offline, không phụ thuộc link ngoài) gồm tiếng chuyển slide, vẽ đường, chia phương trình `÷ 5`, đếm nốt nhạc tăng dần Slide 8, chuông đúng (`ding`), kèn chiến thắng (`fanfare`), kèn buồn (`womp`) khi Quiz sai, còi báo động (`honk`) khi kéo vượt miền nghiệm, tiếng **boing / boom** khi meme bật lên và tiếng **vỗ tay** kết bài!
-- **Slide 4 (Phương trình tự chạy `÷ 5`):** Khi vào slide, **`15x + 10y ≤ 90`** tự động hiện nhãn **`÷ 5`** lấp lánh, biến đổi sang **`3x + 2y ≤ 18`** rồi tự bật meme ***“Ngỡ ngàng, ngơ ngác!”*** ở góc trống — **không hề che mất phương trình!** Bấm `⇄` để xem lại.
-- **Slide 6 (Bản đồ OABC):** Bấm **`▶ VẼ TỪNG BƯỚC`** (`d₁ → d₂ → miền OABC → 4 đỉnh` kèm tiếng vẽ bút + chuông); vừa xong đủ 4 đỉnh thì bật sticker ***“Nghi B(4; 3) max lắm nha!”*** bên cạnh đồ thị.
-- **Slide 7 (Bàn tác chiến):** Bấm **`▶ QUÉT TỰ ĐỘNG`** (`4,5s`) chạm `B(4; 3) = 17` kèm kèn chiến thắng & meme ***“Đỉnh nóc, kịch trần!”***; kéo ra ngoài miền nghiệm sẽ kêu còi & rung sticker ***“Còn đúng cái nịt!”*** (tiền) / ***“Hải quay xeeeee!”*** (năng lượng) ở góc mà **không khoá bản đồ** — kéo vào trong là tự tắt ngay.
-- **Slide 8 (So sánh 4 phương án):** Bấm **`▶ SO SÁNH LẦN LƯỢT`** với chuỗi nốt nhạc đi lên; chốt `B(4; 3)` là bật kèn & sticker vô địch `17 điểm`.
-- **Slide 9 (Đại thắng):** Số nhảy + dấu `TỐI ƯU 100%` + pháo sáng + kèn chiến thắng + sticker ***“Đỉnh nóc, kịch trần!”*** gọn bên góc phải.
-- **Slide 10 (Quiz):** Sai có **Còn đúng cái nịt / Hơn 70 tuổi chưa gặp** + kèn buồn; đúng 1 câu có **mèo giơ like** + chuông; **2/2** có **10 điểm!** + kèn & vỗ tay!
-- **Slide 11 (Kết bài):** Thẻ cảm ơn dùng meme ***“Cảm ơn cô & các bạn đã lắng nghe”***, sau `2,1s` vang tiếng vỗ tay rồi bung sticker ***“Xin mời nhóm tiếp theo!”***.
-- **11 meme Việt Nam trong `memes/`** (gọn ~473 KB): `con-cai-nit.jpg`, `het-tien-vi.jpg`, `ngo-ngang.jpg`, `hai-quay-xe.jpg`, `dinh-noc.jpg`, `ong-70-tuoi.jpg`, `muoi-diem-vn.jpg`, `cam-on-nghe.jpg`, `xin-moi-nhom-tiep.jpg`, `meo-ua-la-sao.jpg`, `meo-like-gian.jpg`. Bấm vào bất kỳ meme nào, nút `⤢`, **`MEME`**, hoặc phím **`M`** để bung full **680px** giữa màn hình.
-- **Chế độ tự động chuyển cả bài (`▶` trên góc phải hoặc phím `A`):** Bật lên sẽ tự chạy mọi hiệu ứng + chuyển slide (8–11,5s/slide). Bấm thao tác bất kỳ sẽ dừng ngay.
+## Điều khiển hiệu ứng, nhịp chậm & âm thanh meme Việt Nam
+- **Nhịp độ chậm rãi, dễ giảng bài trên lớp:** Chuyển slide (`1,3s`), hiện chữ & đóng dấu (`1,1s`), số nhảy (`1,9s`), vẽ đường Slide 6 (`2,35s/đường`), **di chuyển/trượt tọa độ Slide 7** (`1,05s` khi bấm `O/A/B/C`, `9s` khi bấm `▶ QUÉT TỰ ĐỘNG`), so sánh Slide 8 (`2,9s/phương án`) và meme tự động giữ trên màn hình **`5,5–7,5 giây`**.
+- **9 âm thanh meme MP3 thật trong `sounds/`** (~1,19 MB, nút loa SVG / phím **`S`**):
+  - `ten-ten-ten.mp3` (*Tèn tén ten* khi phương trình Slide 4 chia `÷ 5` xong)
+  - `anime-wow.mp3` (*Anime Wow!* khi vẽ xong 4 đỉnh / đúng Quiz câu 1)
+  - `vine-boom.mp3` (*Vine Boom* khi bật sticker meme)
+  - `con-cai-nit.mp3` (*Tiến Bịp — Còn đúng cái nịt!* khi vượt tiền `>90.000đ` / sai Q1)
+  - `cuu-tui.mp3` (*Cô Minh Hiếu — Trời ơi cứu tui!* khi vượt năng lượng `>10 đv NL`)
+  - `70-tuoi.mp3` (*Tôi năm nay hơn 70 tuổi...* — cắt sạch ở `5,2s` khi sai Q2)
+  - `10-diem.mp3` (*Mười điểm!* khi chốt `B(4; 3) = 17` / phá đảo Quiz 2/2)
+  - `applause.mp3` (tiếng vỗ tay khán giả ở Slide 11 & Quiz 2/2)
+  - `sad-violin.mp3` (violin buồn ở `O(0; 0)`)
+- **Slide 4 (Phương trình tự chạy `÷ 5`):** Khi vào slide, **`15x + 10y ≤ 90`** tự động thả nhãn **`÷ 5`** (`2,1s`), biến đổi sang **`3x + 2y ≤ 18`** (`3,4s`, *Tèn tén ten!*) rồi bật sticker ***“Ngỡ ngàng, ngơ ngác!”*** (`4,6s`, giữ `6,8s`) bên dưới khung — **không che mất phương trình!**
+- **Slide 6 (Bản đồ OABC):** Bấm **`▶ VẼ TỪNG BƯỚC`** (`d₁ → d₂ → miền OABC → 4 đỉnh`, ~2,8s/bước); xong 4 đỉnh thì bật sticker bên góc phải.
+- **Slide 7 (Bàn tác chiến):** Bấm `O/A/B/C` tọa độ **lướt mượt `1,05s`**; **`▶ QUÉT TỰ ĐỘNG`** quét thong thả **`9 giây`**; kéo vượt miền nghiệm sẽ phát giọng *Còn cái nịt / Cứu tui* và rung sticker ở góc (kéo vào trong là tắt ngay).
+- **Slide 8 (So sánh 4 phương án):** **`▶ SO SÁNH LẦN LƯỢT`** (`2,9s/đỉnh`), chốt `B(4; 3)` là bật *Mười điểm!* & sticker vô địch `17 điểm`.
+- **Slide 9, 10, 11:** Đều giữ nhịp chậm, rõ ràng, không che công thức/chữ; Slide 11 kết bằng *Cảm ơn cô & các bạn đã lắng nghe* + tiếng vỗ tay + ***Xin mời nhóm tiếp theo!***
+- **11 meme Việt Nam trong `memes/`** (~473 KB). Bấm vào bất kỳ meme nào, nút `⤢`, **`MEME`**, hoặc phím **`M`** để bung full **680px** giữa màn hình kèm đúng âm thanh meme đó.
+- **Chế độ tự động chuyển cả bài (`▶` trên góc phải hoặc phím `A`):** Bật lên sẽ tự chạy chậm rãi (`12–19,5s/slide`). Bấm thao tác bất kỳ sẽ dừng ngay.
 
 ## Phím tắt khi thuyết trình
 - `→` / `↓` / `Space`: Slide tiếp · `←` / `↑`: Slide trước · `Home` / `End`: Đầu / Cuối
