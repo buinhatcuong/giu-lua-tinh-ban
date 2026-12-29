@@ -1327,41 +1327,20 @@
         /* ===================================================
            SLIDE 8: 4 MẶT TRẬN & DẢI PHIM (MATCHING ĐBP FRAME!)
            =================================================== */
-        .phase-line {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 28px;
-            position: relative;
-            margin: 18px 0 34px;
+        /* ===================================================
+           SLIDE 8: SO SÁNH 4 PHƯƠNG ÁN (CLEAR, ZERO-JARGON)
+           =================================================== */
+        .s8-sub {
+            font-size: 21px;
+            color: var(--ink-soft);
+            margin: 10px 0 26px;
+            line-height: 1.4;
         }
-        .phase-line::before {
-            content: '';
-            position: absolute;
-            top: 40px;
-            left: 10%;
-            right: 10%;
-            height: 5px;
-            background: linear-gradient(90deg, var(--ink-muted), var(--crimson), var(--steel), var(--gold-deep));
-            z-index: 0;
-        }
-        .phase-node {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-        }
-        .pn-dot {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: var(--paper-card);
-            border: 5px solid var(--ink);
-            margin: 26px auto 14px;
-        }
-        .pn-dot.gold { background: var(--gold); border-color: var(--crimson); width: 38px; height: 38px; margin-top: 22px; }
+        .s8-sub strong { color: var(--dark); }
         .reel-cards {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
+            gap: 22px;
             flex: 1;
             align-items: stretch;
         }
@@ -1370,45 +1349,125 @@
             border: 2px solid rgba(18, 76, 130, 0.24);
             display: flex;
             flex-direction: column;
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 14px 32px rgba(15, 76, 129, 0.09);
             overflow: hidden;
+            transition: transform 0.42s var(--ease-cine), box-shadow 0.42s var(--ease-cine), border-color 0.32s ease;
         }
         .reel-card.winner {
             background: var(--dark);
             color: var(--cream-text);
             border: 3px solid var(--gold);
-            box-shadow: 0 24px 52px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 22px 48px rgba(15, 76, 129, 0.28);
         }
         .rc-strip {
-            height: 44px;
+            height: 46px;
             background: var(--dark);
             border-bottom: 2px solid rgba(251, 191, 36, 0.5);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: var(--font-mono);
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
             color: var(--gold);
-            letter-spacing: 0.08em;
+            letter-spacing: 0.05em;
         }
         .rc-body {
-            padding: 26px 24px;
+            padding: 20px 20px 18px;
             display: flex;
             flex-direction: column;
             flex: 1;
             justify-content: space-between;
-            text-align: center;
+            gap: 14px;
+            text-align: left;
         }
+        .rc-plan {
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid rgba(18, 76, 130, 0.14);
+        }
+        .reel-card.winner .rc-plan { border-bottom-color: rgba(255, 255, 255, 0.18); }
+        .rc-plan strong {
+            display: block;
+            font-size: 19px;
+            color: var(--ink);
+            margin-bottom: 3px;
+        }
+        .reel-card.winner .rc-plan strong { color: #fff; }
+        .rc-plan span { font-size: 15px; color: var(--ink-muted); font-style: italic; }
+        .reel-card.winner .rc-plan span { color: var(--cream-soft); }
+        .rc-math-box {
+            text-align: center;
+            padding: 12px 10px 14px;
+            background: #f0f7ff;
+            border: 1.5px solid rgba(18, 76, 130, 0.14);
+        }
+        .reel-card.winner .rc-math-box {
+            background: rgba(255, 255, 255, 0.10);
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+        .rc-eq {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink-soft);
+            margin-bottom: 4px;
+        }
+        .reel-card.winner .rc-eq { color: var(--cream-soft); }
         .rc-score {
             font-family: var(--font-display);
-            font-size: 98px;
+            font-size: 62px;
             font-weight: 700;
-            line-height: 0.92;
+            line-height: 1.02;
             color: var(--crimson);
-            margin: 12px 0;
+            margin: 2px 0 8px;
         }
         .reel-card.winner .rc-score { color: var(--gold); }
+        .rc-bar {
+            height: 10px;
+            background: rgba(18, 76, 130, 0.12);
+            overflow: hidden;
+        }
+        .reel-card.winner .rc-bar { background: rgba(255, 255, 255, 0.2); }
+        .rc-bar-fill {
+            height: 100%;
+            background: var(--crimson);
+        }
+        .rc-bar-fill.blue { background: var(--steel); }
+        .rc-bar-fill.gray { background: var(--ink-muted); }
+        .rc-bar-fill.gold { background: var(--gold); }
+        .rc-checks {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            line-height: 1.38;
+            color: var(--ink-soft);
+        }
+        .reel-card.winner .rc-checks { color: var(--cream-soft); }
+        .rc-checks strong { color: var(--ink); }
+        .reel-card.winner .rc-checks strong { color: #fff; }
+        .rc-verdict {
+            padding: 9px 12px;
+            font-size: 15.5px;
+            font-weight: 700;
+            text-align: center;
+            background: #e6f2ff;
+            color: var(--ink);
+            border-left: 4px solid var(--ink-muted);
+        }
+        .rc-verdict.bad { background: #fee2e2; color: #991b1b; border-left-color: var(--crimson); }
+        .rc-verdict.ok { background: var(--gold); color: var(--dark); border-left-color: #fff; font-weight: 800; }
+        .s8-summary {
+            margin-top: 22px;
+            padding: 16px 26px;
+            background: var(--dark);
+            color: #fff;
+            border-left: 8px solid var(--gold);
+            font-size: 20px;
+            line-height: 1.4;
+        }
+        .s8-summary strong { color: var(--gold); }
 
         /* ===================================================
            SLIDE 9: ĐẠI THẮNG B(4;3) = 17 (MATCHING 7.5.1954!)
@@ -2391,68 +2450,108 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 8: 4 MẶT TRẬN & DẢI PHIM SO SÁNH 4 ĐỈNH
+                 SLIDE 8: SO SÁNH 4 PHƯƠNG ÁN ĐI CHƠI (DỄ HIỂU 100%)
                  =================================================== -->
             <section class="slide bg-parchment" data-theme="light" aria-label="Bước 4 So sánh 4 đỉnh">
                 <div class="ghost-watermark">SO SÁNH</div>
                 <div class="pad">
                     <div class="header-row">
-                        <div class="kicker">BƯỚC 4 / 5 · THỬ GIÁ TRỊ HÀM MỤC TIÊU TẠI 4 ĐỈNH</div>
-                        <div class="stamp">TOÀN THẮNG</div>
+                        <div class="kicker">BƯỚC 4 / 5 · TÍNH &amp; SO SÁNH ĐIỂM GẮN KẾT TẠI 4 ĐỈNH</div>
+                        <div class="stamp">MAX = 17 ĐIỂM</div>
                     </div>
 
                     <div class="rv d1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;">
-                        <h2 class="doc-title" style="font-size:66px;">Thay 4 đỉnh vào F(x; y) = 2x + 3y</h2>
+                        <h2 class="doc-title" style="font-size:64px;">So sánh 4 phương án đi chơi</h2>
                         <button type="button" class="map-btn" id="playCompareBtn" style="background:var(--dark);border-color:var(--dark);color:var(--gold);padding:13px 22px;font-size:16px;white-space:nowrap;">▶ SO SÁNH LẦN LƯỢT</button>
                     </div>
-
-                    <div class="phase-line rv d2">
-                        <div class="phase-node"><div class="mono" style="font-weight:800;">ĐỢT 1</div><div class="pn-dot"></div><div class="mono">O(0; 0)</div></div>
-                        <div class="phase-node"><div class="mono" style="font-weight:800;">ĐỢT 2</div><div class="pn-dot"></div><div class="mono">A(6; 0)</div></div>
-                        <div class="phase-node"><div class="mono" style="font-weight:800;">ĐỢT 3</div><div class="pn-dot"></div><div class="mono">C(0; 5)</div></div>
-                        <div class="phase-node"><div class="mono" style="font-weight:800;color:var(--crimson);">ĐỈNH CAO</div><div class="pn-dot gold"></div><div class="mono" style="color:var(--crimson);font-weight:800;">B(4; 3)</div></div>
-                    </div>
+                    <p class="s8-sub rv d1">
+                        Mỗi đỉnh <strong>(x; y)</strong> là 1 cách chia ngày Chủ Nhật: <strong>x giờ cà phê + y trận game</strong> → thay vào hàm <strong>F(x; y) = 2x + 3y</strong> để tìm điểm cao nhất.
+                    </p>
 
                     <div class="reel-cards">
                         <div class="reel-card rv d2">
-                            <div class="rc-strip">MẶT TRẬN O(0; 0)</div>
+                            <div class="rc-strip">PHƯƠNG ÁN 1 · O(0; 0)</div>
                             <div class="rc-body">
-                                <div class="mono" style="font-size:17px;color:var(--ink-soft);">2(0) + 3(0)</div>
-                                <div class="rc-score" style="color:var(--ink-muted);" data-count="0">0</div>
-                                <div style="font-size:18px;color:var(--ink-soft);">Ở nhà lướt TikTok — tình bạn đứng yên.</div>
-                                <div class="mono" style="font-size:15px;padding-top:12px;border-top:1px solid rgba(18,76,130,0.18);">0đ / 90.000đ · 0/10 đv NL</div>
+                                <div class="rc-plan">
+                                    <strong>0 giờ cà phê · 0 trận</strong>
+                                    <span>Ở nhà ngủ / lướt TikTok cả ngày</span>
+                                </div>
+                                <div class="rc-math-box">
+                                    <div class="rc-eq">F = 2·0 + 3·0</div>
+                                    <div class="rc-score" style="color:var(--ink-muted);" data-count="0" data-suffix=" điểm">0 điểm</div>
+                                    <div class="rc-bar"><div class="rc-bar-fill gray" style="width:0%;"></div></div>
+                                </div>
+                                <div class="rc-checks">
+                                    <div><strong>Tiền:</strong> 0đ (dư 90.000đ)</div>
+                                    <div><strong>Năng lượng:</strong> 0/10 đv NL (dư 10)</div>
+                                </div>
+                                <div class="rc-verdict bad">✕ Quá ít — loại</div>
                             </div>
                         </div>
 
                         <div class="reel-card rv d3">
-                            <div class="rc-strip">MẶT TRẬN A(6; 0)</div>
+                            <div class="rc-strip">PHƯƠNG ÁN 2 · A(6; 0)</div>
                             <div class="rc-body">
-                                <div class="mono" style="font-size:17px;color:var(--ink-soft);">2(6) + 3(0)</div>
-                                <div class="rc-score" data-count="12">12</div>
-                                <div style="font-size:18px;color:var(--ink-soft);">Tám khàn cổ, hết sạch 90.000đ<br>(dư 4&nbsp;đv&nbsp;NL).</div>
-                                <div class="mono" style="font-size:15px;padding-top:12px;border-top:1px solid rgba(18,76,130,0.18);">90.000đ / 90.000đ · 6/10 đv NL</div>
+                                <div class="rc-plan">
+                                    <strong>6 giờ cà phê · 0 trận</strong>
+                                    <span>Chỉ ngồi quán cà phê tám chuyện</span>
+                                </div>
+                                <div class="rc-math-box">
+                                    <div class="rc-eq">F = 2·6 + 3·0</div>
+                                    <div class="rc-score" data-count="12" data-suffix=" điểm">12 điểm</div>
+                                    <div class="rc-bar"><div class="rc-bar-fill" style="width:71%;"></div></div>
+                                </div>
+                                <div class="rc-checks">
+                                    <div><strong>Tiền:</strong> 6×15.000 = 90.000đ (hết tiền)</div>
+                                    <div><strong>NL:</strong> 6×1 = 6/10 đv NL (dư 4)</div>
+                                </div>
+                                <div class="rc-verdict">● Hết tiền sớm, còn dư sức</div>
                             </div>
                         </div>
 
                         <div class="reel-card rv d4">
-                            <div class="rc-strip">MẶT TRẬN C(0; 5)</div>
+                            <div class="rc-strip">PHƯƠNG ÁN 3 · C(0; 5)</div>
                             <div class="rc-body">
-                                <div class="mono" style="font-size:17px;color:var(--ink-soft);">2(0) + 3(5)</div>
-                                <div class="rc-score" style="color:var(--steel);" data-count="15">15</div>
-                                <div style="font-size:18px;color:var(--ink-soft);">Cạn pin 10/10 đv NL, vẫn <strong>dư 40.000đ</strong> chưa kịp tiêu.</div>
-                                <div class="mono" style="font-size:15px;padding-top:12px;border-top:1px solid rgba(18,76,130,0.18);">50.000đ / 90.000đ · 10/10 đv NL</div>
+                                <div class="rc-plan">
+                                    <strong>0 giờ cà phê · 5 trận</strong>
+                                    <span>Chỉ kéo rank / đá banh liên tiếp</span>
+                                </div>
+                                <div class="rc-math-box">
+                                    <div class="rc-eq">F = 2·0 + 3·5</div>
+                                    <div class="rc-score" style="color:var(--steel);" data-count="15" data-suffix=" điểm">15 điểm</div>
+                                    <div class="rc-bar"><div class="rc-bar-fill blue" style="width:88%;"></div></div>
+                                </div>
+                                <div class="rc-checks">
+                                    <div><strong>Tiền:</strong> 5×10.000 = 50.000đ (dư 40.000đ)</div>
+                                    <div><strong>NL:</strong> 5×2 = 10/10 đv NL (hết sức)</div>
+                                </div>
+                                <div class="rc-verdict">● Hết sức sớm, dư 40.000đ</div>
                             </div>
                         </div>
 
                         <div class="reel-card winner rv-zoom d5">
-                            <div class="rc-strip" style="background:var(--crimson);color:#fff;">★ ĐỈNH VÔ ĐỊCH B(4; 3)</div>
+                            <div class="rc-strip" style="background:var(--crimson);color:#fff;">★ TỐI ƯU · B(4; 3)</div>
                             <div class="rc-body">
-                                <div class="mono" style="font-size:17px;color:var(--cream-soft);">2(4) + 3(3) = 8 + 9</div>
-                                <div class="rc-score" data-count="17">17</div>
-                                <div style="font-size:19px;color:var(--cream-text);font-weight:600;">Không dư một đồng, không phí một giọt sức!</div>
-                                <div class="mono" style="font-size:15px;color:var(--gold);padding-top:12px;border-top:1px solid rgba(245,183,49,0.3);">90.000đ / 90.000đ · 10/10 đv NL</div>
+                                <div class="rc-plan">
+                                    <strong>4 giờ cà phê · 3 trận</strong>
+                                    <span>Kết hợp cân bằng cả hai!</span>
+                                </div>
+                                <div class="rc-math-box">
+                                    <div class="rc-eq">F = 2·4 + 3·3 = 8 + 9</div>
+                                    <div class="rc-score" data-count="17" data-suffix=" điểm">17 điểm</div>
+                                    <div class="rc-bar"><div class="rc-bar-fill gold" style="width:100%;"></div></div>
+                                </div>
+                                <div class="rc-checks">
+                                    <div><strong>Tiền:</strong> 4×15.000 + 3×10.000 = 90.000đ</div>
+                                    <div><strong>NL:</strong> 4×1 + 3×2 = 10/10 đv NL</div>
+                                </div>
+                                <div class="rc-verdict ok">✓ Cao nhất — CHỌN!</div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="s8-summary rv d5">
+                        <strong>KẾT LUẬN:</strong> Trong 4 đỉnh, <strong>B(4; 3)</strong> đạt Điểm Gắn Kết cao nhất (<strong>17 điểm</strong>) — vừa khít cả <strong>90.000đ</strong> lẫn <strong>10 đv NL</strong>!
                     </div>
                 </div>
             </section>
