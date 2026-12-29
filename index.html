@@ -148,8 +148,8 @@
         }
 
         /* ===================================================
-           MORPH-ZOOM CINEMATIC SLIDE TRANSITIONS
-           (Smooth cross-scale + pan + subtle blur settle)
+           GPU-OPTIMIZED MORPH-ZOOM SLIDE TRANSITIONS (60fps)
+           Pure transform + opacity compositing (zero blur raster thrash!)
            =================================================== */
         .slide {
             position: absolute;
@@ -161,40 +161,36 @@
             visibility: hidden;
             opacity: 0;
             pointer-events: none;
-            transform: scale(1.06) translate3d(56px, 0, 0);
-            filter: blur(6px);
+            contain: layout style;
+            transform: scale(1.045) translate3d(48px, 0, 0);
             transition:
-                opacity 0.65s var(--ease-cine),
-                transform 0.9s var(--ease-cine),
-                filter 0.7s var(--ease-cine),
-                visibility 0.65s step-end;
-            will-change: transform, opacity, filter;
+                opacity 0.52s var(--ease-cine),
+                transform 0.72s var(--ease-cine),
+                visibility 0.52s step-end;
         }
 
         .slide.exit-left {
             opacity: 0;
-            transform: scale(0.95) translate3d(-64px, 0, 0);
-            filter: blur(4px);
+            transform: scale(0.96) translate3d(-56px, 0, 0);
+            will-change: transform, opacity;
         }
 
         .slide.exit-right {
             opacity: 0;
-            transform: scale(0.95) translate3d(64px, 0, 0);
-            filter: blur(4px);
+            transform: scale(0.96) translate3d(56px, 0, 0);
+            will-change: transform, opacity;
         }
 
         .slide.prep-left {
             transition: none !important;
             opacity: 0;
-            transform: scale(1.06) translate3d(-56px, 0, 0);
-            filter: blur(6px);
+            transform: scale(1.045) translate3d(-48px, 0, 0);
         }
 
         .slide.prep-right {
             transition: none !important;
             opacity: 0;
-            transform: scale(1.06) translate3d(56px, 0, 0);
-            filter: blur(6px);
+            transform: scale(1.045) translate3d(48px, 0, 0);
         }
 
         .slide.active,
@@ -204,11 +200,10 @@
             pointer-events: auto;
             z-index: 2;
             transform: scale(1) translate3d(0, 0, 0);
-            filter: blur(0px);
+            will-change: transform, opacity;
             transition:
-                opacity 0.65s var(--ease-cine),
-                transform 0.92s var(--ease-cine),
-                filter 0.65s var(--ease-cine),
+                opacity 0.52s var(--ease-cine),
+                transform 0.74s var(--ease-cine),
                 visibility 0s step-start;
         }
 
@@ -264,29 +259,50 @@
             margin-bottom: 10px;
         }
 
+        .tl-auto-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #38bdf8, #fbbf24, #ef4444);
+            transform-origin: 0 50%;
+            transform: scaleX(0);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .tl-auto-bar.active { opacity: 1; }
+
         .tl-progress {
             position: absolute;
             left: 0;
             top: 0;
             bottom: 0;
-            width: 0%;
+            width: 100%;
+            transform-origin: 0 50%;
+            transform: scaleX(0);
             background: linear-gradient(90deg, var(--crimson), var(--gold));
-            box-shadow: 0 0 14px rgba(245, 183, 49, 0.7);
-            transition: width 0.85s var(--ease-cine);
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
+            transition: transform 0.72s var(--ease-cine);
+            will-change: transform;
         }
 
         .tl-marker {
             position: absolute;
             top: 50%;
-            left: 0%;
-            transform: translate(-50%, -50%);
+            left: 0;
             width: 26px;
             height: 26px;
+            margin-top: -13px;
+            margin-left: -13px;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: left 0.85s var(--ease-cine);
-            filter: drop-shadow(0 0 10px rgba(245, 183, 49, 0.95));
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.72s var(--ease-cine);
+            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.9));
+            will-change: transform;
             z-index: 4;
         }
 
@@ -351,7 +367,43 @@
             cursor: pointer; transition: background 0.18s ease, transform 0.12s ease;
         }
         .ctrl-btn:hover:not(:disabled) { background: var(--gold); color: var(--dark); }
+        .ctrl-btn.is-playing { background: var(--gold); color: var(--dark); box-shadow: 0 0 14px rgba(251, 191, 36, 0.55); }
         .ctrl-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* Pause continuous ambient animations on inactive slides to save CPU/GPU */
+        .slide:not(.active) .film-reel,
+        .slide:not(.active) .radar-pulse,
+        .slide:not(.active) .glow-star,
+        .slide:not(.active) .math-compass-ring {
+            animation-play-state: paused !important;
+        }
+
+        /* Auto-spotlight highlight for Slide 8 cards & Slide 4 morph pulse */
+        .reel-card {
+            transition: transform 0.42s var(--ease-cine), box-shadow 0.42s var(--ease-cine), border-color 0.32s ease;
+        }
+        .reel-card.auto-focus {
+            transform: translateY(-14px) scale(1.035);
+            border-color: var(--gold);
+            box-shadow: 0 26px 56px rgba(15, 76, 129, 0.28), 0 0 0 4px rgba(251, 191, 36, 0.55);
+            z-index: 5;
+        }
+        .reel-card.winner.auto-focus {
+            transform: translateY(-16px) scale(1.045);
+            box-shadow: 0 30px 64px rgba(15, 76, 129, 0.42), 0 0 0 5px #fbbf24;
+        }
+        @keyframes sysPulse {
+            0% { transform: scale(1); text-shadow: none; }
+            45% { transform: scale(1.08); text-shadow: 0 0 22px rgba(251, 191, 36, 0.85); }
+            100% { transform: scale(1); text-shadow: none; }
+        }
+        .sys-morph-pop {
+            display: inline-block;
+            animation: sysPulse 0.58s var(--ease-cine);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reel-card.auto-focus { transform: none; }
+        }
 
         /* Print support */
         @media print {
@@ -664,9 +716,9 @@
 
         /* Animated Route Draw & Radar Pulse */
         .route-draw {
-            stroke-dasharray: 1200;
-            stroke-dashoffset: 1200;
-            transition: stroke-dashoffset 1.35s var(--ease-cine), opacity 0.35s ease;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            transition: stroke-dashoffset 0.9s var(--ease-cine), opacity 0.25s ease;
         }
         .route-draw.drawn {
             stroke-dashoffset: 0;
@@ -1121,7 +1173,7 @@
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
         }
         .map-btn.active, .map-btn:hover {
             background: var(--crimson);
@@ -1248,7 +1300,7 @@
         .m-fill {
             height: 100%;
             background: var(--crimson);
-            transition: width 0.25s var(--ease-cine), background 0.2s ease;
+            transition: width 0.16s ease-out, background-color 0.16s ease;
         }
         .m-fill.steel { background: var(--steel); }
         .m-fill.over { background: #dc2626; }
@@ -1265,7 +1317,7 @@
             font-size: 17px;
             font-weight: 800;
             cursor: pointer;
-            transition: all 0.18s ease;
+            transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
         }
         .p-btn.active, .p-btn:hover { background: var(--dark); color: var(--gold); }
 
@@ -1487,7 +1539,7 @@
             font-weight: 700;
             text-align: left;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
         }
         .q-btn:hover { background: var(--dark); color: var(--gold); }
         .q-btn.correct { background: var(--sage); color: #fff; border-color: var(--sage); }
@@ -1561,6 +1613,7 @@
                 <button class="ctrl-btn" id="prevBtn" type="button" title="Trước (←)">‹</button>
                 <span id="currNum" style="color:var(--gold);min-width:56px;text-align:center;">01/11</span>
                 <button class="ctrl-btn" id="nextBtn" type="button" title="Tiếp (→ / Space)">›</button>
+                <button class="ctrl-btn" id="autoPlayBtn" type="button" title="Tự động chuyển slide (A)" style="font-size:15px;">▶</button>
                 <button class="ctrl-btn" id="fsBtn" type="button" title="Toàn màn hình (F)">⛶</button>
             </div>
             <div class="film-grain" aria-hidden="true"></div>
@@ -1957,14 +2010,14 @@
                                 <line x1="95" y1="530" x2="95" y2="36" stroke="#122c4a" stroke-width="3.5" marker-end="url(#arrInk)"/>
 
                                 <!-- Route d1 (0,9)->(95,107) to (6,0)->(491,530) -->
-                                <line id="bLine1" class="route-draw" x1="95" y1="107" x2="491" y2="530" stroke="#ef4444" stroke-width="6" marker-end="url(#arrRed)"/>
+                                <line id="bLine1" class="route-draw" pathLength="100" x1="95" y1="107" x2="491" y2="530" stroke="#ef4444" stroke-width="6" marker-end="url(#arrRed)"/>
                                 <g id="bLabel1" style="transition:opacity 0.45s;">
                                     <rect x="176" y="142" width="176" height="32" fill="#ef4444"/>
                                     <text x="264" y="164" text-anchor="middle" font-family="JetBrains Mono" font-size="17" font-weight="700" fill="#fff">d₁: 3x + 2y = 18</text>
                                 </g>
 
                                 <!-- Route d2 (0,5)->(95,295) to (10,0)->(755,530) -->
-                                <line id="bLine2" class="route-draw" x1="95" y1="295" x2="755" y2="530" stroke="#0284c7" stroke-width="6" marker-end="url(#arrBlue)"/>
+                                <line id="bLine2" class="route-draw" pathLength="100" x1="95" y1="295" x2="755" y2="530" stroke="#0284c7" stroke-width="6" marker-end="url(#arrBlue)"/>
                                 <g id="bLabel2" style="transition:opacity 0.45s;">
                                     <rect x="546" y="406" width="176" height="32" fill="#0284c7"/>
                                     <text x="634" y="428" text-anchor="middle" font-family="JetBrains Mono" font-size="17" font-weight="700" fill="#fff">d₂: x + 2y = 10</text>
@@ -2353,6 +2406,7 @@
 
             <!-- PERSISTENT MORPHING BOTTOM TIMELINE SCRUBBER -->
             <div class="timeline-dock is-dark" id="timelineDock" aria-label="Tiến trình bài thuyết trình">
+                <div class="tl-auto-bar" id="tlAutoBar"></div>
                 <div class="tl-track">
                     <div class="tl-progress" id="tlProgress"></div>
                     <div class="tl-marker" id="tlMarker">
@@ -2396,8 +2450,16 @@
         }
         seedAmbientEmbers();
 
+        const prefersReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let canvasRaf = null;
+
+        function wakeCanvas() {
+            if (canvasRaf !== null || prefersReduced()) return;
+            canvasRaf = requestAnimationFrame(animateCanvas);
+        }
+
         function fireGoldSparks(ox = 960, oy = 460, count = 65, ringOffset = 0) {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (prefersReduced()) return;
             for (let i = 0; i < count; i++) {
                 const a = Math.random() * Math.PI * 2;
                 const sp = 3.5 + Math.random() * 11;
@@ -2411,11 +2473,13 @@
                     color: ['#fef08a', '#fbbf24', '#38bdf8', '#fb7185', '#ffffff'][Math.floor(Math.random() * 5)]
                 });
             }
+            wakeCanvas();
         }
 
         function animateCanvas() {
             ectx.clearRect(0, 0, 1920, 1080);
-            if (isDarkActive && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const drawAmbient = isDarkActive && !prefersReduced();
+            if (drawAmbient) {
                 embers.forEach(p => {
                     p.x += p.vx;
                     p.y += p.vy;
@@ -2455,9 +2519,13 @@
                 ectx.fill();
             });
             ectx.globalAlpha = 1;
-            requestAnimationFrame(animateCanvas);
+            if (drawAmbient || bursts.length > 0) {
+                canvasRaf = requestAnimationFrame(animateCanvas);
+            } else {
+                canvasRaf = null;
+            }
         }
-        animateCanvas();
+        wakeCanvas();
 
         /* ===================================================
            2. COUNT-UP NUMBERS
@@ -2485,6 +2553,19 @@
            3. MAIN PRESENTATION CONTROLLER + MORPH TIMELINE
            =================================================== */
         const labels = ['MỞ MÀN', 'BỐI CẢNH', 'SỐ LIỆU', 'HỆ BPT', 'MỤC TIÊU', 'BẢN ĐỒ', 'TÁC CHIẾN', '4 ĐỈNH', 'ĐẠI THẮNG', 'QUIZ', 'KẾT'];
+        const SLIDE_DURATIONS = [5500, 6000, 5500, 6000, 5000, 6800, 7200, 6600, 6500, 7500, 6000];
+        let slideTimers = [];
+        function addSlideTimer(fn, ms) {
+            const id = setTimeout(fn, ms);
+            slideTimers.push(id);
+            return id;
+        }
+        function clearSlideTimers() {
+            slideTimers.forEach(clearTimeout);
+            slideTimers = [];
+            if (typeof stopAutoSweep === 'function') stopAutoSweep();
+            document.querySelectorAll('.reel-card.auto-focus').forEach(c => c.classList.remove('auto-focus'));
+        }
 
         class CineDeck {
             constructor() {
@@ -2492,16 +2573,21 @@
                 this.stage = document.getElementById('deckStage');
                 this.iris = document.getElementById('irisFlash');
                 this.dock = document.getElementById('timelineDock');
+                this.tlTrack = this.dock.querySelector('.tl-track');
                 this.tlProgress = document.getElementById('tlProgress');
                 this.tlMarker = document.getElementById('tlMarker');
+                this.tlAutoBar = document.getElementById('tlAutoBar');
                 this.tlLabels = document.getElementById('tlLabels');
                 this.currNum = document.getElementById('currNum');
                 this.prevBtn = document.getElementById('prevBtn');
                 this.nextBtn = document.getElementById('nextBtn');
+                this.autoPlayBtn = document.getElementById('autoPlayBtn');
                 this.fsBtn = document.getElementById('fsBtn');
                 this.current = 0;
                 this.busy = false;
                 this.wheelLock = false;
+                this.autoPlaying = false;
+                this.autoTimer = null;
 
                 this.buildTimeline();
                 this.setupScale();
@@ -2519,7 +2605,7 @@
                     btn.type = 'button';
                     btn.className = 'tl-node';
                     btn.textContent = lbl;
-                    btn.addEventListener('click', () => this.goTo(i));
+                    btn.addEventListener('click', () => { this.stopAutoPlay(); this.goTo(i); });
                     this.tlLabels.appendChild(btn);
                 });
                 this.tlNodes = Array.from(this.tlLabels.querySelectorAll('.tl-node'));
@@ -2541,12 +2627,14 @@
                 const el = this.slides[i];
                 const isDark = el.dataset.theme === 'dark';
                 isDarkActive = isDark;
+                if (isDark) wakeCanvas();
                 this.dock.classList.toggle('is-dark', isDark);
                 this.dock.classList.toggle('is-light', !isDark);
 
-                const pct = ((i + 0.5) / this.slides.length) * 100;
-                this.tlProgress.style.width = `${pct}%`;
-                this.tlMarker.style.left = `${pct}%`;
+                const frac = (i + 0.5) / this.slides.length;
+                const trackW = this.tlTrack.offsetWidth || 1812;
+                this.tlProgress.style.transform = `scaleX(${frac})`;
+                this.tlMarker.style.transform = `translate3d(${(frac * trackW).toFixed(1)}px, 0, 0)`;
                 this.tlNodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
 
                 this.currNum.textContent = `${String(i + 1).padStart(2, '0')}/${this.slides.length}`;
@@ -2554,20 +2642,127 @@
                 this.nextBtn.disabled = i === this.slides.length - 1;
             }
 
-            onSlideArrive(i) {
-                const el = this.slides[i];
-                runCountUps(el);
-                if (i === 5) setGraphStep(4, true); // animate routes drawing on Slide 6!
-                if (i === 8) {
-                    setTimeout(() => fireGoldSparks(1465, 470, 70, 96), 420);
+            scheduleAutoAdvance() {
+                clearTimeout(this.autoTimer);
+                this.tlAutoBar.style.transition = 'none';
+                this.tlAutoBar.style.transform = 'scaleX(0)';
+                if (!this.autoPlaying) {
+                    this.tlAutoBar.classList.remove('active');
+                    return;
                 }
-                if (el.querySelector('.stamp')) {
-                    setTimeout(() => {
+                if (this.current >= this.slides.length - 1) {
+                    this.stopAutoPlay();
+                    return;
+                }
+                const dur = SLIDE_DURATIONS[this.current] || 6000;
+                this.tlAutoBar.classList.add('active');
+                void this.tlAutoBar.offsetWidth;
+                this.tlAutoBar.style.transition = `transform ${dur}ms linear`;
+                this.tlAutoBar.style.transform = 'scaleX(1)';
+                this.autoTimer = setTimeout(() => {
+                    if (this.autoPlaying) this.goTo(this.current + 1, true);
+                }, dur);
+            }
+
+            toggleAutoPlay() {
+                if (this.autoPlaying) this.stopAutoPlay();
+                else this.startAutoPlay();
+            }
+
+            startAutoPlay() {
+                if (this.current >= this.slides.length - 1) this.goTo(0, true);
+                this.autoPlaying = true;
+                this.autoPlayBtn.classList.add('is-playing');
+                this.autoPlayBtn.textContent = '⏸';
+                this.autoPlayBtn.title = 'Tạm dừng tự động (A)';
+                this.scheduleAutoAdvance();
+            }
+
+            stopAutoPlay() {
+                this.autoPlaying = false;
+                clearTimeout(this.autoTimer);
+                this.autoPlayBtn?.classList.remove('is-playing');
+                if (this.autoPlayBtn) {
+                    this.autoPlayBtn.textContent = '▶';
+                    this.autoPlayBtn.title = 'Tự động chuyển slide (A)';
+                }
+                if (this.tlAutoBar) {
+                    this.tlAutoBar.classList.remove('active');
+                    this.tlAutoBar.style.transition = 'none';
+                    this.tlAutoBar.style.transform = 'scaleX(0)';
+                }
+            }
+
+            onSlideArrive(i) {
+                clearSlideTimers();
+                const el = this.slides[i];
+                const reduce = prefersReduced();
+                runCountUps(el);
+
+                // Slide 4: Auto show raw form -> smoothly simplify to 3x+2y <= 18
+                if (i === 3) {
+                    if (reduce) {
+                        setSimpState(true, false);
+                    } else {
+                        setSimpState(false, false);
+                        addSlideTimer(() => setSimpState(true, true), 1500);
+                    }
+                }
+
+                // Slide 6: Auto-choreograph battle map build 1 -> 2 -> 3 -> 4
+                if (i === 5) {
+                    if (reduce) {
+                        setGraphStep(4, false);
+                    } else {
+                        setGraphStep(0, true);
+                        addSlideTimer(() => setGraphStep(1, false), 200);
+                        addSlideTimer(() => setGraphStep(2, false), 950);
+                        addSlideTimer(() => setGraphStep(3, false), 1750);
+                        addSlideTimer(() => setGraphStep(4, false), 2400);
+                    }
+                }
+
+                // Slide 7: Auto-run silky smooth RAF sweep 0 -> 17 and lock on B(4;3)
+                if (i === 6) {
+                    if (reduce) {
+                        updateSim(4, 3, true, false);
+                    } else {
+                        updateSim(0, 0, true, false);
+                        addSlideTimer(() => startSmoothSweep(2100), 650);
+                    }
+                }
+
+                // Slide 8: Auto-spotlight 4 vertex cards in sequence -> lock on B(4;3)
+                if (i === 7) {
+                    const cards = Array.from(el.querySelectorAll('.reel-card'));
+                    if (reduce) {
+                        cards[3]?.classList.add('auto-focus');
+                    } else {
+                        cards.forEach(c => c.classList.remove('auto-focus'));
+                        [0, 1, 2, 3].forEach((idx, pos) => {
+                            addSlideTimer(() => {
+                                cards.forEach(c => c.classList.remove('auto-focus'));
+                                cards[idx]?.classList.add('auto-focus');
+                            }, 650 + pos * 680);
+                        });
+                    }
+                }
+
+                // Slide 9: Celebratory golden spark ring around B(4;3)
+                if (i === 8) {
+                    addSlideTimer(() => fireGoldSparks(1465, 470, 70, 96), 420);
+                }
+
+                // Stamp slam micro-recoil
+                if (el.querySelector('.stamp') && !reduce) {
+                    addSlideTimer(() => {
                         el.classList.remove('stage-recoil');
                         void el.offsetWidth;
                         el.classList.add('stage-recoil');
                     }, 820);
                 }
+
+                if (this.autoPlaying) this.scheduleAutoAdvance();
             }
 
             showInstant(index) {
@@ -2581,9 +2776,10 @@
                 this.onSlideArrive(t);
             }
 
-            goTo(index) {
+            goTo(index, fromAuto = false) {
                 const t = Math.max(0, Math.min(index, this.slides.length - 1));
                 if (t === this.current || this.busy) return;
+                if (!fromAuto && this.autoPlaying) this.stopAutoPlay();
                 this.busy = true;
                 const dir = t > this.current ? 1 : -1;
                 const prevEl = this.slides[this.current];
@@ -2610,7 +2806,7 @@
                 setTimeout(() => {
                     prevEl.classList.remove('exit-left', 'exit-right');
                     this.busy = false;
-                }, 760);
+                }, 620);
             }
 
             next() { this.goTo(this.current + 1); }
@@ -2619,7 +2815,8 @@
             setupNav() {
                 this.prevBtn.onclick = () => this.prev();
                 this.nextBtn.onclick = () => this.next();
-                document.getElementById('restartBtn')?.addEventListener('click', () => this.goTo(0));
+                this.autoPlayBtn.onclick = () => this.toggleAutoPlay();
+                document.getElementById('restartBtn')?.addEventListener('click', () => { this.stopAutoPlay(); this.goTo(0); });
                 this.fsBtn.onclick = () => {
                     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
                     else document.exitFullscreen?.();
@@ -2630,13 +2827,14 @@
                     else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.prev(); }
                     else if (e.key === 'Home') { e.preventDefault(); this.goTo(0); }
                     else if (e.key === 'End') { e.preventDefault(); this.goTo(this.slides.length - 1); }
+                    else if (e.key === 'a' || e.key === 'A') this.toggleAutoPlay();
                     else if (e.key === 'f' || e.key === 'F') this.fsBtn.click();
                 });
                 window.addEventListener('wheel', (e) => {
                     if (this.wheelLock || Math.abs(e.deltaY) < 42 || document.body.classList.contains('editing')) return;
                     this.wheelLock = true;
                     if (e.deltaY > 0) this.next(); else this.prev();
-                    setTimeout(() => this.wheelLock = false, 720);
+                    setTimeout(() => this.wheelLock = false, 640);
                 }, { passive: true });
                 let sx = null;
                 window.addEventListener('touchstart', (e) => {
@@ -2654,13 +2852,27 @@
            4. SLIDE 4: SIMPLIFY TOGGLE
            =================================================== */
         let isSimp = true;
-        document.getElementById('toggleSimpBtn')?.addEventListener('click', () => {
-            isSimp = !isSimp;
-            document.getElementById('sysLine1').textContent = isSimp ? '3x + 2y ≤ 18' : '15x + 10y ≤ 90';
-            document.getElementById('simpBadge').textContent = isSimp ? 'RÚT GỌN' : 'DẠNG GỐC';
-            document.getElementById('toggleSimpBtn').textContent = isSimp
+        function setSimpState(simplified, pulse = false) {
+            isSimp = simplified;
+            const line1 = document.getElementById('sysLine1');
+            const badge = document.getElementById('simpBadge');
+            const btn = document.getElementById('toggleSimpBtn');
+            if (!line1 || !badge || !btn) return;
+            line1.textContent = isSimp ? '3x + 2y ≤ 18' : '15x + 10y ≤ 90';
+            badge.textContent = isSimp ? 'RÚT GỌN' : 'DẠNG GỐC';
+            btn.textContent = isSimp
                 ? '⇄ XEM DẠNG GỐC (15x + 10y ≤ 90)'
                 : '⇄ RÚT GỌN LẠI (CHIA 5)';
+            if (pulse) {
+                line1.classList.remove('sys-morph-pop');
+                void line1.offsetWidth;
+                line1.classList.add('sys-morph-pop');
+            }
+        }
+        document.getElementById('toggleSimpBtn')?.addEventListener('click', () => {
+            clearSlideTimers();
+            deck?.stopAutoPlay();
+            setSimpState(!isSimp, true);
         });
 
         /* ===================================================
@@ -2673,24 +2885,29 @@
             const l2 = document.getElementById('bLine2');
             if (replay) {
                 l1.classList.remove('drawn'); l2.classList.remove('drawn');
-                void l1.offsetWidth;
+                l1.style.strokeDashoffset = '100'; l2.style.strokeDashoffset = '100';
+                l1.getBoundingClientRect(); l2.getBoundingClientRect();
             }
+            l1.style.strokeDashoffset = step >= 1 ? '0' : '100';
+            l2.style.strokeDashoffset = step >= 2 ? '0' : '100';
             l1.style.opacity = step >= 1 ? '1' : '0';
             l1.classList.toggle('drawn', step >= 1);
             document.getElementById('bLabel1').style.opacity = step >= 1 ? '1' : '0';
 
-            setTimeout(() => {
-                l2.style.opacity = step >= 2 ? '1' : '0';
-                l2.classList.toggle('drawn', step >= 2);
-                document.getElementById('bLabel2').style.opacity = step >= 2 ? '1' : '0';
-            }, replay ? 260 : 0);
+            l2.style.opacity = step >= 2 ? '1' : '0';
+            l2.classList.toggle('drawn', step >= 2);
+            document.getElementById('bLabel2').style.opacity = step >= 2 ? '1' : '0';
 
             document.getElementById('bPoly').style.opacity = step >= 3 ? '1' : '0';
             document.getElementById('bPolyText').style.opacity = step >= 3 ? '1' : '0';
             document.getElementById('bProj').style.opacity = step >= 4 ? '1' : '0';
-            document.getElementById('bVerts').style.opacity = step >= 4 ? '1' : '0.15';
+            document.getElementById('bVerts').style.opacity = step >= 4 ? '1' : '0.12';
         }
-        mapBtns.forEach(b => b.addEventListener('click', () => setGraphStep(Number(b.dataset.step), false)));
+        mapBtns.forEach(b => b.addEventListener('click', () => {
+            clearSlideTimers();
+            deck?.stopAutoPlay();
+            setGraphStep(Number(b.dataset.step), false);
+        }));
         setGraphStep(4, false);
 
         /* ===================================================
@@ -2761,7 +2978,7 @@
                 sweepLine.setAttribute('x2', gx(pts[pts.length - 1][0])); sweepLine.setAttribute('y2', gy(pts[pts.length - 1][1]));
                 sweepLine.style.opacity = '1';
             } else sweepLine.style.opacity = '0';
-            kReadout.textContent = `2x + 3y = ${k}`;
+            kReadout.textContent = `2x + 3y = ${Number.isInteger(k) ? k : k.toFixed(1)}`;
             kSlider.value = Math.round(Math.min(22, Math.max(0, k)));
         }
 
@@ -2794,7 +3011,13 @@
                 dashStatus.className = 'hud-badge opt';
                 dashStatus.textContent = '★ TOÀN THẮNG · ĐỈNH TỐI ƯU';
                 dashJoke.textContent = '“Tọa độ chân ái của tình bạn lớp 12A — vừa khít tiền, trọn vẹn sức!”';
-                if (burst) fireGoldSparks(540, 440, 55);
+                if (burst) {
+                    const st = document.getElementById('deckStage').getBoundingClientRect();
+                    const dr = simDot.getBoundingClientRect();
+                    const sx = ((dr.left + dr.width / 2 - st.left) / st.width) * 1920;
+                    const sy = ((dr.top + dr.height / 2 - st.top) / st.height) * 1080;
+                    fireGoldSparks(sx, sy, 58, 12);
+                }
             } else if (x === 0 && y === 0) {
                 dashStatus.className = 'hud-badge'; dashStatus.textContent = '● HỢP LỆ (HƠI BUỒN)';
                 dashJoke.textContent = '“Ở nhà đắp chăn lướt TikTok — tình bạn đứng yên.”';
@@ -2822,24 +3045,53 @@
             return [(loc.x - OX) / SX, (OY - loc.y) / SY];
         }
         let drag = false;
-        simSvg.addEventListener('pointerdown', e => { drag = true; simSvg.setPointerCapture(e.pointerId); const [x, y] = ptToGrid(e.clientX, e.clientY); updateSim(x, y); });
+        let sweepRaf = null;
+        function stopAutoSweep() {
+            if (sweepRaf !== null) {
+                cancelAnimationFrame(sweepRaf);
+                sweepRaf = null;
+                playSweepBtn.textContent = '▶ QUÉT TỰ ĐỘNG';
+            }
+        }
+        function startSmoothSweep(duration = 2100) {
+            stopAutoSweep();
+            playSweepBtn.textContent = '■ ĐANG QUÉT...';
+            const t0 = performance.now();
+            let lastCorner = -1;
+            const tick = (now) => {
+                const p = Math.min(1, (now - t0) / duration);
+                const eased = 1 - Math.pow(1 - p, 2.1);
+                const k = eased * 17;
+                drawSweepLine(Number(k.toFixed(1)));
+                const corner = k < 10 ? 0 : (k < 14.2 ? 1 : (k < 16.6 ? 2 : 3));
+                if (corner !== lastCorner) {
+                    lastCorner = corner;
+                    if (corner === 0) updateSim(0, 0, false, false);
+                    else if (corner === 1) updateSim(6, 0, false, false);
+                    else if (corner === 2) updateSim(0, 5, false, false);
+                }
+                if (p < 1) {
+                    sweepRaf = requestAnimationFrame(tick);
+                } else {
+                    sweepRaf = null;
+                    drawSweepLine(17);
+                    updateSim(4, 3, true, true);
+                    playSweepBtn.textContent = '↻ QUÉT LẠI';
+                }
+            };
+            sweepRaf = requestAnimationFrame(tick);
+        }
+
+        simSvg.addEventListener('pointerdown', e => { stopAutoSweep(); deck?.stopAutoPlay(); drag = true; simSvg.setPointerCapture(e.pointerId); const [x, y] = ptToGrid(e.clientX, e.clientY); updateSim(x, y); });
         simSvg.addEventListener('pointermove', e => { if (!drag) return; const [x, y] = ptToGrid(e.clientX, e.clientY); updateSim(x, y); });
         simSvg.addEventListener('pointerup', () => drag = false);
-        pBtns.forEach(b => b.addEventListener('click', () => { const [x, y] = b.dataset.pt.split(',').map(Number); updateSim(x, y, true, x === 4 && y === 3); }));
-        kSlider.addEventListener('input', e => drawSweepLine(Number(e.target.value)));
+        pBtns.forEach(b => b.addEventListener('click', () => { stopAutoSweep(); deck?.stopAutoPlay(); const [x, y] = b.dataset.pt.split(',').map(Number); updateSim(x, y, true, x === 4 && y === 3); }));
+        kSlider.addEventListener('input', e => { stopAutoSweep(); deck?.stopAutoPlay(); drawSweepLine(Number(e.target.value)); });
 
-        let sw = null;
         playSweepBtn.addEventListener('click', () => {
-            if (sw) { clearInterval(sw); sw = null; playSweepBtn.textContent = '▶ QUÉT TỰ ĐỘNG'; return; }
-            let k = 0; playSweepBtn.textContent = '■ ĐANG QUÉT...';
-            sw = setInterval(() => {
-                drawSweepLine(k);
-                if (k === 17) {
-                    updateSim(4, 3, true, true);
-                    clearInterval(sw); sw = null; playSweepBtn.textContent = '↻ QUÉT LẠI'; return;
-                }
-                k++;
-            }, 115);
+            if (sweepRaf !== null) { stopAutoSweep(); return; }
+            deck?.stopAutoPlay();
+            startSmoothSweep(2100);
         });
         updateSim(4, 3, true, false);
 
@@ -2854,7 +3106,7 @@
             const qid = card.dataset.quiz, ans = Number(card.dataset.answer);
             const fb = document.getElementById(`fb-${qid}`);
             const btns = card.querySelectorAll('.q-btn');
-            btns.forEach(btn => btn.addEventListener('click', () => {
+            btns.forEach(btn => btn.addEventListener('click', () => { deck?.stopAutoPlay();
                 btns.forEach(b => b.classList.remove('correct', 'wrong'));
                 if (Number(btn.dataset.idx) === ans) {
                     btn.classList.add('correct'); fb.className = 'q-fb ok'; fb.textContent = qMsg[qid].ok;
@@ -2890,7 +3142,7 @@
         document.addEventListener('keydown', e => { if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') toggleEd(); });
 
         // Boot deck!
-        const deck = new CineDeck();
+        var deck = new CineDeck();
     </script>
 </body>
 </html>
