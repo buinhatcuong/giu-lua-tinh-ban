@@ -2036,8 +2036,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 20px;
-            margin-top: -110px;
+            gap: 24px;
         }
         .s9-joke {
             margin-top: 18px;
@@ -2540,9 +2539,9 @@
                         <div class="stamp">ĐÃ CHỐT SỐ</div>
                     </div>
 
-                    <h2 class="doc-title rv d1" style="font-size:68px;margin-bottom:20px;">Hồ sơ quy đổi nguồn lực</h2>
+                    <h2 class="doc-title rv d1" style="font-size:68px;margin-bottom:28px;">Hồ sơ quy đổi nguồn lực</h2>
 
-                    <div class="s3-grid">
+                    <div class="s3-grid" style="align-items:center;margin-top:16px;">
                         <table class="dossier-table rv-l d2">
                             <thead>
                                 <tr>
@@ -2596,25 +2595,6 @@
 
                             <div class="meaning-bar">
                                 <strong>Câu hỏi đặt ra cho Hội trưởng:</strong> Phân bổ bao nhiêu giờ cà phê và bao nhiêu trận kéo rank để <strong>tổng Điểm Gắn Kết cao nhất</strong> mà không “cháy túi” hay “sập nguồn”?
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Hilarious 12A12 Meme Strip -->
-                    <div class="s3-meme-strip rv d4">
-                        <div class="meme-card" style="--mrot:-1.1deg;">
-                            <img class="meme-thumb" src="memes/con-cai-nit.jpg" alt="Meme Còn đúng cái nịt" style="object-fit:contain;background:#fde047;padding:2px;">
-                            <div>
-                                <div class="meme-tag">POV: VÍ CUỐI TUẦN</div>
-                                <div class="meme-cap">Ngân sách đúng 90.000đ — tiêu quá tay là “còn đúng cái nịt” luôn!</div><span class="meme-zoom-hint">⤢ Bấm để phóng to</span>
-                            </div>
-                        </div>
-
-                        <div class="meme-card" style="--mrot:1.0deg;">
-                            <img class="meme-thumb" src="memes/het-tien-vi.jpg" alt="Meme dốc ngược ví rỗng" style="object-fit:contain;background:#dfe7f5;padding:2px;">
-                            <div>
-                                <div class="meme-tag" style="background:#bae6fd;">POV: NÃO SAU 2 BÀI KIỂM TRA</div>
-                                <div class="meme-cap">Dốc ngược ví còn đúng 10 đv NL — không tính kỹ là sập nguồn tại chỗ!</div><span class="meme-zoom-hint">⤢ Bấm để phóng to</span>
                             </div>
                         </div>
                     </div>
@@ -3109,14 +3089,6 @@
                             <div class="s9-joke rv d5">
                                 “Đỉnh O(0; 0) là tọa độ của team ở nhà lướt TikTok — còn B(4; 3) chính là tọa độ chân ái của tình bạn lớp 12A12!”
                             </div>
-
-                            <div class="stonks-sticker rv-zoom d6" style="padding:10px 22px 10px 10px;">
-                                <img src="memes/dinh-noc.jpg" alt="Meme Đỉnh nóc kịch trần" style="width:216px;height:136px;object-fit:cover;object-position:62% 20%;border-radius:8px;border:3px solid var(--dark);flex-shrink:0;">
-                                <div>
-                                    <div class="stonks-badge">ĐỈNH NÓC, KỊCH TRẦN ↑ +17 ĐIỂM</div>
-                                    <div style="font-size:16.5px;font-weight:600;color:var(--ink-soft);margin-top:4px;">Khi cả lớp tưởng Toán 12 chỉ để thi… nhưng nó cứu vớt nguyên ngày Chủ Nhật!</div>
-                                </div>
-                            </div>
                         </div>
 
                         <div class="s9-right-emblem rv-zoom d3">
@@ -3138,7 +3110,7 @@
                             <div style="text-align:center;">
                                 <div class="doc-title" style="font-size:52px;color:var(--gold);">B(4; 3)</div>
                                 <div class="mono" style="font-size:20px;color:var(--cream-soft);margin-top:6px;">4 giờ cà phê + 3 trận kéo rank</div>
-                                <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;justify-content:center;"><button type="button" class="tac-btn" id="sparkSlide9Btn" style="font-size:15px;padding:10px 20px;">✦ PHÁO SÁNG</button><button type="button" class="tac-btn" id="popMeme9Btn" style="font-size:15px;padding:10px 20px;background:var(--gold);color:var(--dark);border-color:var(--gold);">⤢ BUNG MEME</button></div>
+                                <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center;"><button type="button" class="tac-btn" id="sparkSlide9Btn" style="font-size:16px;padding:12px 26px;">✦ PHÁO SÁNG CHÚC MỪNG</button></div>
                             </div>
                         </div>
                     </div>
@@ -3587,6 +3559,11 @@
                 this.currNum.textContent = `${String(i + 1).padStart(2, '0')}/${this.slides.length}`;
                 this.prevBtn.disabled = i === 0;
                 this.nextBtn.disabled = i === this.slides.length - 1;
+                const mBtn = document.getElementById('memeTopBtn');
+                if (mBtn && typeof SLIDE_DEFAULT_MEME_SPEC !== 'undefined') {
+                    const hasMeme = Boolean(SLIDE_DEFAULT_MEME_SPEC[i]);
+                    mBtn.style.display = hasMeme ? '' : 'none';
+                }
             }
 
             scheduleAutoAdvance() {
@@ -3683,21 +3660,15 @@
                         fireGoldSparks(1465, 360, 72, 96);
                         SFX.fanfare();
                     }, 3400);
-                    schedulePipMeme('dinhnoc', 4600, 'pip-br', 7000, false, {
-                        sfx: 'muoi_diem',
-                        tag: 'CHỐT HẠ 100%',
-                        title: 'ĐỈNH NÓC, KỊCH TRẦN!',
-                        sub: '4 giờ cà phê + 3 trận = 17 điểm!'
-                    });
                 }
 
                 if (i === 10 && !reduce) {
-                    addSlideTimer(() => playMemeSound('applause', 0.8), 2600);
+                    addSlideTimer(() => playMemeSound('this_is_the_end', 0.85, 7000), 1600);
                     schedulePipMeme('nhom_tiep', 4200, 'pip-bl', 7500, false, {
                         sfx: 'silent',
                         tag: 'KẾT THÚC 12A12',
                         title: 'XIN MỜI NHÓM TIẾP THEO!',
-                        sub: 'Hết giờ diễn rồi — vỗ tay nhẹ cái nha!'
+                        sub: 'Hết giờ diễn rồi — This is the end!'
                     });
                 }
 
@@ -3838,14 +3809,6 @@
                 setSimpState(true, true);
                 SFX.divide();
             }, 3400);
-            if (autoPop) {
-                schedulePipMeme('ngo_ngang', 4600, 'pip-br', 6800, false, {
-                    sfx: 'ten_ten_ten',
-                    tag: 'CHIA 5 GỌN Ơ!',
-                    title: 'NGỠ NGÀNG, NGƠ NGÁC!',
-                    sub: '15x + 10y ≤ 90 chia 5<br>còn 3x + 2y ≤ 18 gọn ơ!'
-                });
-            }
         }
         document.getElementById('toggleSimpBtn')?.addEventListener('click', () => {
             clearSlideTimers();
@@ -3900,12 +3863,6 @@
                 SFX.ding();
                 if (btn) btn.textContent = '↻ VẼ LẠI';
             }, 8600);
-            schedulePipMeme('ngo_ngang', 9800, 'pip-br', 6500, false, {
-                sfx: 'anime_wow',
-                tag: 'LỘ DIỆN 4 ĐỈNH!',
-                title: 'NGHI B(4; 3) MAX LẮM NHA!',
-                sub: 'Qua slide tiếp theo kéo thử xem có nổ 17 điểm không!'
-            });
         }
         document.getElementById('playMapBtn')?.addEventListener('click', () => {
             deck?.stopAutoPlay();
@@ -4399,8 +4356,8 @@
                         sparkAtEl(btn, 58);
                         if (solvedSet.size === 2) {
                             pauseQuizTimer();
-                            playMemeSound('muoi_diem', 0.92);
-                            addSlideTimer(() => { fireGoldSparks(960, 260, 80, 24); playMemeSound('applause', 0.72, 3600); }, 3900);
+                            playMemeSound('muoi_diem', 0.95);
+                            addSlideTimer(() => fireGoldSparks(960, 260, 80, 24), 950);
                             showQuizMeme('perfect', '10 ĐIỂM KHÔNG CÓ NHƯNG!!', 'Cả lớp 12A12 quá đỉnh — phá đảo luôn 2/2 câu!');
                         } else {
                             playMemeSound('anime_wow', 0.85);
@@ -4535,15 +4492,15 @@
            REAL VIRAL VIETNAMESE MEME MP3 ENGINE + MICRO UI SFX
            =================================================== */
         const MEME_SOUNDS = {
-            vine_boom:      { src: 'sounds/vine-boom.mp3',   maxMs: 1400, fallback: () => SFX.boom(1) },
-            ten_ten_ten:    { src: 'sounds/ten-ten-ten.mp3', maxMs: 4200, fallback: () => SFX.divide() },
-            anime_wow:      { src: 'sounds/anime-wow.mp3',   maxMs: 4200, fallback: () => SFX.ding() },
-            con_cai_nit:    { src: 'sounds/con-cai-nit.mp3', maxMs: 3600, fallback: () => SFX.honk() },
-            cuu_tui:        { src: 'sounds/cuu-tui.mp3',     maxMs: 4200, fallback: () => SFX.womp() },
-            bay_muoi_tuoi:  { src: 'sounds/70-tuoi.mp3',     maxMs: 5200, fallback: () => SFX.womp() },
-            muoi_diem:      { src: 'sounds/10-diem.mp3',     maxMs: 4200, fallback: () => SFX.fanfare() },
-            applause:       { src: 'sounds/applause.mp3',    maxMs: 3900, fallback: () => SFX.clap() },
-            sad_violin:     { src: 'sounds/sad-violin.mp3',  maxMs: 4200, fallback: () => SFX.womp() }
+            vine_boom:       { src: 'sounds/vine-boom.mp3',       maxMs: 1400, fallback: () => SFX.boom(1) },
+            ten_ten_ten:     { src: 'sounds/ten-ten-ten.mp3',     maxMs: 4200, fallback: () => SFX.divide() },
+            anime_wow:       { src: 'sounds/anime-wow.mp3',       maxMs: 4200, fallback: () => SFX.ding() },
+            con_cai_nit:     { src: 'sounds/con-cai-nit.mp3',     maxMs: 3600, fallback: () => SFX.honk() },
+            cuu_tui:         { src: 'sounds/cuu-tui.mp3',         maxMs: 4200, fallback: () => SFX.womp() },
+            bay_muoi_tuoi:   { src: 'sounds/70-tuoi.mp3',         maxMs: 5200, fallback: () => SFX.womp() },
+            muoi_diem:       { src: 'sounds/10-diem-only.m4a',    maxMs: 1400, fallback: () => SFX.fanfare() },
+            this_is_the_end: { src: 'sounds/this-is-the-end.mp3', maxMs: 7000, fallback: () => SFX.boom(0.7) },
+            sad_violin:      { src: 'sounds/sad-violin.mp3',      maxMs: 4200, fallback: () => SFX.womp() }
         };
         const audioPool = {};
         const activeAudios = new Set();
@@ -4779,13 +4736,13 @@
         const SLIDE_DEFAULT_MEME_SPEC = [
             { key: 'dinhnoc',   opts: { tag: 'CHIẾN DỊCH 12A12', title: '90.000Đ — 17 ĐIỂM!',    sub: 'Bí kíp tối ưu ngày Chủ Nhật — vừa khít ví, trọn vẹn sức!' } }, // S1
             { key: 'het_vi',    opts: { tag: 'BỐI CẢNH CHỦ NHẬT', title: 'CÒN ĐÚNG 90.000Đ &amp; 10 ĐV NL!', sub: 'Đi cà phê hay kéo rank? Tính kỹ kẻo cháy túi!' } }, // S2
-            { key: 'con_nit',   opts: null }, // S3
-            { key: 'ngo_ngang', opts: { tag: 'CHIA 5 GỌN Ơ!',     title: 'NGỠ NGÀNG, NGƠ NGÁC!',  sub: '15x + 10y ≤ 90 chia 5<br>còn 3x + 2y ≤ 18 gọn ơ!' } }, // S4
+            null, // S3 (meme removed per user request)
+            null, // S4 (meme removed per user request)
             { key: 'ualasao',   opts: null }, // S5
-            { key: 'ngo_ngang', opts: { tag: 'LỘ DIỆN 4 ĐỈNH!',   title: 'NGHI B(4; 3) MAX LẮM NHA!', sub: 'Qua slide tiếp theo kéo thử xem có nổ 17 điểm không!' } }, // S6
+            null, // S6 (meme removed per user request)
             { key: 'dinhnoc',   opts: null }, // S7 (overridden dynamically by hudMemeBox face!)
             { key: 'dinhnoc',   opts: { tag: 'CHỐT HẠ 4 PHƯƠNG ÁN', title: 'B(4; 3) VÔ ĐỊCH — 17 ĐIỂM!', sub: 'Hơn A(6; 0) tận 5 điểm &amp; hơn C(0; 5) tận 2 điểm!' } }, // S8
-            { key: 'dinhnoc',   opts: null }, // S9
+            null, // S9 (meme removed per user request)
             { key: 'muoidiem',  opts: null }, // S10 (overridden dynamically by lastQuizMemeSpec!)
             { key: 'cam_on',    opts: null }  // S11 (overridden by PIP nhom_tiep when PIP is open!)
         ];
@@ -4812,7 +4769,7 @@
             memePip.classList.add('open');
 
             if (customOpts?.sfx === 'silent') {
-                // Keep previous voice/applause playing uninterrupted
+                // Keep previous voice/music playing uninterrupted
             } else if (customOpts?.sfx && MEME_SOUNDS[customOpts.sfx]) {
                 playMemeSound(customOpts.sfx, 0.85);
             } else if (customOpts?.sfx === 'boom') SFX.boom(0.8);
@@ -4863,7 +4820,7 @@
             const MEME_KEY_SOUND = {
                 con_nit: 'con_cai_nit', het_vi: 'sad_violin', ngo_ngang: 'ten_ten_ten',
                 quay_xe: 'cuu_tui', dinhnoc: 'muoi_diem', ong70: 'bay_muoi_tuoi',
-                muoidiem: 'muoi_diem', cam_on: 'applause', nhom_tiep: 'anime_wow',
+                muoidiem: 'muoi_diem', cam_on: 'this_is_the_end', nhom_tiep: 'this_is_the_end',
                 ualasao: 'vine_boom', like: 'anime_wow'
             };
             playMemeSound(MEME_KEY_SOUND[key] || 'vine_boom', 0.85);
@@ -4934,8 +4891,9 @@
         function toggleSlideMeme() {
             if (memeStage.classList.contains('open')) closeMemeStage();
             else {
-                deck?.stopAutoPlay();
                 const spec = getCurrentSlideMemeSpec();
+                if (!spec) return;
+                deck?.stopAutoPlay();
                 openMeme(spec.key, true, 0, spec.opts);
             }
         }
@@ -4954,29 +4912,18 @@
             stopAllMemeSounds();
         });
 
-        // Click any inline meme on Slides 3, 5, 7, 9, 11 to BOOM it huge center-stage!
-        document.querySelectorAll('.s3-meme-strip .meme-card').forEach((card, i) => {
-            card.addEventListener('click', () => openMeme(i === 0 ? 'con_nit' : 'het_vi', true));
-        });
+        // Click any inline meme on Slides 5, 7, 11 to BOOM it huge center-stage!
         document.getElementById('s5MemeTrigger')?.addEventListener('click', () => openMeme('ualasao', true));
         document.getElementById('hudMemeBox')?.addEventListener('click', () => {
             const spec = getCurrentSlideMemeSpec();
-            openMeme(spec.key, true, 0, spec.opts);
+            if (spec) openMeme(spec.key, true, 0, spec.opts);
         });
-        document.querySelector('.stonks-sticker')?.addEventListener('click', () => openMeme('dinhnoc', true));
-        document.getElementById('popMeme9Btn')?.addEventListener('click', () => openMeme('dinhnoc', true));
         document.getElementById('s11MemeTrigger')?.addEventListener('click', () => openMeme('cam_on', true));
 
-        /* Slide 9: Manual celebratory spark button + real meme sound + PIP meme */
+        /* Slide 9: Manual celebratory spark button (no meme popup!) */
         document.getElementById('sparkSlide9Btn')?.addEventListener('click', () => {
             fireGoldSparks(1465, 360, 78, 96);
             SFX.fanfare();
-            schedulePipMeme('dinhnoc', 950, 'pip-br', 6800, false, {
-                sfx: 'muoi_diem',
-                tag: 'CHỐT HẠ 100%',
-                title: 'ĐỈNH NÓC, KỊCH TRẦN!',
-                sub: '4 giờ cà phê + 3 trận = 17 điểm!'
-            });
         });
 
         // Boot deck!
