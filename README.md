@@ -1,6 +1,6 @@
 # Chiến dịch “Giữ lửa tình bạn” — Quy hoạch tuyến tính hai ẩn (Toán 12)
 
-Bài thuyết trình web tương tác (11 slide, chuẩn 16:9, single-file HTML/CSS/JS không cần framework) phong cách **Bright Math Blueprint Atlas** (Bản vẽ Toán học tươi sáng & giấy ô li milimet) cho **Toán 12 — Chuyên đề 2, Bài 3**.
+Bài thuyết trình web tương tác (11 slide, chuẩn 16:9, single-file HTML/CSS/JS không cần framework) phong cách **Bright Math Blueprint Atlas** (Bản vẽ Toán học tươi sáng & giấy ô li milimet) cho **Toán 12 — Chuyên đề 2, Bài 3** — lớp **12A12** (chuẩn hóa đơn vị: `nghìn đồng / .000đ`, `giờ`, `trận`, `đv NL`, `điểm`).
 
 ## Mở xem trực tiếp (GitHub Pages)
 👉 **https://buinhatcuong.github.io/giu-lua-tinh-ban/**
