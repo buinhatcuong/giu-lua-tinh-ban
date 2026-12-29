@@ -378,6 +378,156 @@
             animation-play-state: paused !important;
         }
 
+        /* ===================================================
+           LIVELY COUNT-UP POP + MEME STICKERS (12A12 EDITION)
+           =================================================== */
+        @keyframes numLand {
+            0%   { transform: scale(1) rotate(0deg); }
+            35%  { transform: scale(1.24) rotate(-3deg); text-shadow: 0 0 22px rgba(251, 191, 36, 0.72); }
+            68%  { transform: scale(0.94) rotate(1.5deg); }
+            100% { transform: scale(1) rotate(0deg); text-shadow: none; }
+        }
+        .num-land {
+            display: inline-block;
+            animation: numLand 0.56s cubic-bezier(0.22, 1.45, 0.36, 1);
+            transform-origin: center;
+        }
+        @keyframes scoreBump {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(1.28) rotate(-4deg); }
+            72%  { transform: scale(0.94) rotate(1.5deg); }
+            100% { transform: scale(1); }
+        }
+        .score-bump {
+            display: inline-block;
+            animation: scoreBump 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
+        }
+        [data-count] { display: inline-block; transition: transform 0.2s ease; }
+        [data-count]:hover { transform: scale(1.1) rotate(-2deg); }
+
+        .rc-bar-fill {
+            transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Slide 3 Meme Reaction Strip */
+        .s3-meme-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-top: 28px;
+            flex-shrink: 0;
+        }
+        .meme-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 24px;
+            background: #fffdf5;
+            border: 2.5px dashed var(--dark);
+            box-shadow: 0 10px 24px rgba(15, 76, 129, 0.10);
+            transform: rotate(var(--mrot, -1deg));
+            transition: transform 0.25s var(--ease-cine);
+        }
+        .meme-card:hover { transform: rotate(0deg) translateY(-4px); }
+        .meme-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 3px 9px;
+            background: var(--gold);
+            color: var(--dark);
+            letter-spacing: 0.05em;
+            margin-bottom: 5px;
+        }
+        .meme-cap {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.32;
+        }
+
+        /* Slide 7 Live Meme Face inside HUD */
+        .hud-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .hud-meme-box {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16);
+            border: 3px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+            transition: transform 0.25s var(--ease-stamp);
+        }
+        .hud-meme-box.pop { animation: scoreBump 0.4s var(--ease-stamp); }
+
+        /* Slide 9 STONKS Meme Sticker */
+        .stonks-sticker {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 22px;
+            padding: 12px 22px 12px 14px;
+            background: #ffffff;
+            color: var(--ink);
+            border: 3px solid var(--gold);
+            box-shadow: 0 16px 36px rgba(7, 30, 56, 0.35);
+            transform: rotate(-1.5deg);
+            max-width: 780px;
+        }
+        .stonks-badge {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--sage);
+            letter-spacing: 0.04em;
+            line-height: 1;
+        }
+
+        /* Slide 10 Quiz Dynamic Meme Toast */
+        .quiz-meme-toast {
+            position: absolute;
+            left: 50%;
+            bottom: 94px;
+            transform: translate(-50%, 30px) scale(0.86);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 28px 14px 18px;
+            background: var(--dark);
+            color: #fff;
+            border: 3px solid var(--gold);
+            box-shadow: 0 18px 40px rgba(7, 30, 56, 0.42);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 60;
+            transition: opacity 0.28s ease, transform 0.38s var(--ease-stamp);
+        }
+        .quiz-meme-toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+        }
+        .quiz-meme-toast.is-bad { background: #b91c1c; border-color: #fecaca; }
+        .quiz-meme-toast.is-ok { background: #047857; border-color: #fef08a; }
+        .quiz-meme-toast strong {
+            font-family: var(--font-display);
+            font-size: 26px;
+            letter-spacing: 0.03em;
+            color: #fef08a;
+            display: block;
+            line-height: 1.05;
+        }
+        .quiz-meme-toast span { font-size: 16px; color: #f8fafc; }
+
         /* Auto-spotlight highlight for Slide 8 cards & Slide 4 morph pulse */
         .reel-card {
             transition: transform 0.42s var(--ease-cine), box-shadow 0.42s var(--ease-cine), border-color 0.32s ease;
@@ -2047,7 +2197,7 @@
                         <div class="stamp">ĐÃ CHỐT SỐ</div>
                     </div>
 
-                    <h2 class="doc-title rv d1" style="font-size:70px;margin-bottom:34px;">Hồ sơ quy đổi nguồn lực</h2>
+                    <h2 class="doc-title rv d1" style="font-size:68px;margin-bottom:20px;">Hồ sơ quy đổi nguồn lực</h2>
 
                     <div class="s3-grid">
                         <table class="dossier-table rv-l d2">
@@ -2103,6 +2253,44 @@
 
                             <div class="meaning-bar">
                                 <strong>Câu hỏi đặt ra cho Hội trưởng:</strong> Phân bổ bao nhiêu giờ cà phê và bao nhiêu trận kéo rank để <strong>tổng Điểm Gắn Kết cao nhất</strong> mà không “cháy túi” hay “sập nguồn”?
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hilarious 12A12 Meme Strip -->
+                    <div class="s3-meme-strip rv d4">
+                        <div class="meme-card" style="--mrot:-1.1deg;">
+                            <svg width="78" height="72" viewBox="0 0 80 72" fill="none" aria-hidden="true">
+                                <rect x="8" y="18" width="60" height="42" rx="8" fill="#fef3c7" stroke="#122c4a" stroke-width="3.5"/>
+                                <path d="M8 28 H68" stroke="#122c4a" stroke-width="3"/>
+                                <rect x="48" y="34" width="24" height="14" rx="4" fill="#fbbf24" stroke="#122c4a" stroke-width="3"/>
+                                <circle cx="57" cy="41" r="2.5" fill="#122c4a"/>
+                                <path d="M22 44 Q28 38 34 44" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M24 50 C22 57 26 59 24 62" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M52 10 Q46 4 42 12 Q48 16 52 10 Z" fill="#94a3b8" stroke="#122c4a" stroke-width="1.8"/>
+                                <path d="M52 10 Q58 4 62 12 Q56 16 52 10 Z" fill="#94a3b8" stroke="#122c4a" stroke-width="1.8"/>
+                            </svg>
+                            <div>
+                                <div class="meme-tag">POV: VÍ CUỐI TUẦN</div>
+                                <div class="meme-cap">Mở ví ra thấy đúng 90.000đ + một con bướm bay ngang — cấm tiêu lố 1 đồng!</div>
+                            </div>
+                        </div>
+
+                        <div class="meme-card" style="--mrot:1.0deg;">
+                            <svg width="78" height="72" viewBox="0 0 80 72" fill="none" aria-hidden="true">
+                                <circle cx="34" cy="38" r="25" fill="#e0f2fe" stroke="#122c4a" stroke-width="3.5"/>
+                                <path d="M22 33 Q26 30 30 33" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M38 33 Q42 30 46 33" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M27 47 Q34 43 41 47" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M22 38 C22 41 29 41 29 38" stroke="#64748b" stroke-width="2" fill="none"/>
+                                <path d="M39 38 C39 41 46 41 46 38" stroke="#64748b" stroke-width="2" fill="none"/>
+                                <rect x="61" y="18" width="14" height="36" rx="3" fill="#fff" stroke="#122c4a" stroke-width="2.5"/>
+                                <rect x="65" y="13" width="6" height="5" rx="1" fill="#122c4a"/>
+                                <rect x="64" y="45" width="8" height="6" fill="#ef4444"/>
+                            </svg>
+                            <div>
+                                <div class="meme-tag" style="background:#bae6fd;">POV: NÃO SAU 2 BÀI KIỂM TRA</div>
+                                <div class="meme-cap">Pin còn đúng 1 vạch đỏ (10 đv NL) — chơi quá là sập nguồn tại chỗ!</div>
                             </div>
                         </div>
                     </div>
@@ -2404,7 +2592,10 @@
 
                         <div class="hud-dossier rv-r d2">
                             <div class="hud-main">
-                                <div class="hud-badge opt" id="dashStatus">★ TOÀN THẮNG · ĐỈNH TỐI ƯU</div>
+                                <div class="hud-top-bar">
+                                    <div class="hud-badge opt" id="dashStatus" style="margin-bottom:0;">★ TOÀN THẮNG · ĐỈNH TỐI ƯU</div>
+                                    <div class="hud-meme-box" id="hudMemeBox" title="Biểu cảm meme theo tọa độ"></div>
+                                </div>
                                 <div style="display:flex;justify-content:space-between;align-items:baseline;">
                                     <div>
                                         <div class="mono" style="font-size:14px;color:var(--cream-soft);">TỌA ĐỘ (x; y)</div>
@@ -2592,6 +2783,22 @@
                             <div class="s9-joke rv d5">
                                 “Đỉnh O(0; 0) là tọa độ của team ở nhà lướt TikTok — còn B(4; 3) chính là tọa độ chân ái của tình bạn lớp 12A12!”
                             </div>
+
+                            <div class="stonks-sticker rv-zoom d6">
+                                <svg width="74" height="62" viewBox="0 0 80 64" fill="none" aria-hidden="true">
+                                    <polyline points="6,52 24,38 38,44 64,14" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polygon points="68,8 52,14 64,26" fill="#059669"/>
+                                    <circle cx="28" cy="24" r="14" fill="#fef08a" stroke="#122c4a" stroke-width="3"/>
+                                    <rect x="18" y="19" width="9" height="6" rx="1.5" fill="#122c4a"/>
+                                    <rect x="29" y="19" width="9" height="6" rx="1.5" fill="#122c4a"/>
+                                    <line x1="27" y1="21" x2="29" y2="21" stroke="#122c4a" stroke-width="2"/>
+                                    <path d="M23 30 Q28 34 33 30" stroke="#122c4a" stroke-width="2.5" stroke-linecap="round"/>
+                                </svg>
+                                <div>
+                                    <div class="stonks-badge">STONKS ↑ +17 ĐIỂM</div>
+                                    <div style="font-size:16px;font-weight:600;color:var(--ink-soft);">Khi cả lớp tưởng Toán 12 chỉ để thi… nhưng nó cứu vớt nguyên ngày Chủ Nhật!</div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="s9-right-emblem rv-zoom d3">
@@ -2685,6 +2892,13 @@
                         </div>
                     </div>
                 </div>
+                <div class="quiz-meme-toast" id="quizMemeToast" aria-live="polite">
+                    <div id="qToastIcon"></div>
+                    <div>
+                        <strong id="qToastTitle"></strong>
+                        <span id="qToastSub"></span>
+                    </div>
+                </div>
             </section>
 
             <!-- ===================================================
@@ -2729,6 +2943,9 @@
                             <button type="button" class="tac-btn" id="restartBtn" style="background:var(--crimson);border-color:var(--crimson);color:#fff;padding:16px 36px;font-size:19px;">
                                 ↺ XEM LẠI TỪ ĐẦU
                             </button>
+                            <div style="margin-top:20px;display:inline-block;padding:6px 16px;background:#fef3c7;border:2px dashed var(--gold-deep);color:#92400e;font-family:var(--font-mono);font-size:14px;font-weight:700;transform:rotate(-1.2deg);">
+                                ★ Vỗ tay nhẹ cho nhóm 12A12 — đừng để bài rơi vào miền loại nha!
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2860,22 +3077,59 @@
         /* ===================================================
            2. COUNT-UP NUMBERS
            =================================================== */
-        function runCountUps(slideEl) {
-            slideEl.querySelectorAll('[data-count]').forEach(el => {
-                const target = Number(el.dataset.count);
-                const prefix = el.dataset.prefix || '';
-                const suffix = el.dataset.suffix || '';
-                if (target === 0) { el.textContent = `${prefix}0${suffix}`; return; }
+        function animateSingleCount(el, delay = 0, dur = 1050) {
+            const target = Number(el.dataset.count);
+            const prefix = el.dataset.prefix || '';
+            const suffix = el.dataset.suffix || '';
+            if (prefersReduced()) {
+                el.textContent = (suffix === '.000đ' && target === 0) ? '0đ' : `${prefix}${target}${suffix}`;
+                return;
+            }
+            const run = () => {
+                el.classList.remove('num-land');
+                if (target === 0) {
+                    el.textContent = (suffix === '.000đ') ? '0đ' : `${prefix}0${suffix}`;
+                    void el.offsetWidth;
+                    el.classList.add('num-land');
+                    return;
+                }
                 const start = performance.now();
-                const dur = 950;
                 const tick = (now) => {
                     const t = Math.min(1, (now - start) / dur);
-                    const eased = 1 - Math.pow(1 - t, 3);
-                    const val = t >= 1 ? target : Math.round(eased * target);
+                    // Energetic slot-machine curve (smooth start, crisp bouncy settle)
+                    const eased = t < 0.72
+                        ? 1 - Math.pow(1 - t / 0.72, 2.2) * 0.14 - (1 - t / 0.72) * 0.86
+                        : 0.86 + ((t - 0.72) / 0.28) * 0.14;
+                    const clamped = Math.max(0, Math.min(1, eased));
+                    const val = t >= 1 ? target : Math.round(clamped * target);
                     el.textContent = (suffix === '.000đ' && val === 0) ? '0đ' : `${prefix}${val}${suffix}`;
-                    if (t < 1) requestAnimationFrame(tick);
+                    if (t < 1) {
+                        requestAnimationFrame(tick);
+                    } else {
+                        el.classList.remove('num-land');
+                        void el.offsetWidth;
+                        el.classList.add('num-land');
+                    }
                 };
                 requestAnimationFrame(tick);
+            };
+            if (delay > 0) addSlideTimer(run, delay);
+            else run();
+        }
+
+        function runCountUps(slideEl) {
+            const els = Array.from(slideEl.querySelectorAll('[data-count]'));
+            els.forEach((el, idx) => animateSingleCount(el, idx * 130, 1050));
+            // Also animate Slide 8 score comparison bars from 0% -> target%
+            slideEl.querySelectorAll('.rc-bar-fill').forEach((bar, idx) => {
+                if (!bar.dataset.targetW) bar.dataset.targetW = bar.style.width || '0%';
+                if (prefersReduced()) { bar.style.width = bar.dataset.targetW; return; }
+                bar.style.transition = 'none';
+                bar.style.width = '0%';
+                addSlideTimer(() => {
+                    bar.style.transition = 'width 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+                    bar.style.width = bar.dataset.targetW;
+                }, 260 + idx * 140);
             });
         }
 
@@ -2896,6 +3150,7 @@
             if (typeof stopAutoSweep === 'function') stopAutoSweep();
             document.querySelectorAll('.reel-card.auto-focus').forEach(c => c.classList.remove('auto-focus'));
             if (typeof pauseQuizTimer === 'function') pauseQuizTimer();
+            document.getElementById('quizMemeToast')?.classList.remove('show');
             const pm = document.getElementById('playMapBtn'); if (pm) pm.textContent = '▶ VẼ TỪNG BƯỚC';
             const pc = document.getElementById('playCompareBtn'); if (pc) pc.textContent = '▶ SO SÁNH LẦN LƯỢT';
         }
@@ -3333,7 +3588,12 @@
             const om = m > 90, oe = e > 10, ok = !om && !oe, opt = ok && x === 4 && y === 3;
 
             dashCoord.textContent = `(${x}; ${y})`;
-            dashScore.textContent = sc;
+            if (dashScore.textContent !== String(sc)) {
+                dashScore.textContent = sc;
+                dashScore.classList.remove('score-bump');
+                void dashScore.offsetWidth;
+                dashScore.classList.add('score-bump');
+            }
             moneyVal.textContent = `${m === 0 ? '0đ' : m + '.000đ'} / 90.000đ`;
             energyVal.textContent = `${e} / 10 đv NL`;
             moneyFill.style.width = `${Math.min(100, (m / 90) * 100)}%`;
@@ -3341,14 +3601,27 @@
             moneyFill.className = `m-fill${om ? ' over' : ''}`;
             energyFill.className = `m-fill steel${oe ? ' over' : ''}`;
 
+            const memeFaces = {
+                sleep: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="32" r="22" fill="#e0f2fe" stroke="#122c4a" stroke-width="3"/><path d="M18 30 Q22 34 26 30 M34 30 Q38 34 42 30" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="42" r="4" fill="#122c4a"/><text x="41" y="16" font-family="JetBrains Mono" font-size="13" font-weight="800" fill="#fbbf24">Zzz</text></svg>',
+                dizzy: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#ffedd5" stroke="#122c4a" stroke-width="3"/><circle cx="22" cy="27" r="4" stroke="#ef4444" stroke-width="2.5"/><circle cx="38" cy="27" r="4" stroke="#ef4444" stroke-width="2.5"/><path d="M21 42 Q26 37 30 42 T39 42" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/></svg>',
+                tired: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#dbeafe" stroke="#122c4a" stroke-width="3"/><line x1="18" y1="27" x2="26" y2="27" stroke="#122c4a" stroke-width="3.2" stroke-linecap="round"/><line x1="34" y1="27" x2="42" y2="27" stroke="#122c4a" stroke-width="3.2" stroke-linecap="round"/><path d="M20 33 C20 36 25 36 25 33 M35 33 C35 36 40 36 40 33" stroke="#64748b" stroke-width="2"/><path d="M23 44 Q30 39 37 44" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/></svg>',
+                chad: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#fef08a" stroke="#122c4a" stroke-width="3"/><rect x="13" y="22" width="15" height="9" rx="2" fill="#122c4a"/><rect x="32" y="22" width="15" height="9" rx="2" fill="#122c4a"/><line x1="28" y1="25" x2="32" y2="25" stroke="#122c4a" stroke-width="3"/><path d="M21 40 Q30 48 40 39" stroke="#122c4a" stroke-width="3.5" stroke-linecap="round"/><polygon points="50,6 52,11 57,12 53,16 54,21 50,18 46,21 47,16 43,12 48,11" fill="#fbbf24" stroke="#122c4a" stroke-width="1.2"/></svg>',
+                panic: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#fee2e2" stroke="#b91c1c" stroke-width="3.5"/><circle cx="22" cy="25" r="5" fill="#fff" stroke="#122c4a" stroke-width="2.5"/><circle cx="22" cy="25" r="2" fill="#122c4a"/><circle cx="38" cy="25" r="5" fill="#fff" stroke="#122c4a" stroke-width="2.5"/><circle cx="38" cy="25" r="2" fill="#122c4a"/><ellipse cx="30" cy="42" rx="7" ry="8" fill="#122c4a"/></svg>',
+                meh: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#e0f2fe" stroke="#122c4a" stroke-width="3"/><circle cx="22" cy="27" r="3" fill="#122c4a"/><circle cx="38" cy="27" r="3" fill="#122c4a"/><path d="M22 41 Q30 44 38 39" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/></svg>'
+            };
+            const memeBox = document.getElementById('hudMemeBox');
+            let faceKey = 'meh';
+
             if (!ok) {
+                faceKey = 'panic';
                 dashStatus.className = 'hud-badge bad';
                 dashStatus.textContent = (om && oe) ? '✕ CHÁY TÚI & SẬP NGUỒN' : om ? '✕ CHÁY TÚI (> 90.000đ)' : '✕ SẬP NGUỒN (> 10 đv NL)';
-                dashJoke.textContent = '“Vượt ngoài miền nghiệm rồi — rút lui về nhà ngay!”';
+                dashJoke.textContent = '“BÁO ĐỘNG ĐỎ! Vượt miền nghiệm rồi — quay xe gấp kẻo bị mẹ mắng!”';
             } else if (opt) {
+                faceKey = 'chad';
                 dashStatus.className = 'hud-badge opt';
-                dashStatus.textContent = '★ TOÀN THẮNG · ĐỈNH TỐI ƯU';
-                dashJoke.textContent = '“Tọa độ chân ái của tình bạn lớp 12A12 — vừa khít tiền, trọn vẹn sức!”';
+                dashStatus.textContent = '★ CHÂN ÁI · ĐỈNH TỐI ƯU';
+                dashJoke.textContent = '“Đỉnh cao 12A12! Vừa khít 90.000đ, vừa trọn 10 đv NL — hết nước chấm!”';
                 if (burst) {
                     const st = document.getElementById('deckStage').getBoundingClientRect();
                     const dr = simDot.getBoundingClientRect();
@@ -3357,17 +3630,28 @@
                     fireGoldSparks(sx, sy, 58, 12);
                 }
             } else if (x === 0 && y === 0) {
+                faceKey = 'sleep';
                 dashStatus.className = 'hud-badge'; dashStatus.textContent = '● HỢP LỆ (HƠI BUỒN)';
-                dashJoke.textContent = '“Ở nhà đắp chăn lướt TikTok — tình bạn đứng yên.”';
+                dashJoke.textContent = '“Team hướng nội: ở nhà đắp chăn lướt TikTok — tình bạn đóng băng!”';
             } else if (x === 6 && y === 0) {
-                dashStatus.className = 'hud-badge'; dashStatus.textContent = '● MẶT TRẬN A';
-                dashJoke.textContent = '“Ngồi cà phê 6 giờ khàn cổ, hết 90.000đ mà dư 4 đv NL.”';
+                faceKey = 'dizzy';
+                dashStatus.className = 'hud-badge'; dashStatus.textContent = '● ĐỈNH A(6; 0)';
+                dashJoke.textContent = '“Uống hết sạch 90.000đ, cổ họng bốc khói mà vẫn dư 4 đv NL!”';
             } else if (x === 0 && y === 5) {
-                dashStatus.className = 'hud-badge'; dashStatus.textContent = '● MẶT TRẬN C';
-                dashJoke.textContent = '“Đánh 5 trận cạn pin, vẫn dư 40.000đ chưa kịp tiêu!”';
+                faceKey = 'tired';
+                dashStatus.className = 'hud-badge'; dashStatus.textContent = '● ĐỈNH C(0; 5)';
+                dashJoke.textContent = '“Gánh team sập nguồn, dư 40.000đ ngồi ngắm không kịp tiêu!”';
             } else {
+                faceKey = 'meh';
                 dashStatus.className = 'hud-badge'; dashStatus.textContent = '● TRONG MIỀN NGHIỆM';
-                dashJoke.textContent = `“Kéo thêm về B(4; 3) để tăng thêm ${17 - sc} điểm gắn kết!”`;
+                dashJoke.textContent = `“Kéo thêm về B(4; 3) để húp trọn thêm ${17 - sc} điểm gắn kết nữa!”`;
+            }
+            if (memeBox && memeBox.dataset.face !== faceKey) {
+                memeBox.dataset.face = faceKey;
+                memeBox.innerHTML = memeFaces[faceKey];
+                memeBox.classList.remove('pop');
+                void memeBox.offsetWidth;
+                memeBox.classList.add('pop');
             }
 
             pBtns.forEach(b => {
@@ -3479,9 +3763,30 @@
             fireGoldSparks(sx, sy, count, 10);
         }
 
+        let toastTimer = null;
+        function showQuizMeme(kind, title, sub) {
+            const toast = document.getElementById('quizMemeToast');
+            const iconEl = document.getElementById('qToastIcon');
+            if (!toast || !iconEl) return;
+            const icons = {
+                bad: '<svg width="50" height="50" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="24" fill="#fee2e2" stroke="#fff" stroke-width="3"/><circle cx="21" cy="24" r="5" fill="#fff"/><circle cx="21" cy="24" r="2" fill="#122c4a"/><circle cx="39" cy="24" r="5" fill="#fff"/><circle cx="39" cy="24" r="2" fill="#122c4a"/><ellipse cx="30" cy="42" rx="6" ry="7" fill="#122c4a"/></svg>',
+                ok: '<svg width="50" height="50" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="24" fill="#fef08a" stroke="#122c4a" stroke-width="3"/><rect x="13" y="21" width="15" height="9" rx="2" fill="#122c4a"/><rect x="32" y="21" width="15" height="9" rx="2" fill="#122c4a"/><path d="M21 40 Q30 47 39 39" stroke="#122c4a" stroke-width="3.5" stroke-linecap="round"/></svg>',
+                perfect: '<svg width="50" height="50" viewBox="0 0 60 60" fill="none"><polygon points="10,24 18,8 30,19 42,8 50,24" fill="#fbbf24" stroke="#122c4a" stroke-width="2.5"/><rect x="10" y="24" width="40" height="10" rx="3" fill="#fef08a" stroke="#122c4a" stroke-width="2.5"/><circle cx="30" cy="44" r="10" fill="#fff" stroke="#122c4a" stroke-width="2.5"/><path d="M26 44 L29 47 L35 41" stroke="#059669" stroke-width="3" stroke-linecap="round"/></svg>'
+            };
+            iconEl.innerHTML = icons[kind] || icons.ok;
+            document.getElementById('qToastTitle').textContent = title;
+            document.getElementById('qToastSub').textContent = sub;
+            toast.className = `quiz-meme-toast show ${kind === 'bad' ? 'is-bad' : 'is-ok'}`;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
         function updateScoreUI() {
             scoreVal.textContent = `${solvedSet.size}/2`;
             scorePill.classList.toggle('perfect', solvedSet.size === 2);
+            scoreVal.classList.remove('score-bump');
+            void scoreVal.offsetWidth;
+            scoreVal.classList.add('score-bump');
         }
 
         function pauseQuizTimer() {
@@ -3580,6 +3885,9 @@
                         if (solvedSet.size === 2) {
                             pauseQuizTimer();
                             setTimeout(() => fireGoldSparks(960, 260, 80, 24), 240);
+                            showQuizMeme('perfect', '10 ĐIỂM KHÔNG CÓ NHƯNG!!', 'Cả lớp 12A12 quá đỉnh — phá đảo luôn 2/2 câu!');
+                        } else {
+                            showQuizMeme('ok', 'KHÉT LẸT! CHUẨN BÀI 12A12!', 'Còn 1 câu nữa là giành trọn 2/2 điểm!');
                         }
                     } else {
                         btn.classList.add('wrong');
@@ -3587,6 +3895,7 @@
                         if (badge) badge.textContent = '✕';
                         fb.className = 'q-fb bad';
                         fb.textContent = data.wrongByIdx[idx] || 'Chưa đúng rồi! Thử chọn lại hoặc bấm Gợi ý nhé.';
+                        showQuizMeme('bad', 'Ơ KÌA… TÍNH LẠI COI!', 'Máy tính bỏ túi đâu rồi? Thử bấm Gợi ý hoặc 50/50 nhé!');
                     }
                 });
             });
@@ -3640,6 +3949,19 @@
         document.addEventListener('keydown', e => { if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') toggleEd(); });
 
         /* Slide 8: Click-to-run relaxed spotlight sequence & individual card click */
+        function replayCardMetrics(card) {
+            const numEl = card?.querySelector('[data-count]');
+            if (numEl) animateSingleCount(numEl, 0, 820);
+            const bar = card?.querySelector('.rc-bar-fill');
+            if (bar) {
+                if (!bar.dataset.targetW) bar.dataset.targetW = bar.style.width || '0%';
+                bar.style.transition = 'none';
+                bar.style.width = '0%';
+                void bar.offsetWidth;
+                bar.style.transition = 'width 0.85s cubic-bezier(0.22, 1, 0.36, 1)';
+                bar.style.width = bar.dataset.targetW;
+            }
+        }
         function playCompareSequence() {
             clearSlideTimers();
             const cards = Array.from(document.querySelectorAll('.reel-card'));
@@ -3649,9 +3971,11 @@
             [0, 1, 2, 3].forEach((idx, pos) => {
                 addSlideTimer(() => {
                     cards.forEach(c => c.classList.remove('auto-focus'));
-                    cards[idx]?.classList.add('auto-focus');
+                    const card = cards[idx];
+                    card?.classList.add('auto-focus');
+                    replayCardMetrics(card);
                     if (idx === 3 && btn) btn.textContent = '↻ CHẠY LẠI';
-                }, 150 + pos * 1400);
+                }, 150 + pos * 1550);
             });
         }
         document.getElementById('playCompareBtn')?.addEventListener('click', () => {
@@ -3665,6 +3989,7 @@
                 deck?.stopAutoPlay();
                 document.querySelectorAll('.reel-card').forEach(c => c.classList.remove('auto-focus'));
                 card.classList.add('auto-focus');
+                replayCardMetrics(card);
             });
         });
 
