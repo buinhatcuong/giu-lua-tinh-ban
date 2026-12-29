@@ -11,8 +11,8 @@ Bài thuyết trình web tương tác (11 slide, chuẩn 16:9, single-file HTML/
   - `10-diem-only.m4a` (đã cắt sạch tiếng cười — **chỉ còn đúng câu *“Mười điểm!”***, không còn vỗ tay!)
   - `this-is-the-end.mp3` (nhạc ***This is the end...*** — Adele Skyfall ở **Slide 11**!)
   - `ten-ten-ten.mp3`, `anime-wow.mp3`, `vine-boom.mp3`, `con-cai-nit.mp3`, `cuu-tui.mp3`, `70-tuoi.mp3` (cắt sạch ở `5,2s`), `sad-violin.mp3`.
-- **Đã gỡ meme ở Slide 3, 4, 6, 9** theo yêu cầu (giữ bài gọn gàng, chỉ chạy hiệu ứng `÷ 5`, vẽ đồ thị & pháo sáng sạch sẽ); **nút `MEME`** tự ẩn ở các slide này.
-- **Meme giữ lại ở Slide 5, 7, 8, 10, 11** (nhấn `M` / `⤢` luôn mở đúng meme & chú thích đang hiển thị trên slide).
+- **Đã gỡ meme ở Slide 3, 4, 6, 7, 9** theo yêu cầu (giữ bài gọn gàng, chỉ chạy hiệu ứng `÷ 5`, vẽ đồ thị, quét tọa độ mượt `9s` & pháo sáng sạch sẽ); **nút `MEME`** tự ẩn ở các slide này.
+- **Meme giữ lại ở Slide 5, 8, 10, 11** (nhấn `M` / `⤢` luôn mở đúng meme & chú thích đang hiển thị trên slide).
 - **11 meme Việt Nam trong `memes/`** (~473 KB). Bấm vào bất kỳ meme nào, nút `⤢`, **`MEME`**, hoặc phím **`M`** để bung full **680px** giữa màn hình kèm đúng âm thanh meme đó.
 - **Chế độ tự động chuyển cả bài (`▶` trên góc phải hoặc phím `A`):** Bật lên sẽ tự chạy chậm rãi (`12–19,5s/slide`). Bấm thao tác bất kỳ sẽ dừng ngay.
 
