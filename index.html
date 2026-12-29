@@ -1,0 +1,3645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiến dịch “Giữ lửa tình bạn” — Quy hoạch tuyến tính hai ẩn (Toán 12)</title>
+    <meta name="description" content="Bài thuyết trình tương tác Toán 12 — Chuyên đề 2, Bài 3: Vận dụng hệ bất phương trình bậc nhất hai ẩn giải quyết bài toán tối ưu qua chiến dịch Giữ lửa tình bạn.">
+
+    <!-- Google Fonts with full Vietnamese support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           THEME VARIABLES — WARM CAFÉ × CAMPUS ZINE
+           Edit these to restyle the entire presentation
+           =========================================== */
+        :root {
+            --stage-bg: #0f0c0a;
+            --slide-bg: #fbf6ee;
+
+            /* Light editorial paper palette */
+            --paper: #fbf6ee;
+            --paper-warm: #f3eadc;
+            --paper-card: #fffdf9;
+            --ink: #1e1612;
+            --ink-soft: #594b43;
+            --ink-muted: #7c6d64;
+            --rule: rgba(30, 22, 18, 0.12);
+            --rule-strong: rgba(30, 22, 18, 0.24);
+
+            /* Dark espresso chalkboard palette */
+            --roast: #16110e;
+            --roast-soft: #221b17;
+            --roast-card: #271f1a;
+            --cream: #faf4ea;
+            --cream-soft: #c9beb0;
+            --cream-muted: #9a8d80;
+            --dark-rule: rgba(250, 244, 234, 0.13);
+
+            /* Semantic accents — Coffee, Matcha Pitch, Sunlit Gold */
+            --amber: #c84b1c;
+            --amber-bright: #f27b42;
+            --amber-tint: rgba(200, 75, 28, 0.10);
+            --matcha: #1a6b50;
+            --matcha-bright: #3fc28f;
+            --matcha-tint: rgba(26, 107, 80, 0.11);
+            --gold: #c98600;
+            --gold-bright: #f6c445;
+            --gold-tint: rgba(246, 196, 69, 0.16);
+            --danger: #b42318;
+            --danger-bright: #f97066;
+
+            /* Typography — authored at fixed 1920×1080 stage */
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'Be Vietnam Pro', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            /* Motion */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+            --duration-normal: 0.7s;
+        }
+
+        /* ===========================================
+           BASE RESET
+           =========================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ::selection {
+            background: var(--gold-bright);
+            color: var(--roast);
+        }
+
+        /* ===========================================
+           FIXED 16:9 STAGE: MANDATORY BASE STYLES
+           (viewport-base.css included in full)
+           =========================================== */
+
+        /* 1. Lock the browser viewport */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            color: var(--ink);
+        }
+
+        /* 2. Full-window deck viewport */
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 3. Fixed 16:9 design canvas.
+           JavaScript sets transform: translate(...) scale(...). */
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+            box-shadow: 0 32px 96px rgba(0, 0, 0, 0.65);
+        }
+
+        /* 4. Slides stack inside the fixed stage.
+           Content must be laid out at 1920×1080, not reflowed per device. */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* 5. Keep media inside authored slide bounds */
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* 6. Presentation chrome stays outside the slide design system */
+        .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 14px;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(22, 17, 14, 0.84);
+            border: 1px solid rgba(250, 244, 234, 0.14);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: var(--cream);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            user-select: none;
+        }
+
+        .ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            background: rgba(250, 244, 234, 0.08);
+            color: var(--cream);
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .ctrl-btn:hover:not(:disabled) {
+            background: rgba(246, 196, 69, 0.22);
+            border-color: rgba(246, 196, 69, 0.5);
+        }
+
+        .ctrl-btn:active:not(:disabled) {
+            transform: scale(0.94);
+        }
+
+        .ctrl-btn:focus-visible {
+            outline: 2px solid var(--gold-bright);
+            outline-offset: 2px;
+        }
+
+        .ctrl-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .ctrl-counter {
+            min-width: 66px;
+            text-align: center;
+            color: var(--cream-soft);
+            letter-spacing: 0.06em;
+        }
+
+        .ctrl-counter strong {
+            color: var(--gold-bright);
+        }
+
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: rgba(250, 244, 234, 0.08);
+            z-index: 1001;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 9%;
+            background: linear-gradient(90deg, var(--amber-bright), var(--gold-bright), var(--matcha-bright));
+            transition: width 0.45s var(--ease-out-expo);
+        }
+
+        /* 7. Print one fixed-size slide per page */
+        @media print {
+            html,
+            body {
+                width: 1920px;
+                height: auto;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-viewport {
+                position: static;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-stage {
+                position: static;
+                width: auto;
+                height: auto;
+                transform: none !important;
+                background: none;
+                box-shadow: none;
+            }
+
+            .slide {
+                position: relative;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                width: 1920px;
+                height: 1080px;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .slide:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .deck-controls,
+            .progress-track,
+            .edit-hotzone,
+            .edit-toggle {
+                display: none !important;
+            }
+        }
+
+        /* 8. Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ===========================================
+           INLINE EDITING AFFORDANCE (E KEY / HOTZONE)
+           =========================================== */
+        .edit-hotzone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 88px;
+            height: 88px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+
+        .edit-toggle {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 10001;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            border: 1px solid rgba(250, 244, 234, 0.2);
+            background: rgba(22, 17, 14, 0.9);
+            color: var(--cream);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .edit-toggle.show,
+        .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .edit-toggle.active {
+            background: var(--gold-bright);
+            color: var(--roast);
+            border-color: var(--gold-bright);
+        }
+
+        .editing [contenteditable="true"] {
+            outline: 2px dashed rgba(246, 196, 69, 0.8);
+            outline-offset: 4px;
+            border-radius: 6px;
+            cursor: text;
+        }
+
+        .toast-notice {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10002;
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: var(--roast);
+            color: var(--gold-bright);
+            border: 1px solid rgba(246, 196, 69, 0.4);
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast-notice.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===========================================
+           STAGGERED REVEAL ANIMATIONS
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-34px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.75s var(--ease-out-expo),
+                        transform 0.75s var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal,
+        .slide.visible .reveal-left,
+        .slide.visible .reveal-scale {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        .d1 { transition-delay: 0.06s; }
+        .d2 { transition-delay: 0.14s; }
+        .d3 { transition-delay: 0.22s; }
+        .d4 { transition-delay: 0.30s; }
+        .d5 { transition-delay: 0.38s; }
+        .d6 { transition-delay: 0.46s; }
+
+        /* ===========================================
+           SHARED SLIDE CHROME & BACKGROUNDS
+           =========================================== */
+        .theme-paper {
+            background:
+                radial-gradient(ellipse 900px 620px at 92% 8%, rgba(200, 75, 28, 0.07), transparent 62%),
+                radial-gradient(ellipse 760px 580px at 8% 92%, rgba(26, 107, 80, 0.08), transparent 62%),
+                radial-gradient(rgba(30, 22, 18, 0.085) 1.15px, transparent 1.15px),
+                var(--paper);
+            background-size: auto, auto, 38px 38px, auto;
+            color: var(--ink);
+        }
+
+        .theme-roast {
+            background:
+                radial-gradient(ellipse 1000px 700px at 82% 18%, rgba(242, 123, 66, 0.15), transparent 60%),
+                radial-gradient(ellipse 840px 620px at 14% 88%, rgba(63, 194, 143, 0.12), transparent 60%),
+                linear-gradient(rgba(250, 244, 234, 0.032) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(250, 244, 234, 0.032) 1px, transparent 1px),
+                var(--roast);
+            background-size: auto, auto, 64px 64px, 64px 64px, auto;
+            color: var(--cream);
+        }
+
+        .slide-pad {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 58px 88px 116px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding-bottom: 18px;
+            border-bottom: 1.5px solid var(--rule);
+            margin-bottom: 34px;
+            flex-shrink: 0;
+        }
+
+        .theme-roast .slide-head {
+            border-bottom-color: var(--dark-rule);
+        }
+
+        .head-tag {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--amber);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-roast .head-tag {
+            color: var(--gold-bright);
+        }
+
+        .head-page {
+            font-family: var(--font-mono);
+            font-size: 17px;
+            color: var(--ink-muted);
+            letter-spacing: 0.08em;
+        }
+
+        .theme-roast .head-page {
+            color: var(--cream-muted);
+        }
+
+        .slide-footer {
+            position: absolute;
+            left: 88px;
+            right: 88px;
+            bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            letter-spacing: 0.04em;
+            color: var(--ink-muted);
+        }
+
+        .theme-roast .slide-footer {
+            color: var(--cream-muted);
+        }
+
+        .display-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            line-height: 1.06;
+            letter-spacing: -0.025em;
+            text-wrap: balance;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+        }
+
+        .c-amber { color: var(--amber); }
+        .c-matcha { color: var(--matcha); }
+        .c-gold { color: var(--gold); }
+        .theme-roast .c-amber { color: var(--amber-bright); }
+        .theme-roast .c-matcha { color: var(--matcha-bright); }
+        .theme-roast .c-gold { color: var(--gold-bright); }
+
+        .math-inline {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        /* Subtle SVG line steam animation on cover */
+        @keyframes steamRise {
+            0% { opacity: 0; transform: translateY(8px); }
+            45% { opacity: 0.7; }
+            100% { opacity: 0; transform: translateY(-16px); }
+        }
+        .steam-path { animation: steamRise 3.2s ease-in-out infinite; }
+        .steam-path:nth-child(2) { animation-delay: 1s; }
+        .steam-path:nth-child(3) { animation-delay: 2s; }
+
+        /* Animated graph draw on Slide 6 */
+        .draw-line {
+            stroke-dasharray: 1400;
+            stroke-dashoffset: 1400;
+            transition: stroke-dashoffset 1.1s var(--ease-out-expo), opacity 0.45s ease;
+        }
+        .slide.visible .draw-line.shown {
+            stroke-dashoffset: 0;
+        }
+
+        .poly-fill {
+            opacity: 0;
+            transform-origin: 0% 100%;
+            transition: opacity 0.65s ease;
+        }
+        .slide.visible .poly-fill.shown {
+            opacity: 1;
+        }
+
+        /* ===========================================
+           SLIDE 1: CINEMATIC COVER
+           =========================================== */
+        .s1-grid {
+            display: grid;
+            grid-template-columns: 1.24fr 0.76fr;
+            gap: 64px;
+            flex: 1;
+            align-items: center;
+        }
+
+        .s1-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(246, 196, 69, 0.35);
+            background: rgba(246, 196, 69, 0.08);
+            font-family: var(--font-mono);
+            font-size: 18px;
+            color: var(--gold-bright);
+            margin-bottom: 34px;
+        }
+
+        .s1-title {
+            font-size: 118px;
+            line-height: 1.02;
+            color: var(--cream);
+            margin-bottom: 28px;
+        }
+
+        .s1-title em {
+            font-style: italic;
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+
+        .s1-sub {
+            font-size: 30px;
+            line-height: 1.48;
+            color: var(--cream-soft);
+            max-width: 820px;
+            margin-bottom: 48px;
+        }
+
+        .s1-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 44px;
+            padding-top: 30px;
+            border-top: 1px solid var(--dark-rule);
+        }
+
+        .s1-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .s1-meta-label {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            letter-spacing: 0.08em;
+            color: var(--cream-muted);
+        }
+
+        .s1-meta-val {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .s1-visual {
+            position: relative;
+            background: rgba(39, 31, 26, 0.72);
+            border: 1px solid rgba(250, 244, 234, 0.14);
+            border-radius: 30px;
+            padding: 36px;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+        }
+
+        .s1-visual-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--dark-rule);
+            font-family: var(--font-mono);
+            font-size: 17px;
+            color: var(--cream-soft);
+        }
+
+        .s1-score-pill {
+            background: var(--gold-bright);
+            color: var(--roast);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        /* ===========================================
+           SLIDE 2: BỐI CẢNH THỰC TẾ
+           =========================================== */
+        .s2-grid {
+            display: grid;
+            grid-template-columns: 1.04fr 0.96fr;
+            gap: 80px;
+            flex: 1;
+            align-items: center;
+        }
+
+        .s2-headline {
+            font-size: 74px;
+            line-height: 1.08;
+            color: var(--ink);
+            margin-bottom: 30px;
+        }
+
+        .s2-headline em {
+            color: var(--amber);
+            font-style: italic;
+        }
+
+        .s2-story {
+            font-size: 27px;
+            line-height: 1.62;
+            color: var(--ink-soft);
+            margin-bottom: 38px;
+        }
+
+        .s2-quote {
+            border-left: 5px solid var(--gold);
+            padding: 16px 0 16px 28px;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 28px;
+            line-height: 1.45;
+            color: var(--ink);
+        }
+
+        .s2-bands {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .activity-band {
+            position: relative;
+            border-radius: 26px;
+            padding: 40px 44px;
+            display: grid;
+            grid-template-columns: 96px 1fr;
+            gap: 28px;
+            align-items: center;
+            border: 1.5px solid var(--rule);
+            background: var(--paper-card);
+            box-shadow: 0 14px 36px rgba(30, 22, 18, 0.06);
+        }
+
+        .activity-band.amber-band {
+            border-left: 10px solid var(--amber);
+        }
+
+        .activity-band.matcha-band {
+            border-left: 10px solid var(--matcha);
+            margin-left: 44px;
+        }
+
+        .band-icon {
+            width: 96px;
+            height: 96px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .amber-band .band-icon { background: var(--amber-tint); color: var(--amber); }
+        .matcha-band .band-icon { background: var(--matcha-tint); color: var(--matcha); }
+
+        .band-num {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .amber-band .band-num { color: var(--amber); }
+        .matcha-band .band-num { color: var(--matcha); }
+
+        .band-title {
+            font-family: var(--font-display);
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            color: var(--ink);
+        }
+
+        .band-unit {
+            font-size: 21px;
+            color: var(--ink-soft);
+        }
+
+        .band-unit strong {
+            color: var(--ink);
+            font-family: var(--font-mono);
+        }
+
+        /* ===========================================
+           SLIDE 3: QUY ĐỔI LUẬT CHƠI & GIỚI HẠN
+           =========================================== */
+        .s3-title {
+            font-size: 64px;
+            margin-bottom: 36px;
+            color: var(--ink);
+        }
+
+        .data-matrix {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--paper-card);
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1.5px solid var(--rule);
+            box-shadow: 0 14px 40px rgba(30, 22, 18, 0.06);
+            margin-bottom: 40px;
+        }
+
+        .data-matrix th {
+            text-align: left;
+            padding: 24px 34px;
+            font-family: var(--font-mono);
+            font-size: 17px;
+            letter-spacing: 0.06em;
+            color: var(--cream);
+            background: var(--roast);
+            font-weight: 600;
+        }
+
+        .data-matrix td {
+            padding: 32px 34px;
+            border-top: 1.5px solid var(--rule);
+            vertical-align: middle;
+            font-size: 24px;
+            color: var(--ink);
+        }
+
+        .row-act {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .row-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .row-act-name {
+            font-family: var(--font-display);
+            font-size: 29px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .row-act-note {
+            font-size: 18px;
+            color: var(--ink-muted);
+            margin-top: 4px;
+        }
+
+        .matrix-big {
+            font-family: var(--font-mono);
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .matrix-sub {
+            font-size: 18px;
+            color: var(--ink-soft);
+            margin-top: 6px;
+        }
+
+        .limit-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .limit-card {
+            border-radius: 22px;
+            padding: 28px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            border: 1.5px solid var(--rule);
+            background: var(--paper-warm);
+        }
+
+        .limit-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .limit-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .limit-label {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+            margin-bottom: 4px;
+        }
+
+        .limit-desc {
+            font-size: 21px;
+            color: var(--ink-soft);
+        }
+
+        .limit-num {
+            font-family: var(--font-mono);
+            font-size: 46px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .s3-question {
+            margin-top: auto;
+            padding: 24px 34px;
+            border-radius: 18px;
+            background: var(--roast);
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            font-size: 25px;
+            line-height: 1.38;
+        }
+
+        .s3-question strong {
+            color: var(--gold-bright);
+        }
+
+        /* ===========================================
+           SLIDE 4: BƯỚC 1 — ĐẶT ẨN & HỆ BPT
+           =========================================== */
+        .s4-grid {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 72px;
+            flex: 1;
+            align-items: center;
+        }
+
+        .s4-title {
+            font-size: 62px;
+            color: var(--cream);
+            margin-bottom: 26px;
+        }
+
+        .s4-declare {
+            font-size: 25px;
+            line-height: 1.55;
+            color: var(--cream-soft);
+            padding: 20px 26px;
+            border-radius: 16px;
+            background: rgba(250, 244, 234, 0.05);
+            border: 1px solid var(--dark-rule);
+            margin-bottom: 28px;
+        }
+
+        .s4-declare strong {
+            color: var(--cream);
+        }
+
+        .constraint-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .constraint-item {
+            padding: 22px 28px;
+            border-radius: 18px;
+            background: rgba(39, 31, 26, 0.9);
+            border: 1px solid var(--dark-rule);
+            border-left-width: 7px;
+        }
+
+        .constraint-item.c-budget { border-left-color: var(--amber-bright); }
+        .constraint-item.c-energy { border-left-color: var(--matcha-bright); }
+        .constraint-item.c-real { border-left-color: var(--gold-bright); }
+
+        .ci-head {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ci-math {
+            font-family: var(--font-mono);
+            font-size: 31px;
+            font-weight: 600;
+            color: var(--cream);
+            letter-spacing: -0.01em;
+        }
+
+        .ci-note {
+            font-size: 16px;
+            color: var(--cream-muted);
+            font-weight: 500;
+            font-family: var(--font-mono);
+        }
+
+        .system-showcase {
+            background: #0f0c0a;
+            border: 2px solid rgba(246, 196, 69, 0.42);
+            border-radius: 30px;
+            padding: 58px 52px;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+            position: relative;
+        }
+
+        .system-label {
+            font-family: var(--font-mono);
+            font-size: 17px;
+            letter-spacing: 0.08em;
+            color: var(--gold-bright);
+            margin-bottom: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brace-system {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .brace-svg {
+            width: 44px;
+            height: 310px;
+            flex-shrink: 0;
+            color: var(--gold-bright);
+        }
+
+        .brace-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            font-family: var(--font-mono);
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .toggle-simp-btn {
+            margin-top: 38px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(246, 196, 69, 0.5);
+            background: rgba(246, 196, 69, 0.1);
+            color: var(--gold-bright);
+            font-family: var(--font-body);
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .toggle-simp-btn:hover {
+            background: rgba(246, 196, 69, 0.22);
+        }
+
+        /* ===========================================
+           SLIDE 5: BƯỚC 2 — HÀM MỤC TIÊU
+           =========================================== */
+        .s5-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .s5-kicker {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            color: var(--ink-muted);
+            margin-bottom: 24px;
+            letter-spacing: 0.04em;
+        }
+
+        .s5-formula {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 24px;
+            font-family: var(--font-display);
+            font-size: 148px;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 18px;
+        }
+
+        .term-x {
+            color: var(--amber);
+            border-bottom: 8px solid var(--amber);
+            padding: 0 10px 4px;
+        }
+
+        .term-y {
+            color: var(--matcha);
+            border-bottom: 8px solid var(--matcha);
+            padding: 0 10px 4px;
+        }
+
+        .s5-unit {
+            font-family: var(--font-mono);
+            font-size: 28px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 58px;
+        }
+
+        .s5-annotations {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            width: 100%;
+            max-width: 1320px;
+            margin-bottom: 48px;
+            text-align: left;
+        }
+
+        .s5-note {
+            padding: 32px 38px;
+            border-radius: 24px;
+            background: var(--paper-card);
+            border: 1.5px solid var(--rule);
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 26px;
+            align-items: center;
+        }
+
+        .s5-note-num {
+            font-family: var(--font-mono);
+            font-size: 56px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .s5-note-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--ink);
+        }
+
+        .s5-note-desc {
+            font-size: 20px;
+            color: var(--ink-soft);
+            line-height: 1.45;
+        }
+
+        .s5-twist {
+            max-width: 1320px;
+            width: 100%;
+            padding: 24px 38px;
+            border-radius: 999px;
+            background: var(--paper-warm);
+            border: 1.5px solid var(--rule-strong);
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 27px;
+            color: var(--ink);
+        }
+
+        /* ===========================================
+           SLIDE 6: BƯỚC 3 — MIỀN NGHIỆM OABC (BUILD LIVE)
+           =========================================== */
+        .s6-grid {
+            display: grid;
+            grid-template-columns: 1.28fr 0.72fr;
+            gap: 56px;
+            flex: 1;
+            align-items: center;
+        }
+
+        .graph-panel {
+            background: var(--paper-card);
+            border: 1.5px solid var(--rule);
+            border-radius: 28px;
+            padding: 28px 34px 24px;
+            box-shadow: 0 18px 46px rgba(30, 22, 18, 0.08);
+        }
+
+        .graph-legend {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+        }
+
+        .legend-items {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .leg-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--ink-soft);
+            font-weight: 600;
+        }
+
+        .leg-swatch {
+            width: 24px;
+            height: 5px;
+            border-radius: 4px;
+        }
+
+        .leg-swatch.box {
+            width: 18px;
+            height: 18px;
+            background: rgba(201, 134, 0, 0.24);
+            border: 2px solid var(--gold);
+        }
+
+        .step-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .step-btn {
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1.5px solid var(--rule-strong);
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .step-btn:hover {
+            border-color: var(--ink);
+        }
+
+        .step-btn.active {
+            background: var(--roast);
+            color: var(--gold-bright);
+            border-color: var(--roast);
+        }
+
+        .s6-side-title {
+            font-size: 52px;
+            color: var(--ink);
+            margin-bottom: 18px;
+        }
+
+        .s6-side-intro {
+            font-size: 22px;
+            color: var(--ink-soft);
+            line-height: 1.48;
+            margin-bottom: 26px;
+        }
+
+        .vertex-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .vertex-row {
+            display: grid;
+            grid-template-columns: 122px 1fr;
+            gap: 18px;
+            align-items: center;
+            padding: 20px 24px;
+            border-radius: 20px;
+            background: var(--paper-card);
+            border: 1.5px solid var(--rule);
+        }
+
+        .vertex-row.best {
+            background: var(--roast);
+            color: var(--cream);
+            border-color: var(--gold-bright);
+            border-width: 2px;
+        }
+
+        .v-coord {
+            font-family: var(--font-mono);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--amber);
+        }
+
+        .vertex-row.best .v-coord {
+            color: var(--gold-bright);
+        }
+
+        .v-desc {
+            font-size: 20px;
+            line-height: 1.38;
+            color: var(--ink);
+        }
+
+        .vertex-row.best .v-desc {
+            color: var(--cream);
+        }
+
+        .v-sub {
+            font-size: 16px;
+            color: var(--ink-muted);
+            margin-top: 4px;
+        }
+
+        .vertex-row.best .v-sub {
+            color: var(--cream-soft);
+        }
+
+        /* ===========================================
+           SLIDE 7: INTERACTIVE PLAYGROUND (SIGNATURE)
+           =========================================== */
+        .s7-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 50px;
+            flex: 1;
+            align-items: stretch;
+        }
+
+        .sim-graph-box {
+            background: var(--paper-card);
+            border: 1.5px solid var(--rule);
+            border-radius: 28px;
+            padding: 24px 30px 22px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 18px 46px rgba(30, 22, 18, 0.08);
+        }
+
+        .sim-hint {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 17px;
+            color: var(--ink-soft);
+        }
+
+        .sim-hint strong {
+            color: var(--ink);
+        }
+
+        .sim-svg {
+            width: 100%;
+            flex: 1;
+            cursor: crosshair;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .slider-bar {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 14px;
+            padding: 14px 20px;
+            border-radius: 16px;
+            background: var(--paper-warm);
+            border: 1px solid var(--rule);
+        }
+
+        .slider-label {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+
+        .k-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(30, 22, 18, 0.14);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .k-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--paper-card);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+            cursor: grab;
+        }
+
+        .k-slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--paper-card);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+            cursor: grab;
+        }
+
+        .play-sweep-btn {
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: none;
+            background: var(--roast);
+            color: var(--gold-bright);
+            font-family: var(--font-body);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+
+        .play-sweep-btn:hover {
+            background: #2b221c;
+        }
+
+        .sim-dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .dash-hero {
+            background: var(--roast);
+            color: var(--cream);
+            border-radius: 26px;
+            padding: 32px 36px;
+            border: 2px solid rgba(246, 196, 69, 0.3);
+        }
+
+        .dash-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(63, 194, 143, 0.18);
+            color: var(--matcha-bright);
+            margin-bottom: 18px;
+        }
+
+        .dash-status.optimal {
+            background: var(--gold-bright);
+            color: var(--roast);
+        }
+
+        .dash-status.invalid {
+            background: rgba(249, 112, 102, 0.22);
+            color: var(--danger-bright);
+        }
+
+        .dash-metrics {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .dash-coord {
+            font-family: var(--font-mono);
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .dash-score {
+            text-align: right;
+        }
+
+        .dash-score-label {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            color: var(--cream-muted);
+        }
+
+        .dash-score-num {
+            font-family: var(--font-display);
+            font-size: 68px;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--gold-bright);
+        }
+
+        .dash-joke {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--dark-rule);
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 23px;
+            color: var(--cream-soft);
+            min-height: 54px;
+        }
+
+        .gauge-card {
+            background: var(--paper-card);
+            border: 1.5px solid var(--rule);
+            border-radius: 22px;
+            padding: 24px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .gauge-row-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .gauge-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .gauge-val {
+            font-family: var(--font-mono);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .gauge-track {
+            width: 100%;
+            height: 20px;
+            border-radius: 999px;
+            background: var(--paper-warm);
+            overflow: hidden;
+            border: 1px solid var(--rule);
+        }
+
+        .gauge-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .gauge-fill.amber { background: var(--amber); }
+        .gauge-fill.matcha { background: var(--matcha); }
+        .gauge-fill.over { background: var(--danger); }
+
+        .preset-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .preset-btn {
+            padding: 16px 10px;
+            border-radius: 16px;
+            border: 1.5px solid var(--rule-strong);
+            background: var(--paper-card);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--ink);
+            transform: translateY(-2px);
+        }
+
+        .preset-btn.active {
+            background: var(--roast);
+            color: var(--gold-bright);
+            border-color: var(--roast);
+        }
+
+        .solver-box {
+            padding: 18px 24px;
+            border-radius: 18px;
+            background: var(--paper-warm);
+            border: 1px solid var(--rule);
+            font-family: var(--font-mono);
+            font-size: 18px;
+            color: var(--ink-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .solver-box strong {
+            color: var(--ink);
+            font-size: 19px;
+        }
+
+        /* ===========================================
+           SLIDE 8: BƯỚC 4 — BẢNG XẾP HẠNG 4 ĐỈNH
+           =========================================== */
+        .s8-title {
+            font-size: 62px;
+            color: var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .s8-sub {
+            font-size: 24px;
+            color: var(--ink-soft);
+            margin-bottom: 26px;
+        }
+
+        .scoreboard {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .score-row {
+            display: grid;
+            grid-template-columns: 165px 1fr 220px;
+            gap: 30px;
+            align-items: center;
+            padding: 21px 34px;
+            border-radius: 22px;
+            background: var(--paper-card);
+            border: 1.5px solid var(--rule);
+        }
+
+        .score-row.winner {
+            background: var(--roast);
+            color: var(--cream);
+            border: 2.5px solid var(--gold-bright);
+            box-shadow: 0 20px 52px rgba(22, 17, 14, 0.22);
+        }
+
+        .sr-vertex {
+            font-family: var(--font-mono);
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .score-row.winner .sr-vertex {
+            color: var(--gold-bright);
+        }
+
+        .sr-calc {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            color: var(--ink-soft);
+            margin-bottom: 10px;
+        }
+
+        .score-row.winner .sr-calc {
+            color: var(--cream-soft);
+        }
+
+        .sr-bar-track {
+            width: 100%;
+            height: 28px;
+            border-radius: 999px;
+            background: var(--paper-warm);
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .score-row.winner .sr-bar-track {
+            background: rgba(250, 244, 234, 0.12);
+        }
+
+        .sr-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            width: 0;
+            transition: width 1.1s var(--ease-out-expo);
+        }
+
+        .slide.visible .sr-bar-fill {
+            width: var(--target-w);
+        }
+
+        .sr-bar-fill.fill-o { background: #9c8f86; }
+        .sr-bar-fill.fill-a { background: var(--amber); }
+        .sr-bar-fill.fill-c { background: var(--matcha); }
+        .sr-bar-fill.fill-b { background: linear-gradient(90deg, var(--amber-bright), var(--gold-bright)); }
+
+        .sr-note {
+            font-size: 19px;
+            color: var(--ink-muted);
+        }
+
+        .score-row.winner .sr-note {
+            color: var(--cream-soft);
+        }
+
+        .sr-total {
+            text-align: right;
+        }
+
+        .sr-points {
+            font-family: var(--font-display);
+            font-size: 62px;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--ink);
+        }
+
+        .score-row.winner .sr-points {
+            color: var(--gold-bright);
+        }
+
+        .sr-unit {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+            margin-top: 6px;
+        }
+
+        .score-row.winner .sr-unit {
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+
+        /* ===========================================
+           SLIDE 9: BƯỚC 5 — LỊCH TRÌNH VÀNG (CLIMAX)
+           =========================================== */
+        .s9-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .s9-hero {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 48px;
+        }
+
+        .s9-eyeline {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            color: var(--gold-bright);
+            margin-bottom: 14px;
+            letter-spacing: 0.06em;
+        }
+
+        .s9-title {
+            font-size: 86px;
+            line-height: 1.02;
+            color: var(--cream);
+        }
+
+        .s9-title em {
+            color: var(--gold-bright);
+            font-style: italic;
+        }
+
+        .s9-score-badge {
+            text-align: right;
+            padding: 28px 44px;
+            border-radius: 26px;
+            background: rgba(246, 196, 69, 0.12);
+            border: 2px solid var(--gold-bright);
+            flex-shrink: 0;
+        }
+
+        .s9-score-big {
+            font-family: var(--font-display);
+            font-size: 108px;
+            font-weight: 800;
+            line-height: 0.95;
+            color: var(--gold-bright);
+        }
+
+        .s9-score-sub {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            color: var(--cream-soft);
+            margin-top: 8px;
+        }
+
+        .s9-split {
+            display: grid;
+            grid-template-columns: 1fr 90px 1fr;
+            align-items: center;
+            gap: 20px;
+            margin: 22px 0;
+        }
+
+        .s9-block {
+            padding: 34px 40px;
+            border-radius: 28px;
+            background: var(--roast-card);
+            border: 1.5px solid var(--dark-rule);
+        }
+
+        .s9-block.amber-top { border-top: 8px solid var(--amber-bright); }
+        .s9-block.matcha-top { border-top: 8px solid var(--matcha-bright); }
+
+        .s9-big-num {
+            font-family: var(--font-display);
+            font-size: 84px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .amber-top .s9-big-num { color: var(--amber-bright); }
+        .matcha-top .s9-big-num { color: var(--matcha-bright); }
+
+        .s9-block-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 18px;
+        }
+
+        .s9-stats {
+            display: flex;
+            gap: 22px;
+            font-family: var(--font-mono);
+            font-size: 19px;
+            color: var(--cream-soft);
+        }
+
+        .s9-plus {
+            font-family: var(--font-display);
+            font-size: 72px;
+            color: var(--gold-bright);
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .s9-verify {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+            margin-bottom: 24px;
+        }
+
+        .verify-pill {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 28px;
+            border-radius: 18px;
+            background: rgba(250, 244, 234, 0.06);
+            border: 1px solid var(--dark-rule);
+            font-family: var(--font-mono);
+            font-size: 22px;
+            color: var(--cream);
+        }
+
+        .verify-ok {
+            color: var(--matcha-bright);
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        .s9-joke-bar {
+            padding: 22px 34px;
+            border-radius: 18px;
+            background: var(--gold-bright);
+            color: var(--roast);
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 26px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ===========================================
+           SLIDE 10: MINI QUIZ TƯƠNG TÁC CẢ LỚP
+           =========================================== */
+        .s10-title {
+            font-size: 62px;
+            color: var(--ink);
+            margin-bottom: 34px;
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            flex: 1;
+        }
+
+        .quiz-card {
+            background: var(--paper-card);
+            border: 1.5px solid var(--rule);
+            border-radius: 28px;
+            padding: 36px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 14px 38px rgba(30, 22, 18, 0.06);
+        }
+
+        .quiz-num {
+            font-family: var(--font-mono);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--amber);
+            margin-bottom: 14px;
+            letter-spacing: 0.06em;
+        }
+
+        .quiz-q {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.32;
+            color: var(--ink);
+            margin-bottom: 26px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: auto 0 26px;
+        }
+
+        .q-opt {
+            padding: 28px 24px;
+            border-radius: 18px;
+            border: 1.5px solid var(--rule-strong);
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 24px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .q-opt:hover:not(:disabled) {
+            border-color: var(--ink);
+            transform: translateY(-2px);
+        }
+
+        .q-opt.correct {
+            background: var(--matcha);
+            color: #fff;
+            border-color: var(--matcha);
+        }
+
+        .q-opt.wrong {
+            background: #fee4e2;
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .quiz-feedback {
+            margin-top: auto;
+            min-height: 92px;
+            padding: 18px 22px;
+            border-radius: 16px;
+            background: var(--paper-warm);
+            font-size: 20px;
+            line-height: 1.45;
+            color: var(--ink-soft);
+            display: flex;
+            align-items: center;
+        }
+
+        .quiz-feedback.ok {
+            background: var(--matcha-tint);
+            color: #104634;
+            font-weight: 600;
+        }
+
+        .quiz-feedback.bad {
+            background: rgba(180, 35, 24, 0.1);
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        /* ===========================================
+           SLIDE 11: TỔNG KẾT & CẢM ƠN
+           =========================================== */
+        .s11-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: 10px;
+        }
+
+        .s11-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .recap-step {
+            padding: 30px 28px;
+            border-radius: 22px;
+            background: var(--roast-card);
+            border: 1px solid var(--dark-rule);
+        }
+
+        .rs-num {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--gold-bright);
+            margin-bottom: 12px;
+        }
+
+        .rs-title {
+            font-family: var(--font-display);
+            font-size: 29px;
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 10px;
+        }
+
+        .rs-desc {
+            font-size: 19px;
+            line-height: 1.48;
+            color: var(--cream-soft);
+        }
+
+        .s11-finale {
+            text-align: center;
+            padding: 38px 56px;
+            border-radius: 32px;
+            background: rgba(250, 244, 234, 0.04);
+            border: 1.5px solid rgba(246, 196, 69, 0.3);
+        }
+
+        .s11-thanks {
+            font-family: var(--font-display);
+            font-size: 86px;
+            font-weight: 800;
+            line-height: 1.06;
+            color: var(--cream);
+            margin-bottom: 22px;
+        }
+
+        .s11-thanks em {
+            color: var(--gold-bright);
+            font-style: italic;
+        }
+
+        .s11-tagline {
+            font-size: 28px;
+            color: var(--cream-soft);
+            max-width: 1120px;
+            margin: 0 auto 30px;
+            line-height: 1.48;
+        }
+
+        .s11-restart {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 999px;
+            border: none;
+            background: var(--gold-bright);
+            color: var(--roast);
+            font-family: var(--font-body);
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .s11-restart:hover {
+            transform: scale(1.04);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top progress indicator outside stage -->
+    <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Inline editing hotzone & toggle (JS-controlled hover grace period) -->
+    <div class="edit-hotzone" title="Chỉnh sửa nội dung (E)"></div>
+    <button class="edit-toggle" id="editToggle" title="Bật/tắt chế độ sửa chữ (phím E)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span id="editToggleLabel">Sửa chữ (E)</span>
+    </button>
+    <div class="toast-notice" id="toastNotice">Đã lưu thay đổi</div>
+
+    <!-- Fixed 16:9 presentation viewport -->
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- ===================================================
+                 SLIDE 1: TRANG BÌA (DARK ROAST CINEMATIC HERO)
+                 =================================================== -->
+            <section class="slide theme-roast active" aria-label="Trang bìa">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">TOÁN 12 · CHUYÊN ĐỀ 2 · BÀI 3</div>
+                        <div class="head-page">01 / 11</div>
+                    </div>
+
+                    <div class="s1-grid">
+                        <div>
+                            <div class="s1-badge reveal d1">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                                <span>QUY HOẠCH TUYẾN TÍNH HAI ẨN</span>
+                            </div>
+
+                            <h1 class="display-title s1-title reveal d2">
+                                Chiến dịch<br><em>“Giữ lửa<br>tình bạn”</em>
+                            </h1>
+
+                            <p class="s1-sub reveal d3">
+                                Đi cà phê tám chuyện hay kéo rank xuyên chiều? Dùng hệ bất phương trình bậc nhất hai ẩn để tìm lịch trình Chủ Nhật <strong>vui hết nấc — không cháy túi, không sập nguồn.</strong>
+                            </p>
+
+                            <div class="s1-meta-row reveal d4">
+                                <div class="s1-meta-item">
+                                    <span class="s1-meta-label">ĐỐI TƯỢNG</span>
+                                    <span class="s1-meta-val">Hội bạn thân Lớp 12A</span>
+                                </div>
+                                <div class="s1-meta-item">
+                                    <span class="s1-meta-label">MỤC TIÊU</span>
+                                    <span class="s1-meta-val">Tối đa Điểm Gắn Kết</span>
+                                </div>
+                                <div class="s1-meta-item">
+                                    <span class="s1-meta-label">ĐIỀU KHIỂN</span>
+                                    <span class="s1-meta-val">Phím ← → hoặc Space</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Artistic cover preview graph -->
+                        <div class="s1-visual reveal-scale d3">
+                            <svg viewBox="0 0 560 470" width="100%" height="470" aria-label="Đồ thị miền nghiệm OABC">
+                                <defs>
+                                    <linearGradient id="coverPoly" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f6c445" stop-opacity="0.34"/>
+                                        <stop offset="100%" stop-color="#f27b42" stop-opacity="0.16"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Subtle grid -->
+                                <g stroke="rgba(250,244,234,0.08)" stroke-width="1">
+                                    <line x1="70" y1="30" x2="70" y2="410"/>
+                                    <line x1="150" y1="30" x2="150" y2="410"/>
+                                    <line x1="230" y1="30" x2="230" y2="410"/>
+                                    <line x1="310" y1="30" x2="310" y2="410"/>
+                                    <line x1="390" y1="30" x2="390" y2="410"/>
+                                    <line x1="470" y1="30" x2="470" y2="410"/>
+                                    <line x1="70" y1="410" x2="530" y2="410"/>
+                                    <line x1="70" y1="334" x2="530" y2="334"/>
+                                    <line x1="70" y1="258" x2="530" y2="258"/>
+                                    <line x1="70" y1="182" x2="530" y2="182"/>
+                                    <line x1="70" y1="106" x2="530" y2="106"/>
+                                    <line x1="70" y1="30" x2="530" y2="30"/>
+                                </g>
+                                <!-- Axes (x: 0..10 mapped 70..470 => 40px/unit; y: 0..10 mapped 410..30 => 38px/unit) -->
+                                <g stroke="rgba(250,244,234,0.45)" stroke-width="2">
+                                    <line x1="70" y1="410" x2="520" y2="410"/>
+                                    <line x1="70" y1="410" x2="70" y2="22"/>
+                                </g>
+                                <!-- Feasible polygon O(0,0), A(6,0), B(4,3), C(0,5) -->
+                                <polygon points="70,410 310,410 230,296 70,220" fill="url(#coverPoly)" stroke="#f6c445" stroke-width="2.5"/>
+                                <!-- Lines -->
+                                <line x1="70" y1="68" x2="310" y2="410" stroke="#f27b42" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="70" y1="220" x2="470" y2="410" stroke="#3fc28f" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Optimal iso-profit line 2x+3y=17 => x=0:y=5.67(194.7), x=8.5:y=0(410) -->
+                                <line x1="70" y1="194.7" x2="410" y2="410" stroke="#f6c445" stroke-width="2.5" stroke-dasharray="10 8"/>
+                                <!-- Vertices -->
+                                <circle cx="70" cy="410" r="7" fill="#faf4ea"/>
+                                <circle cx="310" cy="410" r="8" fill="#f27b42"/>
+                                <circle cx="70" cy="220" r="8" fill="#3fc28f"/>
+                                <circle cx="230" cy="296" r="18" fill="rgba(246,196,69,0.28)"/>
+                                <circle cx="230" cy="296" r="10" fill="#f6c445" stroke="#16110e" stroke-width="3"/>
+                                <!-- Labels -->
+                                <text x="525" y="416" fill="#c9beb0" font-family="JetBrains Mono" font-size="18">x</text>
+                                <text x="63" y="16" fill="#c9beb0" font-family="JetBrains Mono" font-size="18">y</text>
+                                <text x="86" y="394" fill="#c9beb0" font-family="JetBrains Mono" font-size="17">O(0;0)</text>
+                                <text x="282" y="446" fill="#f27b42" font-family="JetBrains Mono" font-size="17" font-weight="700">A(6;0)</text>
+                                <text x="86" y="190" fill="#3fc28f" font-family="JetBrains Mono" font-size="17" font-weight="700">C(0;5)</text>
+                                <text x="256" y="286" fill="#f6c445" font-family="JetBrains Mono" font-size="22" font-weight="700">B(4; 3)</text>
+                                <polygon points="366,271 369,278 377,278 370,283 373,290 366,285 359,290 362,283 355,278 363,278" fill="#f6c445"/>
+                                <!-- Tiny coffee steam flourish -->
+                                <g stroke="#f6c445" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7" transform="translate(430, 82)">
+                                    <path class="steam-path" d="M10 38 C4 26, 16 18, 10 6"/>
+                                    <path class="steam-path" d="M26 38 C20 26, 32 18, 26 6"/>
+                                    <path class="steam-path" d="M42 38 C36 26, 48 18, 42 6"/>
+                                </g>
+                            </svg>
+                            <div class="s1-visual-caption">
+                                <span>F(x; y) = 2x + 3y → max</span>
+                                <span class="s1-score-pill">Fmax = 17</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>GIỮ LỬA TÌNH BẠN · CHỦ NHẬT TỐI ƯU</span>
+                        <span>TOÁN 12 KẾT NỐI TRI THỨC</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 2: BỐI CẢNH THỰC TẾ (CREAM EDITORIAL SPLIT)
+                 =================================================== -->
+            <section class="slide theme-paper" aria-label="Bối cảnh thực tế">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">01 · BỐI CẢNH THỰC TẾ</div>
+                        <div class="head-page">02 / 11</div>
+                    </div>
+
+                    <div class="s2-grid">
+                        <div>
+                            <h2 class="display-title s2-headline reveal d1">
+                                Sau một tuần kiểm tra <em>“bầm dập”</em>, Chủ Nhật đi đâu?
+                            </h2>
+                            <p class="s2-story reveal d2">
+                                Sau loạt bài kiểm tra 15 phút và 1 tiết căng thẳng, hội bạn thân lớp 12A quyết định dành trọn ngày Chủ Nhật để tụ tập xả hơi và gắn kết tình cảm.
+                            </p>
+                            <blockquote class="s2-quote reveal d3">
+                                “Hội bàn tròn họp khẩn và thống nhất hai hoạt động chính — giờ cần Hội trưởng chia lịch sao cho vui nhất!”
+                            </blockquote>
+                        </div>
+
+                        <div class="s2-bands">
+                            <div class="activity-band amber-band reveal d2">
+                                <div class="band-icon">
+                                    <!-- Coffee cup SVG icon -->
+                                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                                        <line x1="6" y1="2" x2="6" y2="4"/>
+                                        <line x1="10" y1="2" x2="10" y2="4"/>
+                                        <line x1="14" y1="2" x2="14" y2="4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="band-num">HOẠT ĐỘNG 01 · ẨN x</div>
+                                    <h3 class="band-title">Cà phê chạy deadline &amp; tám chuyện</h3>
+                                    <p class="band-unit">Tính theo <strong>giờ</strong> — ngồi tám chuyện càng lâu càng mỏi miệng</p>
+                                </div>
+                            </div>
+
+                            <div class="activity-band matcha-band reveal d4">
+                                <div class="band-icon">
+                                    <!-- Gamepad SVG icon -->
+                                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="6" y1="11" x2="10" y2="11"/>
+                                        <line x1="8" y1="9" x2="8" y2="13"/>
+                                        <line x1="15" y1="12" x2="15.01" y2="12"/>
+                                        <line x1="18" y1="10" x2="18.01" y2="10"/>
+                                        <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="band-num">HOẠT ĐỘNG 02 · ẨN y</div>
+                                    <h3 class="band-title">Kéo rank / Đá banh giao hữu</h3>
+                                    <p class="band-unit">Tính theo <strong>trận</strong> — vui hết cỡ nhưng gánh team cực tốn sức</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>ĐẶT VẤN ĐỀ · 2 HOẠT ĐỘNG</span>
+                        <span>QUY HOẠCH TUYẾN TÍNH</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 3: QUY ĐỔI LUẬT CHƠI & GIỚI HẠN
+                 =================================================== -->
+            <section class="slide theme-paper" aria-label="Quy đổi điểm gắn kết và giới hạn">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">02 · SỐ LIỆU &amp; GIỚI HẠN</div>
+                        <div class="head-page">03 / 11</div>
+                    </div>
+
+                    <h2 class="display-title s3-title reveal d1">Quy đổi Điểm Gắn Kết &amp; “giới hạn chí mạng”</h2>
+
+                    <table class="data-matrix reveal d2">
+                        <thead>
+                            <tr>
+                                <th style="width: 34%;">HOẠT ĐỘNG</th>
+                                <th style="width: 22%;">CHI PHÍ (QUỸ ĐEN)</th>
+                                <th style="width: 22%;">NĂNG LƯỢNG</th>
+                                <th style="width: 22%;">ĐIỂM GẮN KẾT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="row-act">
+                                        <span class="row-dot" style="background: var(--amber);"></span>
+                                        <div>
+                                            <div class="row-act-name">1 giờ ngồi cà phê (x)</div>
+                                            <div class="row-act-note">Tiền nước · Nói nhiều mỏi miệng</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="matrix-big c-amber">15.000đ</div>
+                                    <div class="matrix-sub">mỗi giờ</div>
+                                </td>
+                                <td>
+                                    <div class="matrix-big">1 đv</div>
+                                    <div class="matrix-sub">năng lượng</div>
+                                </td>
+                                <td>
+                                    <div class="matrix-big c-gold">+2 điểm</div>
+                                    <div class="matrix-sub">Điểm Gắn Kết</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="row-act">
+                                        <span class="row-dot" style="background: var(--matcha);"></span>
+                                        <div>
+                                            <div class="row-act-name">1 trận kéo rank / đá banh (y)</div>
+                                            <div class="row-act-note">Tiền máy / sân · Gánh team mệt</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="matrix-big c-amber">10.000đ</div>
+                                    <div class="matrix-sub">mỗi trận</div>
+                                </td>
+                                <td>
+                                    <div class="matrix-big">2 đv</div>
+                                    <div class="matrix-sub">năng lượng</div>
+                                </td>
+                                <td>
+                                    <div class="matrix-big c-gold">+3 điểm</div>
+                                    <div class="matrix-sub">Điểm Gắn Kết</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="limit-strip reveal d3">
+                        <div class="limit-card">
+                            <div class="limit-left">
+                                <div class="limit-icon" style="background: var(--amber-tint); color: var(--amber);">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="limit-label">GIỚI HẠN VÍ TIỀN</div>
+                                    <div class="limit-desc">Quỹ đen mỗi thành viên tối đa</div>
+                                </div>
+                            </div>
+                            <div class="limit-num c-amber">90.000đ</div>
+                        </div>
+
+                        <div class="limit-card">
+                            <div class="limit-left">
+                                <div class="limit-icon" style="background: var(--matcha-tint); color: var(--matcha);">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="10" y1="10" x2="10" y2="14"/></svg>
+                                </div>
+                                <div>
+                                    <div class="limit-label">GIỚI HẠN SỨC KHỎE</div>
+                                    <div class="limit-desc">Hết mức này là cả đám sập nguồn</div>
+                                </div>
+                            </div>
+                            <div class="limit-num c-matcha">10 đv</div>
+                        </div>
+                    </div>
+
+                    <div class="s3-question reveal d4">
+                        <span><strong>Câu hỏi cho Hội trưởng:</strong> Phân bổ bao nhiêu giờ cà phê và bao nhiêu trận kéo rank/đá banh để <strong>tổng Điểm Gắn Kết cao nhất</strong> mà không “cháy túi” hay “sập nguồn”?</span>
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#f6c445" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>ĐƠN VỊ TIỀN: NGHÌN ĐỒNG</span>
+                        <span>ĐGK = ĐIỂM GẮN KẾT</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 4: BƯỚC 1 — ĐẶT ẨN & HỆ BPT (DARK BLUEPRINT)
+                 =================================================== -->
+            <section class="slide theme-roast" aria-label="Bước 1 Đặt ẩn và lập hệ bất phương trình">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">03 · BƯỚC 1 / 5</div>
+                        <div class="head-page">04 / 11</div>
+                    </div>
+
+                    <div class="s4-grid">
+                        <div>
+                            <h2 class="display-title s4-title reveal d1">Đặt ẩn &amp; lập hệ bất phương trình</h2>
+
+                            <div class="s4-declare reveal d2">
+                                Gọi <strong class="c-amber">x</strong> là số giờ ngồi cà phê và <strong class="c-matcha">y</strong> là số trận kéo rank / đá banh của cả nhóm (<span class="mono">x, y ≥ 0</span>).
+                            </div>
+
+                            <div class="constraint-list">
+                                <div class="constraint-item c-budget reveal d3">
+                                    <div class="ci-head">
+                                        <span class="c-amber">1. Ràng buộc quỹ đen (tối đa 90.000đ)</span>
+                                        <span class="ci-note">chia 2 vế cho 5</span>
+                                    </div>
+                                    <div class="ci-math">15x + 10y ≤ 90 ⇔ 3x + 2y ≤ 18</div>
+                                </div>
+
+                                <div class="constraint-item c-energy reveal d4">
+                                    <div class="ci-head">
+                                        <span class="c-matcha">2. Ràng buộc năng lượng (tối đa 10 đơn vị)</span>
+                                        <span class="ci-note">sức khỏe cả nhóm</span>
+                                    </div>
+                                    <div class="ci-math">1x + 2y ≤ 10 ⇔ x + 2y ≤ 10</div>
+                                </div>
+
+                                <div class="constraint-item c-real reveal d5">
+                                    <div class="ci-head">
+                                        <span class="c-gold">3. Điều kiện thực tế</span>
+                                        <span class="ci-note">không có số âm</span>
+                                    </div>
+                                    <div class="ci-math">x ≥ 0 ;&nbsp;&nbsp; y ≥ 0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="system-showcase reveal-scale d3">
+                            <div class="system-label">
+                                <span>HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN</span>
+                                <span id="simpBadge">ĐÃ RÚT GỌN</span>
+                            </div>
+
+                            <div class="brace-system">
+                                <svg class="brace-svg" viewBox="0 0 44 310" fill="none" aria-hidden="true">
+                                    <path d="M40 6 C20 6, 20 26, 20 56 L20 124 C20 144, 14 155, 4 155 C14 155, 20 166, 20 186 L20 254 C20 284, 20 304, 40 304"
+                                          stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                                </svg>
+                                <div class="brace-rows">
+                                    <div class="c-amber" id="sysLine1">3x + 2y ≤ 18</div>
+                                    <div class="c-matcha">x + 2y ≤ 10</div>
+                                    <div style="color: var(--cream);">x ≥ 0</div>
+                                    <div style="color: var(--cream);">y ≥ 0</div>
+                                </div>
+                            </div>
+
+                            <button class="toggle-simp-btn" id="toggleSimpBtn" type="button">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+                                <span id="toggleSimpText">Xem dạng ban đầu (15x + 10y ≤ 90)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>MÔ HÌNH HÓA TOÁN HỌC</span>
+                        <span>BƯỚC 1: HỆ RÀNG BUỘC</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 5: BƯỚC 2 — HÀM MỤC TIÊU
+                 =================================================== -->
+            <section class="slide theme-paper" aria-label="Bước 2 Thiết lập hàm mục tiêu">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">04 · BƯỚC 2 / 5</div>
+                        <div class="head-page">05 / 11</div>
+                    </div>
+
+                    <div class="s5-wrap">
+                        <div class="s5-kicker reveal d1">TỔNG ĐIỂM GẮN KẾT CỦA HỘI BẠN THÂN LỚP 12A</div>
+
+                        <div class="s5-formula reveal d2">
+                            <span>F(x; y) =</span>
+                            <span class="term-x">2x</span>
+                            <span>+</span>
+                            <span class="term-y">3y</span>
+                        </div>
+
+                        <div class="s5-unit reveal d3">(đơn vị: điểm) → tìm giá trị lớn nhất</div>
+
+                        <div class="s5-annotations reveal d4">
+                            <div class="s5-note">
+                                <div class="s5-note-num c-amber">2x</div>
+                                <div>
+                                    <div class="s5-note-title">Điểm từ cà phê tám chuyện</div>
+                                    <div class="s5-note-desc">Mỗi giờ ngồi cà phê cộng thêm <strong>2 điểm</strong> gắn kết (tốn 15k và 1 năng lượng).</div>
+                                </div>
+                            </div>
+
+                            <div class="s5-note">
+                                <div class="s5-note-num c-matcha">3y</div>
+                                <div>
+                                    <div class="s5-note-title">Điểm từ kéo rank / đá banh</div>
+                                    <div class="s5-note-desc">Mỗi trận cộng thêm <strong>3 điểm</strong> gắn kết (tốn 10k nhưng hao gấp đôi năng lượng).</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="s5-twist reveal d5">
+                            “Hệ số 3 &gt; 2 — vậy có nên dồn hết sức đi đánh giải 5 trận liên tiếp? Hãy vẽ miền nghiệm để kiểm chứng!”
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>HÀM MỤC TIÊU TUYẾN TÍNH</span>
+                        <span>BƯỚC 2: F(x; y) = 2x + 3y</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 6: BƯỚC 3 — MIỀN NGHIỆM OABC (STEP BUILDER)
+                 =================================================== -->
+            <section class="slide theme-paper" aria-label="Bước 3 Vẽ miền nghiệm và tìm tọa độ đỉnh">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">05 · BƯỚC 3 / 5</div>
+                        <div class="head-page">06 / 11</div>
+                    </div>
+
+                    <div class="s6-grid">
+                        <div class="graph-panel reveal-scale d1">
+                            <div class="graph-legend">
+                                <div class="legend-items">
+                                    <span class="leg-chip"><span class="leg-swatch" style="background: var(--amber);"></span>d₁: 3x + 2y = 18</span>
+                                    <span class="leg-chip"><span class="leg-swatch" style="background: var(--matcha);"></span>d₂: x + 2y = 10</span>
+                                    <span class="leg-chip"><span class="leg-swatch box"></span>Miền nghiệm OABC</span>
+                                </div>
+                            </div>
+
+                            <!-- Crisp SVG coordinate plane: x in [0,11], y in [0,10]
+                                 origin (95, 585), x-scale 66px/u (95 -> 821), y-scale 52px/u (585 -> 65) -->
+                            <svg id="buildSvg" viewBox="0 0 880 655" width="100%" height="585" aria-label="Đồ thị từng bước miền nghiệm OABC">
+                                <defs>
+                                    <linearGradient id="polyGrad6" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#c98600" stop-opacity="0.28"/>
+                                        <stop offset="100%" stop-color="#c84b1c" stop-opacity="0.14"/>
+                                    </linearGradient>
+                                    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e1612"/>
+                                    </marker>
+                                </defs>
+
+                                <!-- Gridlines -->
+                                <g stroke="rgba(30,22,18,0.10)" stroke-width="1">
+                                    <!-- Vertical x=1..11 -->
+                                    <line x1="161" y1="65" x2="161" y2="585"/>
+                                    <line x1="227" y1="65" x2="227" y2="585"/>
+                                    <line x1="293" y1="65" x2="293" y2="585"/>
+                                    <line x1="359" y1="65" x2="359" y2="585"/>
+                                    <line x1="425" y1="65" x2="425" y2="585"/>
+                                    <line x1="491" y1="65" x2="491" y2="585"/>
+                                    <line x1="557" y1="65" x2="557" y2="585"/>
+                                    <line x1="623" y1="65" x2="623" y2="585"/>
+                                    <line x1="689" y1="65" x2="689" y2="585"/>
+                                    <line x1="755" y1="65" x2="755" y2="585"/>
+                                    <line x1="821" y1="65" x2="821" y2="585"/>
+                                    <!-- Horizontal y=1..10 -->
+                                    <line x1="95" y1="533" x2="821" y2="533"/>
+                                    <line x1="95" y1="481" x2="821" y2="481"/>
+                                    <line x1="95" y1="429" x2="821" y2="429"/>
+                                    <line x1="95" y1="377" x2="821" y2="377"/>
+                                    <line x1="95" y1="325" x2="821" y2="325"/>
+                                    <line x1="95" y1="273" x2="821" y2="273"/>
+                                    <line x1="95" y1="221" x2="821" y2="221"/>
+                                    <line x1="95" y1="169" x2="821" y2="169"/>
+                                    <line x1="95" y1="117" x2="821" y2="117"/>
+                                    <line x1="95" y1="65" x2="821" y2="65"/>
+                                </g>
+
+                                <!-- Feasible polygon O(0,0)=(95,585), A(6,0)=(491,585), B(4,3)=(359,429), C(0,5)=(95,325) -->
+                                <polygon id="bPoly" class="poly-fill shown" points="95,585 491,585 359,429 95,325" fill="url(#polyGrad6)" stroke="#c98600" stroke-width="2.5"/>
+                                <text id="bPolyText" class="poly-fill shown" x="180" y="512" font-family="Be Vietnam Pro" font-size="22" font-weight="700" fill="#7c5200">Miền nghiệm OABC</text>
+
+                                <!-- Dashed projections for B(4,3) -->
+                                <g id="bProj" style="transition: opacity 0.45s ease;">
+                                    <line x1="359" y1="429" x2="359" y2="585" stroke="#c98600" stroke-width="2" stroke-dasharray="6 6"/>
+                                    <line x1="359" y1="429" x2="95" y2="429" stroke="#c98600" stroke-width="2" stroke-dasharray="6 6"/>
+                                </g>
+
+                                <!-- Axes -->
+                                <line x1="95" y1="585" x2="846" y2="585" stroke="#1e1612" stroke-width="2.8" marker-end="url(#arrowDark)"/>
+                                <line x1="95" y1="585" x2="95" y2="40" stroke="#1e1612" stroke-width="2.8" marker-end="url(#arrowDark)"/>
+
+                                <!-- Boundary line d1: (0,9)=(95,117) -> (6,0)=(491,585) -->
+                                <line id="bLine1" class="draw-line shown" x1="95" y1="117" x2="491" y2="585" stroke="#c84b1c" stroke-width="5" stroke-linecap="round"/>
+                                <text id="bLabel1" x="172" y="176" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#c84b1c" style="transition:opacity 0.4s;">3x + 2y = 18</text>
+
+                                <!-- Boundary line d2: (0,5)=(95,325) -> (10,0)=(755,585) -->
+                                <line id="bLine2" class="draw-line shown" x1="95" y1="325" x2="755" y2="585" stroke="#1a6b50" stroke-width="5" stroke-linecap="round"/>
+                                <text id="bLabel2" x="556" y="476" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#1a6b50" style="transition:opacity 0.4s;">x + 2y = 10</text>
+
+                                <!-- Tick numbers -->
+                                <g font-family="JetBrains Mono" font-size="16" fill="#594b43" text-anchor="middle">
+                                    <text x="95" y="613">0</text>
+                                    <text x="161" y="613">1</text>
+                                    <text x="227" y="613">2</text>
+                                    <text x="293" y="613">3</text>
+                                    <text x="359" y="613" font-weight="700" fill="#1e1612">4</text>
+                                    <text x="425" y="613">5</text>
+                                    <text x="491" y="613" font-weight="700" fill="#c84b1c">6</text>
+                                    <text x="557" y="613">7</text>
+                                    <text x="623" y="613">8</text>
+                                    <text x="689" y="613">9</text>
+                                    <text x="755" y="613" font-weight="700" fill="#1a6b50">10</text>
+                                </g>
+                                <g font-family="JetBrains Mono" font-size="16" fill="#594b43" text-anchor="end">
+                                    <text x="80" y="538">1</text>
+                                    <text x="80" y="486">2</text>
+                                    <text x="80" y="434" font-weight="700" fill="#1e1612">3</text>
+                                    <text x="80" y="382">4</text>
+                                    <text x="80" y="330" font-weight="700" fill="#1a6b50">5</text>
+                                    <text x="80" y="278">6</text>
+                                    <text x="80" y="226">7</text>
+                                    <text x="80" y="174">8</text>
+                                    <text x="80" y="122" font-weight="700" fill="#c84b1c">9</text>
+                                    <text x="80" y="70">10</text>
+                                </g>
+
+                                <!-- Axis titles -->
+                                <text x="460" y="646" font-family="Be Vietnam Pro" font-size="19" font-weight="700" fill="#1e1612" text-anchor="middle">Số giờ ngồi cà phê (x)</text>
+                                <text x="26" y="325" font-family="Be Vietnam Pro" font-size="19" font-weight="700" fill="#1e1612" text-anchor="middle" transform="rotate(-90 26 325)">Số trận kéo rank / đá banh (y)</text>
+
+                                <!-- Vertices -->
+                                <g id="bVerts" style="transition: opacity 0.45s ease;">
+                                    <circle cx="95" cy="585" r="8" fill="#1e1612" stroke="#fff" stroke-width="2.5"/>
+                                    <text x="112" y="569" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#1e1612">O(0; 0)</text>
+
+                                    <circle cx="491" cy="585" r="9" fill="#c84b1c" stroke="#fff" stroke-width="2.5"/>
+                                    <text x="505" y="567" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#c84b1c">A(6; 0)</text>
+
+                                    <circle cx="95" cy="325" r="9" fill="#1a6b50" stroke="#fff" stroke-width="2.5"/>
+                                    <text x="113" y="314" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#1a6b50">C(0; 5)</text>
+
+                                    <circle cx="359" cy="429" r="18" fill="rgba(201,134,0,0.24)"/>
+                                    <circle cx="359" cy="429" r="10" fill="#f6c445" stroke="#1e1612" stroke-width="3"/>
+                                    <text x="379" y="416" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#1e1612">B(4; 3)</text>
+                                </g>
+                            </svg>
+
+                            <div class="step-controls" role="group" aria-label="Điều khiển từng bước vẽ đồ thị">
+                                <button class="step-btn" data-step="1" type="button">1. Vẽ d₁ (quỹ đen)</button>
+                                <button class="step-btn" data-step="2" type="button">2. Vẽ d₂ (năng lượng)</button>
+                                <button class="step-btn" data-step="3" type="button">3. Tô miền OABC</button>
+                                <button class="step-btn active" data-step="4" type="button">4. Hiện tất cả</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h2 class="display-title s6-side-title reveal d2">4 đỉnh nguyên cực đẹp</h2>
+                            <p class="s6-side-intro reveal d2">
+                                Bấm nút dưới đồ thị để trình diễn từng nét vẽ trực tiếp trên bảng.
+                            </p>
+
+                            <div class="vertex-list">
+                                <div class="vertex-row reveal d3">
+                                    <div class="v-coord" style="color: var(--ink-muted);">O(0; 0)</div>
+                                    <div>
+                                        <div class="v-desc">Ở nhà đắp chăn ngủ cả ngày</div>
+                                        <div class="v-sub">Giao điểm của Ox và Oy</div>
+                                    </div>
+                                </div>
+
+                                <div class="vertex-row reveal d4">
+                                    <div class="v-coord">A(6; 0)</div>
+                                    <div>
+                                        <div class="v-desc">Ngồi cà phê suốt 6 tiếng đồng hồ</div>
+                                        <div class="v-sub">Giao điểm d₁: 3x + 2y = 18 và y = 0</div>
+                                    </div>
+                                </div>
+
+                                <div class="vertex-row best reveal d5">
+                                    <div class="v-coord">B(4; 3)</div>
+                                    <div>
+                                        <div class="v-desc">Kết hợp cả hai hoạt động</div>
+                                        <div class="v-sub">Giao điểm của d₁ và d₂ → nghiệm hệ</div>
+                                    </div>
+                                </div>
+
+                                <div class="vertex-row reveal d6">
+                                    <div class="v-coord" style="color: var(--matcha);">C(0; 5)</div>
+                                    <div>
+                                        <div class="v-desc">Chỉ đi đánh giải 5 trận liên tiếp</div>
+                                        <div class="v-sub">Giao điểm d₂: x + 2y = 10 và x = 0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>MẶT PHẲNG TỌA ĐỘ Oxy</span>
+                        <span>BẤM 1–4 ĐỂ VẼ TỪNG BƯỚC</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 7: KHÁM PHÁ TƯƠNG TÁC + QUÉT ĐƯỜNG MỤC TIÊU
+                 =================================================== -->
+            <section class="slide theme-paper" aria-label="Thử nghiệm tương tác miền nghiệm và quét đường mục tiêu">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">06 · PHÒNG THÍ NGHIỆM TƯƠNG TÁC</div>
+                        <div class="head-page">07 / 11</div>
+                    </div>
+
+                    <div class="s7-grid">
+                        <div class="sim-graph-box reveal-scale d1">
+                            <div class="sim-hint">
+                                <span><strong>Chạm hoặc kéo</strong> điểm bất kỳ trên lưới để thử lịch trình!</span>
+                                <span class="mono" style="color:var(--gold); font-weight:700;" id="kReadout">2x + 3y = 17</span>
+                            </div>
+
+                            <!-- Interactive SVG: origin (80, 500), x-scale 62px/u (0..10), y-scale 46px/u (0..10) -->
+                            <svg id="simSvg" class="sim-svg" viewBox="0 0 760 555" aria-label="Mô phỏng tương tác miền nghiệm">
+                                <defs>
+                                    <linearGradient id="simPolyGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#c98600" stop-opacity="0.28"/>
+                                        <stop offset="100%" stop-color="#1a6b50" stop-opacity="0.14"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Grid generated via JS -->
+                                <g id="simGrid"></g>
+
+                                <!-- Feasible polygon O(0,0), A(6,0), B(4,3), C(0,5) -->
+                                <polygon points="80,500 452,500 328,362 80,270" fill="url(#simPolyGrad)" stroke="rgba(201,134,0,0.65)" stroke-width="2"/>
+
+                                <!-- Lines d1 & d2 -->
+                                <line x1="80" y1="86" x2="452" y2="500" stroke="#c84b1c" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="80" y1="270" x2="700" y2="500" stroke="#1a6b50" stroke-width="3.5" stroke-linecap="round"/>
+
+                                <!-- Axes -->
+                                <line x1="80" y1="500" x2="726" y2="500" stroke="#1e1612" stroke-width="2.5"/>
+                                <line x1="80" y1="500" x2="80" y2="30" stroke="#1e1612" stroke-width="2.5"/>
+
+                                <!-- Objective sweep line 2x + 3y = k (updated via JS) -->
+                                <line id="sweepLine" x1="80" y1="239" x2="607" y2="500" stroke="#c98600" stroke-width="4" stroke-dasharray="10 7"/>
+
+                                <!-- Static vertex anchors -->
+                                <g font-family="JetBrains Mono" font-size="14" font-weight="700">
+                                    <circle cx="80" cy="500" r="6" fill="#594b43"/>
+                                    <circle cx="452" cy="500" r="6" fill="#c84b1c"/>
+                                    <text x="458" y="486" fill="#c84b1c">A(6;0)</text>
+                                    <circle cx="80" cy="270" r="6" fill="#1a6b50"/>
+                                    <text x="92" y="302" fill="#1a6b50">C(0;5)</text>
+                                    <circle cx="328" cy="362" r="7" fill="#f6c445" stroke="#1e1612" stroke-width="2"/>
+                                    <text x="342" y="352" fill="#1e1612">B(4;3)</text>
+                                </g>
+
+                                <!-- Axis labels -->
+                                <text x="400" y="544" font-family="Be Vietnam Pro" font-size="16" font-weight="700" fill="#1e1612" text-anchor="middle">Số giờ ngồi cà phê (x)</text>
+                                <text x="22" y="270" font-family="Be Vietnam Pro" font-size="16" font-weight="700" fill="#1e1612" text-anchor="middle" transform="rotate(-90 22 270)">Số trận kéo rank / đá banh (y)</text>
+
+                                <!-- Active interactive point marker -->
+                                <g id="simPointGroup" style="cursor: grab;">
+                                    <circle id="simHalo" cx="328" cy="362" r="24" fill="rgba(246,196,69,0.34)"/>
+                                    <circle id="simDot" cx="328" cy="362" r="12" fill="#f6c445" stroke="#1e1612" stroke-width="3.5"/>
+                                </g>
+                            </svg>
+
+                            <div class="slider-bar">
+                                <span class="slider-label">Đường k = 2x + 3y:</span>
+                                <input type="range" id="kSlider" class="k-slider" min="0" max="22" step="1" value="17" aria-label="Kéo thanh trượt giá trị k của đường mục tiêu">
+                                <button type="button" id="playSweepBtn" class="play-sweep-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                    <span>Quét tự động</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="sim-dashboard reveal d2">
+                            <div class="dash-hero">
+                                <div class="dash-status optimal" id="dashStatus">★ ĐỈNH TỐI ƯU · HỢP LỆ</div>
+                                <div class="dash-metrics">
+                                    <div>
+                                        <div class="dash-score-label">TỌA ĐỘ (x; y)</div>
+                                        <div class="dash-coord" id="dashCoord">(4; 3)</div>
+                                    </div>
+                                    <div class="dash-score">
+                                        <div class="dash-score-label">ĐIỂM GẮN KẾT F(x; y)</div>
+                                        <div class="dash-score-num" id="dashScore">17</div>
+                                    </div>
+                                </div>
+                                <div class="dash-joke" id="dashJoke">“Tọa độ chân ái của tình bạn lớp 12A — vừa khít tiền, trọn vẹn sức!”</div>
+                            </div>
+
+                            <div class="gauge-card">
+                                <div>
+                                    <div class="gauge-row-head">
+                                        <span class="gauge-name">Quỹ đen (15x + 10y ≤ 90)</span>
+                                        <span class="gauge-val c-amber" id="moneyVal">90k / 90k</span>
+                                    </div>
+                                    <div class="gauge-track">
+                                        <div class="gauge-fill amber" id="moneyFill" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="gauge-row-head">
+                                        <span class="gauge-name">Năng lượng (x + 2y ≤ 10)</span>
+                                        <span class="gauge-val c-matcha" id="energyVal">10 / 10 đv</span>
+                                    </div>
+                                    <div class="gauge-track">
+                                        <div class="gauge-fill matcha" id="energyFill" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="mono" style="font-size:15px; color:var(--ink-muted); margin-bottom:10px; letter-spacing:0.06em;">CHỌN NHANH 4 ĐỈNH MIỀN NGHIỆM</div>
+                                <div class="preset-row">
+                                    <button type="button" class="preset-btn" data-pt="0,0">O(0;0)</button>
+                                    <button type="button" class="preset-btn" data-pt="6,0">A(6;0)</button>
+                                    <button type="button" class="preset-btn active" data-pt="4,3">B(4;3)</button>
+                                    <button type="button" class="preset-btn" data-pt="0,5">C(0;5)</button>
+                                </div>
+                            </div>
+
+                            <div class="solver-box">
+                                <span>Giải hệ d₁ ∩ d₂: { 3x + 2y = 18 ; x + 2y = 10 }</span>
+                                <strong>⇒ 2x = 8 ⇒ x = 4, y = 3 → B(4; 3)</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>MÔ PHỎNG TRỰC TIẾP · KHÔNG CẦN INTERNET</span>
+                        <span>THỬ KÉO ĐIỂM RA NGOÀI VÙNG MÀU!</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 8: BƯỚC 4 — BẢNG SO SÁNH 4 ĐỈNH
+                 =================================================== -->
+            <section class="slide theme-paper" aria-label="Bước 4 Tính giá trị hàm mục tiêu tại các đỉnh">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">07 · BƯỚC 4 / 5</div>
+                        <div class="head-page">08 / 11</div>
+                    </div>
+
+                    <h2 class="display-title s8-title reveal d1">So sánh Điểm Gắn Kết tại 4 đỉnh</h2>
+                    <p class="s8-sub reveal d2">Thay lần lượt từng tọa độ vào hàm mục tiêu <strong class="mono">F(x; y) = 2x + 3y</strong></p>
+
+                    <div class="scoreboard">
+                        <div class="score-row reveal d2">
+                            <div class="sr-vertex">O(0; 0)</div>
+                            <div>
+                                <div class="sr-calc">F(0; 0) = 2·0 + 3·0 &nbsp;·&nbsp; 0k &nbsp;·&nbsp; 0/10 NL</div>
+                                <div class="sr-bar-track"><div class="sr-bar-fill fill-o" style="--target-w: 3%;"></div></div>
+                                <div class="sr-note">Ở nhà lướt TikTok — tình bạn đứng yên.</div>
+                            </div>
+                            <div class="sr-total">
+                                <div class="sr-points">0</div>
+                                <div class="sr-unit">ĐIỂM</div>
+                            </div>
+                        </div>
+
+                        <div class="score-row reveal d3">
+                            <div class="sr-vertex" style="color: var(--amber);">A(6; 0)</div>
+                            <div>
+                                <div class="sr-calc">F(6; 0) = 2·6 + 3·0 &nbsp;·&nbsp; 90k/90k &nbsp;·&nbsp; 6/10 NL</div>
+                                <div class="sr-bar-track"><div class="sr-bar-fill fill-a" style="--target-w: 70.6%;"></div></div>
+                                <div class="sr-note">Tám chuyện khàn cổ, hết sạch 90k (dư 4 năng lượng).</div>
+                            </div>
+                            <div class="sr-total">
+                                <div class="sr-points c-amber">12</div>
+                                <div class="sr-unit">ĐIỂM</div>
+                            </div>
+                        </div>
+
+                        <div class="score-row reveal d4">
+                            <div class="sr-vertex" style="color: var(--matcha);">C(0; 5)</div>
+                            <div>
+                                <div class="sr-calc">F(0; 5) = 2·0 + 3·5 &nbsp;·&nbsp; 50k/90k &nbsp;·&nbsp; 10/10 NL</div>
+                                <div class="sr-bar-track"><div class="sr-bar-fill fill-c" style="--target-w: 88.2%;"></div></div>
+                                <div class="sr-note">Đánh xong 5 trận cạn sạch pin, <strong>vẫn dư 40k</strong> không kịp tiêu.</div>
+                            </div>
+                            <div class="sr-total">
+                                <div class="sr-points c-matcha">15</div>
+                                <div class="sr-unit">ĐIỂM</div>
+                            </div>
+                        </div>
+
+                        <div class="score-row winner reveal d5">
+                            <div class="sr-vertex">B(4; 3)</div>
+                            <div>
+                                <div class="sr-calc">F(4; 3) = 2·4 + 3·3 = 8 + 9 &nbsp;·&nbsp; 90k/90k &nbsp;·&nbsp; 10/10 NL</div>
+                                <div class="sr-bar-track"><div class="sr-bar-fill fill-b" style="--target-w: 100%;"></div></div>
+                                <div class="sr-note">Không dư một đồng, không phí một đơn vị năng lượng!</div>
+                            </div>
+                            <div class="sr-total">
+                                <div class="sr-points">17</div>
+                                <div class="sr-unit">★ LỚN NHẤT</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>ĐỊNH LÝ QUY HOẠCH TUYẾN TÍNH: GIÁ TRỊ TỐI ƯU ĐẠT TẠI ĐỈNH</span>
+                        <span>B(4; 3) = 17 ĐIỂM</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 9: BƯỚC 5 — LỊCH TRÌNH VÀNG (DARK CLIMAX)
+                 =================================================== -->
+            <section class="slide theme-roast" aria-label="Bước 5 Chốt hạ lịch trình vàng Chủ Nhật">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">08 · BƯỚC 5 / 5 · KẾT LUẬN</div>
+                        <div class="head-page">09 / 11</div>
+                    </div>
+
+                    <div class="s9-wrap">
+                        <div class="s9-hero reveal d1">
+                            <div>
+                                <div class="s9-eyeline">PHƯƠNG ÁN TỐI ƯU TẠI ĐỈNH B(4; 3)</div>
+                                <h2 class="display-title s9-title">Lịch trình vàng<br>cho ngày <em>Chủ Nhật</em></h2>
+                            </div>
+                            <div class="s9-score-badge">
+                                <div class="s9-score-big">17</div>
+                                <div class="s9-score-sub">ĐIỂM GẮN KẾT TỐI ĐA</div>
+                            </div>
+                        </div>
+
+                        <div class="s9-split reveal d2">
+                            <div class="s9-block amber-top">
+                                <div class="s9-big-num">4 giờ</div>
+                                <div class="s9-block-title">Cà phê tám chuyện / học nhóm</div>
+                                <div class="s9-stats">
+                                    <span>60.000đ</span>
+                                    <span>·</span>
+                                    <span>4 năng lượng</span>
+                                    <span>·</span>
+                                    <span class="c-gold">+8 điểm</span>
+                                </div>
+                            </div>
+
+                            <div class="s9-plus">+</div>
+
+                            <div class="s9-block matcha-top">
+                                <div class="s9-big-num">3 trận</div>
+                                <div class="s9-block-title">Kéo rank / Đá banh giao hữu</div>
+                                <div class="s9-stats">
+                                    <span>30.000đ</span>
+                                    <span>·</span>
+                                    <span>6 năng lượng</span>
+                                    <span>·</span>
+                                    <span class="c-gold">+9 điểm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="s9-verify reveal d3">
+                            <div class="verify-pill">
+                                <span>Quỹ đen: 15 · 4 + 10 · 3 = <strong>90.000đ</strong></span>
+                                <span class="verify-ok">✓ VỪA KHÍT</span>
+                            </div>
+                            <div class="verify-pill">
+                                <span>Năng lượng: 1 · 4 + 2 · 3 = <strong>10 đv</strong></span>
+                                <span class="verify-ok">✓ TRỌN VẸN</span>
+                            </div>
+                        </div>
+
+                        <div class="s9-joke-bar reveal d4">
+                            “O(0; 0) là tọa độ của team ở nhà lướt TikTok — còn B(4; 3) chính là tọa độ chân ái của tình bạn lớp 12A!”
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>CHỐT HẠ LỊCH TRÌNH CHỦ NHẬT</span>
+                        <span>x = 4 · y = 3 · Fmax = 17</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 10: ĐỐ VUI TƯƠNG TÁC CẢ LỚP
+                 =================================================== -->
+            <section class="slide theme-paper" aria-label="Đố vui tương tác cả lớp">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">09 · ĐỐ VUI CẢ LỚP</div>
+                        <div class="head-page">10 / 11</div>
+                    </div>
+
+                    <h2 class="display-title s10-title reveal d1">Thử thách nhanh 30 giây!</h2>
+
+                    <div class="quiz-grid">
+                        <!-- Question 1 -->
+                        <div class="quiz-card reveal d2" data-quiz="q1" data-answer="2">
+                            <div class="quiz-num">CÂU HỎI 01 · BIẾN ĐỔI THỰC TẾ</div>
+                            <div class="quiz-q">Nếu mẹ tăng quỹ đen lên <strong>120k</strong> và cả nhóm ngủ đủ nên năng lượng tăng lên <strong>12 đv</strong>, Điểm Gắn Kết tối đa mới là?</div>
+                            <div class="quiz-options">
+                                <button type="button" class="q-opt" data-idx="0">A. 18 điểm</button>
+                                <button type="button" class="q-opt" data-idx="1">B. 20 điểm</button>
+                                <button type="button" class="q-opt" data-idx="2">C. 21 điểm</button>
+                                <button type="button" class="q-opt" data-idx="3">D. 24 điểm</button>
+                            </div>
+                            <div class="quiz-feedback" id="fb-q1">Bấm chọn đáp án A, B, C hoặc D để kiểm tra ngay!</div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="quiz-card reveal d3" data-quiz="q2" data-answer="0">
+                            <div class="quiz-num">CÂU HỎI 02 · PHÂN TÍCH TỐI ƯU</div>
+                            <div class="quiz-q">Nếu nhóm chọn đỉnh <strong>C(0; 5)</strong> (đánh giải 5 trận liên tiếp), nguồn lực nào bị “bỏ phí” chưa dùng hết?</div>
+                            <div class="quiz-options">
+                                <button type="button" class="q-opt" data-idx="0">A. Dư 40.000đ</button>
+                                <button type="button" class="q-opt" data-idx="1">B. Dư 4 năng lượng</button>
+                                <button type="button" class="q-opt" data-idx="2">C. Dư cả hai</button>
+                                <button type="button" class="q-opt" data-idx="3">D. Không dư gì</button>
+                            </div>
+                            <div class="quiz-feedback" id="fb-q2">Bấm chọn đáp án A, B, C hoặc D để kiểm tra ngay!</div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>TƯƠNG TÁC LỚP HỌC · CLICK ĐÁP ÁN</span>
+                        <span>BẤM LẠI ĐỂ ĐỔI LỰA CHỌN</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 11: TỔNG KẾT & CẢM ƠN (FINALE)
+                 =================================================== -->
+            <section class="slide theme-roast" aria-label="Tổng kết và cảm ơn">
+                <div class="slide-pad">
+                    <div class="slide-head">
+                        <div class="head-tag">10 · TỔNG KẾT PHƯƠNG PHÁP</div>
+                        <div class="head-page">11 / 11</div>
+                    </div>
+
+                    <div class="s11-wrap">
+                        <div class="s11-steps reveal d1">
+                            <div class="recap-step">
+                                <div class="rs-num">BƯỚC 01</div>
+                                <div class="rs-title">Hệ ràng buộc</div>
+                                <div class="rs-desc">Đặt ẩn x, y ≥ 0 và viết các bất phương trình từ giới hạn tiền, sức.</div>
+                            </div>
+                            <div class="recap-step">
+                                <div class="rs-num">BƯỚC 02</div>
+                                <div class="rs-title">Hàm mục tiêu</div>
+                                <div class="rs-desc">Thiết lập F(x; y) = Ax + By cần tối đa hóa hoặc tối thiểu hóa.</div>
+                            </div>
+                            <div class="recap-step">
+                                <div class="rs-num">BƯỚC 03</div>
+                                <div class="rs-title">Miền nghiệm</div>
+                                <div class="rs-desc">Vẽ đồ thị trên Oxy, xác định đa giác và tìm tọa độ các đỉnh.</div>
+                            </div>
+                            <div class="recap-step">
+                                <div class="rs-num">BƯỚC 04</div>
+                                <div class="rs-title">Chốt đáp án</div>
+                                <div class="rs-desc">Tính F tại các đỉnh, chọn đỉnh lớn nhất (hoặc nhỏ nhất) và kết luận.</div>
+                            </div>
+                        </div>
+
+                        <div class="s11-finale reveal-scale d3">
+                            <h2 class="display-title s11-thanks">
+                                Cảm ơn thầy cô và<br><em>các bạn lớp 12A!</em>
+                            </h2>
+                            <p class="s11-tagline">
+                                Toán học không chỉ nằm trên giấy — nó giúp cả nhóm đi chơi đúng điệu, không cháy túi, không sập nguồn.
+                            </p>
+                            <button type="button" class="s11-restart" id="restartBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                                <span>Xem lại từ đầu</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
+                        <span>CHIẾN DỊCH “GIỮ LỬA TÌNH BẠN”</span>
+                        <span>TOÁN 12 · CHUYÊN ĐỀ 2 · BÀI 3</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- External Minimal Controls -->
+    <nav class="deck-controls" aria-label="Điều khiển bài thuyết trình">
+        <button class="ctrl-btn" id="prevBtn" type="button" title="Slide trước (←)" aria-label="Slide trước">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="ctrl-counter"><strong id="currNum">01</strong> / <span id="totalNum">11</span></div>
+        <button class="ctrl-btn" id="nextBtn" type="button" title="Slide tiếp (→ / Space)" aria-label="Slide tiếp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="ctrl-btn" id="fsBtn" type="button" title="Toàn màn hình (F)" aria-label="Toàn màn hình">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+    </nav>
+
+    <script>
+        /* ===================================================
+           1. SLIDE PRESENTATION CONTROLLER (FIXED 1920×1080)
+           =================================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = Array.from(document.querySelectorAll('.slide'));
+                this.stage = document.getElementById('deckStage');
+                this.progressFill = document.getElementById('progressFill');
+                this.currNum = document.getElementById('currNum');
+                this.totalNum = document.getElementById('totalNum');
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.fsBtn = document.getElementById('fsBtn');
+                this.current = 0;
+                this.wheelLocked = false;
+
+                this.totalNum.textContent = String(this.slides.length).padStart(2, '0');
+                this.setupStageScale();
+                this.setupNavigation();
+                const params = new URLSearchParams(window.location.search);
+                const hashMatch = window.location.hash.match(/slide=(\d+)/);
+                const initNum = parseInt(params.get('slide') || (hashMatch ? hashMatch[1] : '1'), 10);
+                this.goTo(isNaN(initNum) ? 0 : initNum - 1);
+            }
+
+            setupStageScale() {
+                const applyScale = () => {
+                    const vw = document.documentElement.clientWidth || window.innerWidth;
+                    const vh = document.documentElement.clientHeight || window.innerHeight;
+                    const factor = Math.min(vw / 1920, vh / 1080);
+                    const x = (vw - 1920 * factor) / 2;
+                    const y = (vh - 1080 * factor) / 2;
+                    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                };
+                applyScale();
+                window.addEventListener('resize', applyScale);
+                window.visualViewport?.addEventListener('resize', applyScale);
+            }
+
+            goTo(index) {
+                const target = Math.max(0, Math.min(index, this.slides.length - 1));
+                this.current = target;
+                this.slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === target);
+                    slide.classList.toggle('visible', i === target);
+                });
+                const pct = ((target + 1) / this.slides.length) * 100;
+                this.progressFill.style.width = `${pct}%`;
+                this.currNum.textContent = String(target + 1).padStart(2, '0');
+                this.prevBtn.disabled = target === 0;
+                this.nextBtn.disabled = target === this.slides.length - 1;
+            }
+
+            next() { this.goTo(this.current + 1); }
+            prev() { this.goTo(this.current - 1); }
+
+            toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen?.();
+                } else {
+                    document.exitFullscreen?.();
+                }
+            }
+
+            setupNavigation() {
+                this.prevBtn.addEventListener('click', () => this.prev());
+                this.nextBtn.addEventListener('click', () => this.next());
+                this.fsBtn.addEventListener('click', () => this.toggleFullscreen());
+                document.getElementById('restartBtn')?.addEventListener('click', () => this.goTo(0));
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.target.getAttribute('contenteditable') === 'true') return;
+                    if (e.target.tagName === 'INPUT') return;
+                    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) {
+                        e.preventDefault();
+                        this.next();
+                    } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+                        e.preventDefault();
+                        this.prev();
+                    } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        this.goTo(0);
+                    } else if (e.key === 'End') {
+                        e.preventDefault();
+                        this.goTo(this.slides.length - 1);
+                    } else if (e.key === 'f' || e.key === 'F') {
+                        this.toggleFullscreen();
+                    }
+                });
+
+                // Subtle wheel navigation (skip while interacting with range slider)
+                window.addEventListener('wheel', (e) => {
+                    if (this.wheelLocked || Math.abs(e.deltaY) < 40) return;
+                    if (document.body.classList.contains('editing')) return;
+                    this.wheelLocked = true;
+                    if (e.deltaY > 0) this.next(); else this.prev();
+                    setTimeout(() => { this.wheelLocked = false; }, 520);
+                }, { passive: true });
+
+                // Touch swipe navigation (ignore inside interactive SVG graph)
+                let startX = 0;
+                window.addEventListener('touchstart', (e) => {
+                    if (e.target.closest('#simSvg') || e.target.closest('.slider-bar')) {
+                        startX = null;
+                        return;
+                    }
+                    startX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                window.addEventListener('touchend', (e) => {
+                    if (startX === null) return;
+                    const dx = e.changedTouches[0].screenX - startX;
+                    if (Math.abs(dx) > 60) {
+                        if (dx < 0) this.next(); else this.prev();
+                    }
+                }, { passive: true });
+            }
+        }
+
+        const deck = new SlidePresentation();
+
+        /* ===================================================
+           2. SLIDE 4: TOGGLE SIMPLIFIED / ORIGINAL CONSTRAINT
+           =================================================== */
+        const toggleSimpBtn = document.getElementById('toggleSimpBtn');
+        const sysLine1 = document.getElementById('sysLine1');
+        const simpBadge = document.getElementById('simpBadge');
+        const toggleSimpText = document.getElementById('toggleSimpText');
+        let isSimplified = true;
+
+        toggleSimpBtn?.addEventListener('click', () => {
+            isSimplified = !isSimplified;
+            if (isSimplified) {
+                sysLine1.textContent = '3x + 2y ≤ 18';
+                simpBadge.textContent = 'ĐÃ RÚT GỌN';
+                toggleSimpText.textContent = 'Xem dạng ban đầu (15x + 10y ≤ 90)';
+            } else {
+                sysLine1.textContent = '15x + 10y ≤ 90';
+                simpBadge.textContent = 'DẠNG GỐC (NGHÌN Đ)';
+                toggleSimpText.textContent = 'Rút gọn lại (chia 2 vế cho 5)';
+            }
+        });
+
+        /* ===================================================
+           3. SLIDE 6: STEP-BY-STEP GRAPH BUILDER
+           =================================================== */
+        const stepBtns = document.querySelectorAll('.step-btn');
+        const bLine1 = document.getElementById('bLine1');
+        const bLabel1 = document.getElementById('bLabel1');
+        const bLine2 = document.getElementById('bLine2');
+        const bLabel2 = document.getElementById('bLabel2');
+        const bPoly = document.getElementById('bPoly');
+        const bPolyText = document.getElementById('bPolyText');
+        const bProj = document.getElementById('bProj');
+        const bVerts = document.getElementById('bVerts');
+
+        function setGraphStep(step) {
+            stepBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.step) === step));
+            const s1 = step >= 1;
+            const s2 = step >= 2;
+            const s3 = step >= 3;
+            const s4 = step >= 4;
+
+            bLine1.classList.toggle('shown', s1);
+            bLine1.style.opacity = s1 ? '1' : '0';
+            bLabel1.style.opacity = s1 ? '1' : '0';
+
+            bLine2.classList.toggle('shown', s2);
+            bLine2.style.opacity = s2 ? '1' : '0';
+            bLabel2.style.opacity = s2 ? '1' : '0';
+
+            bPoly.classList.toggle('shown', s3);
+            bPolyText.classList.toggle('shown', s3);
+
+            bProj.style.opacity = s4 ? '1' : '0';
+            bVerts.style.opacity = s4 ? '1' : '0.18';
+        }
+        stepBtns.forEach(btn => {
+            btn.addEventListener('click', () => setGraphStep(Number(btn.dataset.step)));
+        });
+
+        /* ===================================================
+           4. SLIDE 7: INTERACTIVE COORDINATE SIMULATOR
+              Origin (80, 500), xScale=62 px/u, yScale=46 px/u
+           =================================================== */
+        const simSvg = document.getElementById('simSvg');
+        const simGrid = document.getElementById('simGrid');
+        const simDot = document.getElementById('simDot');
+        const simHalo = document.getElementById('simHalo');
+        const sweepLine = document.getElementById('sweepLine');
+        const kSlider = document.getElementById('kSlider');
+        const kReadout = document.getElementById('kReadout');
+        const playSweepBtn = document.getElementById('playSweepBtn');
+
+        const dashStatus = document.getElementById('dashStatus');
+        const dashCoord = document.getElementById('dashCoord');
+        const dashScore = document.getElementById('dashScore');
+        const dashJoke = document.getElementById('dashJoke');
+        const moneyVal = document.getElementById('moneyVal');
+        const moneyFill = document.getElementById('moneyFill');
+        const energyVal = document.getElementById('energyVal');
+        const energyFill = document.getElementById('energyFill');
+        const presetBtns = document.querySelectorAll('.preset-btn');
+
+        const OX = 80, OY = 500, SX = 62, SY = 46;
+        const toSvgX = (x) => OX + x * SX;
+        const toSvgY = (y) => OY - y * SY;
+
+        // Build clean SVG gridlines & ticks
+        (function buildSimGrid() {
+            const ns = 'http://www.w3.org/2000/svg';
+            for (let i = 0; i <= 10; i++) {
+                // vertical
+                const vl = document.createElementNS(ns, 'line');
+                vl.setAttribute('x1', toSvgX(i)); vl.setAttribute('y1', toSvgY(0));
+                vl.setAttribute('x2', toSvgX(i)); vl.setAttribute('y2', toSvgY(10));
+                vl.setAttribute('stroke', 'rgba(30,22,18,0.10)');
+                simGrid.appendChild(vl);
+
+                const tx = document.createElementNS(ns, 'text');
+                tx.setAttribute('x', toSvgX(i)); tx.setAttribute('y', OY + 22);
+                tx.setAttribute('text-anchor', 'middle');
+                tx.setAttribute('font-family', 'JetBrains Mono');
+                tx.setAttribute('font-size', '13');
+                tx.setAttribute('fill', '#7c6d64');
+                tx.textContent = i;
+                simGrid.appendChild(tx);
+
+                // horizontal
+                const hl = document.createElementNS(ns, 'line');
+                hl.setAttribute('x1', toSvgX(0)); hl.setAttribute('y1', toSvgY(i));
+                hl.setAttribute('x2', toSvgX(10)); hl.setAttribute('y2', toSvgY(i));
+                hl.setAttribute('stroke', 'rgba(30,22,18,0.10)');
+                simGrid.appendChild(hl);
+
+                if (i > 0) {
+                    const ty = document.createElementNS(ns, 'text');
+                    ty.setAttribute('x', OX - 12); ty.setAttribute('y', toSvgY(i) + 5);
+                    ty.setAttribute('text-anchor', 'end');
+                    ty.setAttribute('font-family', 'JetBrains Mono');
+                    ty.setAttribute('font-size', '13');
+                    ty.setAttribute('fill', '#7c6d64');
+                    ty.textContent = i;
+                    simGrid.appendChild(ty);
+                }
+            }
+        })();
+
+        function drawSweepLine(k) {
+            // Line 2x + 3y = k clipped to [0,10] x [0,10]
+            let pts = [];
+            const yAt0 = k / 3;
+            const yAt10 = (k - 20) / 3;
+            const xAt0 = k / 2;
+            const xAt10 = (k - 30) / 2;
+            if (yAt0 >= 0 && yAt0 <= 10) pts.push([0, yAt0]);
+            if (xAt0 >= 0 && xAt0 <= 10) pts.push([xAt0, 0]);
+            if (yAt10 >= 0 && yAt10 <= 10) pts.push([10, yAt10]);
+            if (xAt10 >= 0 && xAt10 <= 10) pts.push([xAt10, 10]);
+            // Deduplicate
+            if (pts.length >= 2) {
+                const p1 = pts[0];
+                const p2 = pts[pts.length - 1];
+                sweepLine.setAttribute('x1', toSvgX(p1[0]));
+                sweepLine.setAttribute('y1', toSvgY(p1[1]));
+                sweepLine.setAttribute('x2', toSvgX(p2[0]));
+                sweepLine.setAttribute('y2', toSvgY(p2[1]));
+                sweepLine.style.opacity = '1';
+            } else {
+                sweepLine.style.opacity = '0';
+            }
+            kReadout.textContent = `2x + 3y = ${k}`;
+            kSlider.value = Math.round(Math.min(22, Math.max(0, k)));
+        }
+
+        function updateSimPoint(x, y, syncLine = true) {
+            x = Math.max(0, Math.min(10, Math.round(x)));
+            y = Math.max(0, Math.min(10, Math.round(y)));
+
+            const cx = toSvgX(x);
+            const cy = toSvgY(y);
+            simDot.setAttribute('cx', cx);
+            simDot.setAttribute('cy', cy);
+            simHalo.setAttribute('cx', cx);
+            simHalo.setAttribute('cy', cy);
+
+            const money = 15 * x + 10 * y;
+            const energy = x + 2 * y;
+            const score = 2 * x + 3 * y;
+            const overMoney = money > 90;
+            const overEnergy = energy > 10;
+            const valid = !overMoney && !overEnergy;
+            const isOptimal = valid && x === 4 && y === 3;
+
+            dashCoord.textContent = `(${x}; ${y})`;
+            dashScore.textContent = score;
+            moneyVal.textContent = `${money}k / 90k`;
+            energyVal.textContent = `${energy} / 10 đv`;
+            moneyFill.style.width = `${Math.min(100, (money / 90) * 100)}%`;
+            energyFill.style.width = `${Math.min(100, (energy / 10) * 100)}%`;
+            moneyFill.className = `gauge-fill ${overMoney ? 'over' : 'amber'}`;
+            energyFill.className = `gauge-fill ${overEnergy ? 'over' : 'matcha'}`;
+
+            simDot.setAttribute('fill', !valid ? '#f97066' : isOptimal ? '#f6c445' : '#3fc28f');
+            simHalo.setAttribute('fill', !valid ? 'rgba(249,112,102,0.28)' : isOptimal ? 'rgba(246,196,69,0.34)' : 'rgba(63,194,143,0.25)');
+
+            if (!valid) {
+                dashStatus.className = 'dash-status invalid';
+                dashStatus.textContent = overMoney && overEnergy
+                    ? '✕ CHÁY TÚI & SẬP NGUỒN!'
+                    : overMoney ? '✕ CHÁY TÚI (> 90k)' : '✕ SẬP NGUỒN (> 10 NL)';
+                dashJoke.textContent = '“Vượt ngoài miền nghiệm rồi — về nhà xin thêm viện trợ hoặc ngủ bù nha!”';
+            } else if (isOptimal) {
+                dashStatus.className = 'dash-status optimal';
+                dashStatus.textContent = '★ ĐỈNH TỐI ƯU · HỢP LỆ';
+                dashJoke.textContent = '“Tọa độ chân ái của tình bạn lớp 12A — vừa khít tiền, trọn vẹn sức!”';
+            } else if (x === 0 && y === 0) {
+                dashStatus.className = 'dash-status';
+                dashStatus.textContent = '● HỢP LỆ (NHƯNG HƠI BUỒN)';
+                dashJoke.textContent = '“Ở nhà đắp chăn lướt TikTok — tình bạn đứng yên tại chỗ.”';
+            } else if (x === 6 && y === 0) {
+                dashStatus.className = 'dash-status';
+                dashStatus.textContent = '● ĐỈNH A · HỢP LỆ';
+                dashJoke.textContent = '“Ngồi cà phê 6 tiếng tám khàn cổ, sạch 90k mà vẫn dư 4 năng lượng.”';
+            } else if (x === 0 && y === 5) {
+                dashStatus.className = 'dash-status';
+                dashStatus.textContent = '● ĐỈNH C · HỢP LỆ';
+                dashJoke.textContent = '“Đánh giải 5 trận cạn pin, vẫn dư 40k không kịp tiêu!”';
+            } else {
+                dashStatus.className = 'dash-status';
+                dashStatus.textContent = '● NẰM TRONG MIỀN NGHIỆM';
+                dashJoke.textContent = score < 17
+                    ? `“Còn nâng lên được! Thử kéo đường mục tiêu tiến về đỉnh B(4; 3) để thêm ${17 - score} điểm.”`
+                    : '“Khám phá thú vị!”';
+            }
+
+            presetBtns.forEach(b => {
+                const [px, py] = b.dataset.pt.split(',').map(Number);
+                b.classList.toggle('active', px === x && py === y);
+            });
+
+            if (syncLine) drawSweepLine(score);
+        }
+
+        function clientToGrid(clientX, clientY) {
+            const pt = simSvg.createSVGPoint();
+            pt.x = clientX;
+            pt.y = clientY;
+            const local = pt.matrixTransform(simSvg.getScreenCTM().inverse());
+            return [(local.x - OX) / SX, (OY - local.y) / SY];
+        }
+
+        let isDragging = false;
+        simSvg.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            simSvg.setPointerCapture(e.pointerId);
+            const [gx, gy] = clientToGrid(e.clientX, e.clientY);
+            updateSimPoint(gx, gy, true);
+        });
+        simSvg.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const [gx, gy] = clientToGrid(e.clientX, e.clientY);
+            updateSimPoint(gx, gy, true);
+        });
+        simSvg.addEventListener('pointerup', () => { isDragging = false; });
+
+        presetBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const [px, py] = btn.dataset.pt.split(',').map(Number);
+                updateSimPoint(px, py, true);
+            });
+        });
+
+        kSlider.addEventListener('input', (e) => {
+            drawSweepLine(Number(e.target.value));
+        });
+
+        let sweepTimer = null;
+        playSweepBtn.addEventListener('click', () => {
+            if (sweepTimer) {
+                clearInterval(sweepTimer);
+                sweepTimer = null;
+                playSweepBtn.querySelector('span').textContent = 'Quét tự động';
+                return;
+            }
+            let k = 0;
+            playSweepBtn.querySelector('span').textContent = 'Đang quét...';
+            sweepTimer = setInterval(() => {
+                drawSweepLine(k);
+                if (k === 17) {
+                    updateSimPoint(4, 3, true);
+                    clearInterval(sweepTimer);
+                    sweepTimer = null;
+                    playSweepBtn.querySelector('span').textContent = 'Quét lại';
+                    return;
+                }
+                k++;
+            }, 130);
+        });
+
+        updateSimPoint(4, 3, true);
+
+        /* ===================================================
+           5. SLIDE 10: INTERACTIVE CLASSROOM QUIZ
+           =================================================== */
+        const quizExplanations = {
+            q1: {
+                ok: 'Chính xác! Hệ mới 3x + 2y ≤ 24 và x + 2y ≤ 12 giao nhau tại (6; 3) → F = 2·6 + 3·3 = 21 điểm!',
+                bad: 'Chưa đúng rồi! Gợi ý: Giải hệ { 3x + 2y = 24 ; x + 2y = 12 } để tìm đỉnh mới nhé.'
+            },
+            q2: {
+                ok: 'Chuẩn luôn! 5 trận chỉ tốn 5·10k = 50k (còn dư 40k), nhưng đã hết sạch 5·2 = 10 đơn vị năng lượng!',
+                bad: 'Thử tính lại tiền nước: 5 × 10.000đ = 50.000đ so với quỹ 90.000đ nhé!'
+            }
+        };
+
+        document.querySelectorAll('.quiz-card').forEach(card => {
+            const qid = card.dataset.quiz;
+            const correctIdx = Number(card.dataset.answer);
+            const fb = document.getElementById(`fb-${qid}`);
+            const opts = card.querySelectorAll('.q-opt');
+            opts.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    const idx = Number(opt.dataset.idx);
+                    opts.forEach(o => o.classList.remove('correct', 'wrong'));
+                    if (idx === correctIdx) {
+                        opt.classList.add('correct');
+                        fb.className = 'quiz-feedback ok';
+                        fb.textContent = quizExplanations[qid].ok;
+                    } else {
+                        opt.classList.add('wrong');
+                        fb.className = 'quiz-feedback bad';
+                        fb.textContent = quizExplanations[qid].bad;
+                    }
+                });
+            });
+        });
+
+        /* ===================================================
+           6. INLINE TEXT EDITING (JS HOVER + 400ms GRACE)
+           =================================================== */
+        const STORAGE_KEY = 'giu-lua-tinh-ban-edits-v1';
+        const hotzone = document.querySelector('.edit-hotzone');
+        const editToggle = document.getElementById('editToggle');
+        const editToggleLabel = document.getElementById('editToggleLabel');
+        const toastNotice = document.getElementById('toastNotice');
+        let hideTimeout = null;
+        let isEditing = false;
+
+        const editableSelector = 'h1, h2, h3, p, blockquote, .band-unit, .ci-head span, .v-desc, .v-sub, .sr-note, .s1-meta-val, .s9-joke-bar, .s11-tagline, .rs-desc';
+
+        function showToast(msg) {
+            toastNotice.textContent = msg;
+            toastNotice.classList.add('show');
+            setTimeout(() => toastNotice.classList.remove('show'), 2200);
+        }
+
+        function saveEdits() {
+            const data = {};
+            document.querySelectorAll(editableSelector).forEach((el, i) => {
+                data[i] = el.innerHTML;
+            });
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+            showToast('Đã lưu thay đổi vào trình duyệt');
+        }
+
+        function restoreEdits() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                document.querySelectorAll(editableSelector).forEach((el, i) => {
+                    if (data[i] !== undefined) el.innerHTML = data[i];
+                });
+            } catch (_) {}
+        }
+        restoreEdits();
+
+        function toggleEditMode() {
+            isEditing = !isEditing;
+            document.body.classList.toggle('editing', isEditing);
+            editToggle.classList.toggle('active', isEditing);
+            editToggleLabel.textContent = isEditing ? 'Đang sửa · Nhấn E để xong' : 'Sửa chữ (E)';
+            document.querySelectorAll(editableSelector).forEach(el => {
+                el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+            });
+            if (!isEditing) saveEdits();
+            else editToggle.classList.add('show');
+        }
+
+        editToggle.addEventListener('click', toggleEditMode);
+        hotzone.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            editToggle.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!isEditing) editToggle.classList.remove('show');
+            }, 400);
+        });
+        editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+        editToggle.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => {
+                if (!isEditing) editToggle.classList.remove('show');
+            }, 400);
+        });
+        hotzone.addEventListener('click', toggleEditMode);
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') {
+                toggleEditMode();
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                e.preventDefault();
+                saveEdits();
+            }
+        });
+    </script>
+</body>
+</html>
