@@ -685,6 +685,24 @@
             font-weight: 700;
             color: var(--ink-muted);
         }
+        .meme-auto-track {
+            display: none;
+            margin-top: 10px;
+            height: 8px;
+            width: 100%;
+            background: rgba(15, 76, 129, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .meme-auto-track.active { display: block; }
+        .meme-auto-bar {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--crimson), var(--gold));
+            transform-origin: 0 50%;
+            transform: scaleX(1);
+            will-change: transform;
+        }
 
         /* Auto-spotlight highlight for Slide 8 cards & Slide 4 morph pulse */
         .reel-card {
@@ -3095,7 +3113,8 @@
                     <img class="meme-pop-img" id="memePopImg" src="memes/dinh-noc.jpg" alt="Meme TikTok Việt Nam">
                     <div class="meme-pop-title" id="memePopTitle">ĐỈNH NÓC, KỊCH TRẦN!</div>
                     <div class="meme-pop-sub" id="memePopSub"></div>
-                    <div class="meme-hint-bar">Bấm ra ngoài hoặc nhấn phím M / Esc để đóng</div>
+                    <div class="meme-hint-bar" id="memeHintBar">Bấm ra ngoài hoặc nhấn phím M / Esc để đóng</div>
+                    <div class="meme-auto-track" id="memeAutoTrack" aria-hidden="true"><div class="meme-auto-bar" id="memeAutoBar"></div></div>
                 </div>
             </div>
 
@@ -3285,8 +3304,11 @@
            3. MAIN PRESENTATION CONTROLLER + MORPH TIMELINE
            =================================================== */
         const labels = ['MỞ MÀN', 'BỐI CẢNH', 'SỐ LIỆU', 'HỆ BPT', 'MỤC TIÊU', 'BẢN ĐỒ', 'TÁC CHIẾN', '4 ĐỈNH', 'ĐẠI THẮNG', 'QUIZ', 'KẾT'];
-        const SLIDE_DURATIONS = [8000, 9000, 8500, 9000, 8000, 11500, 11000, 10500, 9000, 11000, 8500];
+        const SLIDE_DURATIONS = [8000, 9000, 8500, 9000, 8000, 11500, 11000, 11500, 9500, 11000, 8500];
         let slideTimers = [];
+        let outMemeTimer = null;
+        let simpMemeDone = false;
+        let outMemeShown = false;
         function addSlideTimer(fn, ms) {
             const id = setTimeout(fn, ms);
             slideTimers.push(id);
@@ -3295,6 +3317,8 @@
         function clearSlideTimers() {
             slideTimers.forEach(clearTimeout);
             slideTimers = [];
+            clearTimeout(outMemeTimer);
+            outMemeTimer = null;
             if (typeof stopAutoSweep === 'function') stopAutoSweep();
             document.querySelectorAll('.reel-card.auto-focus').forEach(c => c.classList.remove('auto-focus'));
             if (typeof pauseQuizTimer === 'function') pauseQuizTimer();
@@ -3439,9 +3463,17 @@
                 // Presenter-paced by default: stay calm until user clicks a run button!
                 // (Only auto-play sequences when full-deck Auto-Play mode is explicitly turned ON.)
                 if (i === 3) {
+                    simpMemeDone = false;
                     setSimpState(false, false);
                     if (this.autoPlaying && !reduce) {
-                        addSlideTimer(() => setSimpState(true, true), 2600);
+                        addSlideTimer(() => {
+                            setSimpState(true, true);
+                            scheduleAutoMeme('ualasao', 900, 2900, true, {
+                                tag: 'CHIA 5 GỌN Ơ',
+                                title: 'Ủa sao tự nhiên dễ hỉu?!',
+                                sub: '15x + 10y ≤ 90 chia 5 cái còn 3x + 2y ≤ 18 — nhẹ não liền!'
+                            });
+                        }, 2600);
                     }
                 }
 
@@ -3453,6 +3485,7 @@
                 }
 
                 if (i === 6) {
+                    outMemeShown = false;
                     updateSim(0, 0, true, false);
                     if (this.autoPlaying && !reduce) {
                         addSlideTimer(() => startSmoothSweep(4500), 900);
@@ -3466,8 +3499,13 @@
                     }
                 }
 
-                if (i === 8 && this.autoPlaying && !reduce) {
-                    addSlideTimer(() => fireGoldSparks(1465, 360, 72, 96), 800);
+                if (i === 8 && !reduce) {
+                    addSlideTimer(() => fireGoldSparks(1465, 360, 72, 96), 2100);
+                    scheduleAutoMeme('dinhnoc', 2750, 3100, false);
+                }
+
+                if (i === 10 && !reduce) {
+                    scheduleAutoMeme('cuoihong', 2400, 3400, true);
                 }
 
                 // Stamp slam micro-recoil
@@ -3591,7 +3629,16 @@
         document.getElementById('toggleSimpBtn')?.addEventListener('click', () => {
             clearSlideTimers();
             deck?.stopAutoPlay();
-            setSimpState(!isSimp, true);
+            const nextSimp = !isSimp;
+            setSimpState(nextSimp, true);
+            if (nextSimp && !simpMemeDone) {
+                simpMemeDone = true;
+                scheduleAutoMeme('ualasao', 900, 2900, true, {
+                    tag: 'CHIA 5 GỌN Ơ',
+                    title: 'Ủa sao tự nhiên dễ hỉu?!',
+                    sub: '15x + 10y ≤ 90 chia 5 cái còn 3x + 2y ≤ 18 — nhẹ não liền!'
+                });
+            }
         });
 
         /* ===================================================
@@ -3634,6 +3681,11 @@
                 setGraphStep(4, false);
                 if (btn) btn.textContent = '↻ VẼ LẠI';
             }, 5000);
+            scheduleAutoMeme('hoicham', 5850, 3000, true, {
+                tag: 'XONG 4 ĐỈNH RỒI',
+                title: 'Ủa đỉnh nào max vậy?!',
+                sub: 'Kéo đường mục tiêu ở slide tiếp theo để tìm chân ái B(4; 3)!'
+            });
         }
         document.getElementById('playMapBtn')?.addEventListener('click', () => {
             deck?.stopAutoPlay();
@@ -3768,7 +3820,21 @@
                 dashStatus.className = 'hud-badge bad';
                 dashStatus.textContent = (om && oe) ? '✕ CHÁY TÚI & SẬP NGUỒN' : om ? '✕ CHÁY TÚI (> 90.000đ)' : '✕ SẬP NGUỒN (> 10 đv NL)';
                 dashJoke.textContent = '“BÁO ĐỘNG ĐỎ! Vượt miền nghiệm rồi — quay xe gấp kẻo bị mẹ mắng!”';
-            } else if (opt) {
+                if (typeof deck !== 'undefined' && deck?.current === 6 && !outMemeShown && !prefersReduced()) {
+                    clearTimeout(outMemeTimer);
+                    outMemeTimer = setTimeout(() => {
+                        outMemeTimer = null;
+                        if (deck?.current === 6 && !outMemeShown && !memeStage.classList.contains('open')) {
+                            outMemeShown = true;
+                            openMeme('anxin', true, 2800);
+                        }
+                    }, 550);
+                }
+            } else {
+                clearTimeout(outMemeTimer);
+                outMemeTimer = null;
+                outMemeShown = false;
+                if (opt) {
                 faceKey = 'chad';
                 dashStatus.className = 'hud-badge opt';
                 dashStatus.textContent = '★ CHÂN ÁI · ĐỈNH TỐI ƯU';
@@ -3780,22 +3846,23 @@
                     const sy = ((dr.top + dr.height / 2 - st.top) / st.height) * 1080;
                     fireGoldSparks(sx, sy, 58, 12);
                 }
-            } else if (x === 0 && y === 0) {
+                } else if (x === 0 && y === 0) {
                 faceKey = 'sleep';
                 dashStatus.className = 'hud-badge'; dashStatus.textContent = '● HỢP LỆ (HƠI BUỒN)';
                 dashJoke.textContent = '“Team hướng nội: ở nhà đắp chăn lướt TikTok — tình bạn đóng băng!”';
-            } else if (x === 6 && y === 0) {
+                } else if (x === 6 && y === 0) {
                 faceKey = 'dizzy';
                 dashStatus.className = 'hud-badge'; dashStatus.textContent = '● ĐỈNH A(6; 0)';
                 dashJoke.textContent = '“Uống hết sạch 90.000đ, cổ họng bốc khói mà vẫn dư 4 đv NL!”';
-            } else if (x === 0 && y === 5) {
+                } else if (x === 0 && y === 5) {
                 faceKey = 'tired';
                 dashStatus.className = 'hud-badge'; dashStatus.textContent = '● ĐỈNH C(0; 5)';
                 dashJoke.textContent = '“Gánh team sập nguồn, dư 40.000đ ngồi ngắm không kịp tiêu!”';
-            } else {
+                } else {
                 faceKey = 'meh';
                 dashStatus.className = 'hud-badge'; dashStatus.textContent = '● TRONG MIỀN NGHIỆM';
                 dashJoke.textContent = `“Kéo thêm về B(4; 3) để húp trọn thêm ${17 - sc} điểm gắn kết nữa!”`;
+                }
             }
             if (memeBox && memeBox.dataset.face !== faceKey) {
                 memeBox.dataset.face = faceKey;
@@ -3850,6 +3917,7 @@
                     drawSweepLine(17);
                     updateSim(4, 3, true, true);
                     playSweepBtn.textContent = '↻ QUÉT LẠI';
+                    scheduleAutoMeme('dinhnoc', 950, 3400, true);
                 }
             };
             sweepRaf = requestAnimationFrame(tick);
@@ -4128,6 +4196,11 @@
                     if (idx === 3 && btn) btn.textContent = '↻ CHẠY LẠI';
                 }, 150 + pos * 1550);
             });
+            scheduleAutoMeme('dinhnoc', 150 + 3 * 1550 + 1000, 3200, true, {
+                tag: 'CHỐT HẠ 4 PHƯƠNG ÁN',
+                title: 'B(4; 3) VÔ ĐỊCH — 17 ĐIỂM!',
+                sub: 'Hơn A(6; 0) tận 5 điểm &amp; hơn C(0; 5) tận 2 điểm<br>Vừa khít 90.000đ &amp; 10&nbsp;đv&nbsp;NL!'
+            });
         }
         document.getElementById('playCompareBtn')?.addEventListener('click', () => {
             deck?.stopAutoPlay();
@@ -4153,13 +4226,17 @@
         const memePopImg = document.getElementById('memePopImg');
         const memePopTitle = document.getElementById('memePopTitle');
         const memePopSub = document.getElementById('memePopSub');
+        const memeHintBar = document.getElementById('memeHintBar');
+        const memeAutoTrack = document.getElementById('memeAutoTrack');
+        const memeAutoBar = document.getElementById('memeAutoBar');
+        let memeAutoTimer = null;
 
         const MEME_LIBRARY = {
             wallet: { src: 'memes/meo-vi-rong.jpg', pos: 'center 35%', tag: 'POV: VÍ CUỐI TUẦN', title: 'CÒN ĐÚNG 90.000Đ', sub: 'Khóc thầm nhưng vẫn giơ like đi chơi cùng 12A12!' },
             tight: { src: 'memes/that-chat.jpg', pos: 'center center', tag: 'POV: HẾT PIN RỒI', title: 'THẮT CHẶT CHI TIÊU', sub: '10 đv NL thôi — chơi quá là sập nguồn tại chỗ!' },
             ualasao: { src: 'memes/meo-ua-la-sao.jpg', pos: 'center center', tag: 'TOÁN 12 LÚ NÃO', title: 'Ủa là sao không hỉu?', sub: 'Hệ số 3 > 2, có nên đánh 5 trận liên tiếp không ta?' },
             hoicham: { src: 'memes/meo-hoi-cham.jpg', pos: 'center center', tag: 'TÌM TỌA ĐỘ', title: 'ĐIỂM NÀY ĐÃ MAX CHƯA?', sub: 'Kéo thử về giao điểm B(4; 3) xem điểm nhảy tới đâu!' },
-            dinhnoc: { src: 'memes/dinh-noc.jpg', pos: '60% 18%', tag: 'TỐI ƯU 100%', title: 'ĐỈNH NÓC, KỊCH TRẦN!', sub: '4 giờ cà phê + 3 trận = 17 điểm — vừa khít 90.000đ & 10&nbsp;đv&nbsp;NL!' },
+            dinhnoc: { src: 'memes/dinh-noc.jpg', pos: '60% 18%', tag: 'TỐI ƯU 100%', title: 'ĐỈNH NÓC, KỊCH TRẦN!', sub: '4 giờ cà phê + 3 trận = 17 điểm<br>Vừa khít 90.000đ &amp; 10&nbsp;đv&nbsp;NL!' },
             anxin: { src: 'memes/an-xin.jpg', pos: 'center center', tag: 'BÁO ĐỘNG ĐỎ', title: 'CHÁY TÚI, SẬP NGUỒN!', sub: 'Vượt ngoài miền nghiệm rồi — quay xe gấp kẻo bị mẹ mắng!' },
             like: { src: 'memes/meo-like-gian.jpg', pos: 'center 25%', tag: 'CÀ PHÊ QUÁ ĐÀ', title: 'HẾT 90.000Đ VẪN GIƠ LIKE', sub: 'Uống khàn cổ mà năng lượng vẫn còn dư 4 đv NL!' },
             ong70: { src: 'memes/ong-70-tuoi.jpg', pos: 'center 18%', tag: 'TÌNH HUỐNG KHÓ ĐỠ', title: 'HƠN 70 TUỔI CHƯA GẶP CA NÀY!', sub: 'Kiểm tra lại phép tính ngay nhé cả lớp!' },
@@ -4169,25 +4246,63 @@
 
         const SLIDE_DEFAULT_MEME = ['wallet', 'wallet', 'wallet', 'ualasao', 'ualasao', 'hoicham', 'dinhnoc', 'dinhnoc', 'dinhnoc', 'muoidiem', 'cuoihong'];
 
-        function openMeme(key, spark = true) {
+        function openMeme(key, spark = true, autoCloseMs = 0, customOpts = null) {
+            clearTimeout(memeAutoTimer);
+            memeAutoTimer = null;
             const m = MEME_LIBRARY[key] || MEME_LIBRARY.dinhnoc;
-            memePopTag.textContent = m.tag;
+            memePopTag.textContent = customOpts?.tag || m.tag;
             memePopImg.src = m.src;
             memePopImg.style.objectPosition = m.pos;
-            memePopTitle.textContent = m.title;
-            memePopSub.innerHTML = m.sub;
+            memePopTitle.textContent = customOpts?.title || m.title;
+            memePopSub.innerHTML = customOpts?.sub || m.sub;
             // Re-trigger bouncy boom animation every time!
             memePopCard.style.animation = 'none';
             void memePopCard.offsetWidth;
             memePopCard.style.animation = '';
             memeStage.classList.add('open');
             memeStage.setAttribute('aria-hidden', 'false');
+            if (autoCloseMs > 0) {
+                const secTxt = (autoCloseMs / 1000).toFixed(1).replace(/\.0$/, '');
+                if (memeHintBar) memeHintBar.textContent = `Tự đóng sau ${secTxt}s · Bấm hoặc nhấn M / Esc để đóng ngay`;
+                if (memeAutoTrack && memeAutoBar) {
+                    memeAutoTrack.classList.add('active');
+                    memeAutoBar.style.transition = 'none';
+                    memeAutoBar.style.transform = 'scaleX(1)';
+                    void memeAutoBar.offsetWidth;
+                    memeAutoBar.style.transition = `transform ${autoCloseMs}ms linear`;
+                    memeAutoBar.style.transform = 'scaleX(0)';
+                }
+                memeAutoTimer = setTimeout(() => closeMemeStage(), autoCloseMs);
+            } else {
+                if (memeHintBar) memeHintBar.textContent = 'Bấm ra ngoài hoặc nhấn phím M / Esc để đóng';
+                if (memeAutoTrack && memeAutoBar) {
+                    memeAutoTrack.classList.remove('active');
+                    memeAutoBar.style.transition = 'none';
+                    memeAutoBar.style.transform = 'scaleX(1)';
+                }
+            }
             if (spark) fireGoldSparks(960, 480, 72, 120);
         }
 
+        function scheduleAutoMeme(key, delayMs, autoCloseMs = 3000, spark = true, customOpts = null) {
+            if (prefersReduced()) return;
+            addSlideTimer(() => {
+                if (!memeStage.classList.contains('open')) {
+                    openMeme(key, spark, autoCloseMs, customOpts);
+                }
+            }, delayMs);
+        }
+
         function closeMemeStage() {
+            clearTimeout(memeAutoTimer);
+            memeAutoTimer = null;
             memeStage?.classList.remove('open');
             memeStage?.setAttribute('aria-hidden', 'true');
+            if (memeAutoTrack && memeAutoBar) {
+                memeAutoTrack.classList.remove('active');
+                memeAutoBar.style.transition = 'none';
+                memeAutoBar.style.transform = 'scaleX(1)';
+            }
         }
 
         function getCurrentSlideMemeKey() {
@@ -4224,9 +4339,10 @@
         document.getElementById('popMeme9Btn')?.addEventListener('click', () => openMeme('dinhnoc', true));
         document.getElementById('s11MemeTrigger')?.addEventListener('click', () => openMeme('cuoihong', true));
 
-        /* Slide 9: Manual celebratory spark button */
+        /* Slide 9: Manual celebratory spark button + beat-timed meme boom */
         document.getElementById('sparkSlide9Btn')?.addEventListener('click', () => {
             fireGoldSparks(1465, 360, 78, 96);
+            scheduleAutoMeme('dinhnoc', 650, 3200, false);
         });
 
         // Boot deck!
