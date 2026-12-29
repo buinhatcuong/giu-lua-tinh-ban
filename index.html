@@ -164,9 +164,9 @@
             contain: layout style;
             transform: scale(1.045) translate3d(48px, 0, 0);
             transition:
-                opacity 0.52s var(--ease-cine),
-                transform 0.72s var(--ease-cine),
-                visibility 0.52s step-end;
+                opacity 0.68s var(--ease-cine),
+                transform 0.92s var(--ease-cine),
+                visibility 0.68s step-end;
         }
 
         .slide.exit-left {
@@ -202,8 +202,8 @@
             transform: scale(1) translate3d(0, 0, 0);
             will-change: transform, opacity;
             transition:
-                opacity 0.52s var(--ease-cine),
-                transform 0.74s var(--ease-cine),
+                opacity 0.68s var(--ease-cine),
+                transform 0.94s var(--ease-cine),
                 visibility 0s step-start;
         }
 
@@ -284,7 +284,7 @@
             transform: scaleX(0);
             background: linear-gradient(90deg, var(--crimson), var(--gold));
             box-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
-            transition: transform 0.72s var(--ease-cine);
+            transition: transform 0.92s var(--ease-cine);
             will-change: transform;
         }
 
@@ -300,7 +300,7 @@
             align-items: center;
             justify-content: center;
             transform: translate3d(0, 0, 0);
-            transition: transform 0.72s var(--ease-cine);
+            transition: transform 0.92s var(--ease-cine);
             filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.9));
             will-change: transform;
             z-index: 4;
@@ -466,12 +466,12 @@
             transform: translate(0, 0) scale(1) rotate(var(--rot, 0deg));
         }
 
-        .d1 { transition-delay: 0.14s; }
-        .d2 { transition-delay: 0.26s; }
-        .d3 { transition-delay: 0.38s; }
-        .d4 { transition-delay: 0.50s; }
-        .d5 { transition-delay: 0.62s; }
-        .d6 { transition-delay: 0.74s; }
+        .d1 { transition-delay: 0.18s; }
+        .d2 { transition-delay: 0.34s; }
+        .d3 { transition-delay: 0.50s; }
+        .d4 { transition-delay: 0.66s; }
+        .d5 { transition-delay: 0.82s; }
+        .d6 { transition-delay: 0.98s; }
 
         /* Signature Stamp Slam (like "THẮNG LỢI" in video!) */
         .stamp {
@@ -492,7 +492,7 @@
             box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.25), 0 8px 20px rgba(239, 68, 68, 0.14);
         }
         .slide.visible .stamp {
-            animation: stampSlam 0.52s var(--ease-stamp) 0.55s forwards;
+            animation: stampSlam 0.68s var(--ease-stamp) 0.72s forwards;
         }
         .stamp.gold-stamp {
             border-color: var(--gold);
@@ -718,7 +718,7 @@
         .route-draw {
             stroke-dasharray: 100;
             stroke-dashoffset: 100;
-            transition: stroke-dashoffset 0.9s var(--ease-cine), opacity 0.25s ease;
+            transition: stroke-dashoffset 1.35s var(--ease-cine), opacity 0.35s ease;
         }
         .route-draw.drawn {
             stroke-dashoffset: 0;
@@ -747,7 +747,7 @@
             width: 390px;
             height: 390px;
             opacity: 0.34;
-            animation: protractorSpin 46s linear infinite;
+            animation: protractorSpin 68s linear infinite;
             pointer-events: none;
         }
 
@@ -2087,13 +2087,13 @@
                         <div class="sys-frame rv-zoom d3">
                             <div class="mono" style="display:flex;justify-content:space-between;font-size:16px;color:var(--gold);margin-bottom:28px;letter-spacing:0.08em;">
                                 <span>HỆ BPT BẬC NHẤT 2 ẨN</span>
-                                <span id="simpBadge">RÚT GỌN</span>
+                                <span id="simpBadge">DẠNG GỐC</span>
                             </div>
 
                             <div style="display:flex;align-items:center;gap:28px;">
                                 <svg width="44" height="296" viewBox="0 0 44 296" fill="none"><path d="M40 6 C20 6, 20 26, 20 56 L20 118 C20 138, 14 148, 4 148 C14 148, 20 158, 20 178 L20 240 C20 270, 20 290, 40 290" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/></svg>
                                 <div class="sys-rows">
-                                    <div style="color:#fecaca;" id="sysLine1">3x + 2y ≤ 18</div>
+                                    <div style="color:#fecaca;" id="sysLine1">15x + 10y ≤ 90</div>
                                     <div style="color:#bae6fd;">x + 2y ≤ 10</div>
                                     <div>x ≥ 0</div>
                                     <div>y ≥ 0</div>
@@ -2101,7 +2101,7 @@
                             </div>
 
                             <button type="button" class="tac-btn" id="toggleSimpBtn" style="margin-top:34px;">
-                                ⇄ XEM DẠNG GỐC (15x + 10y ≤ 90)
+                                ⇄ RÚT GỌN (CHIA 5)
                             </button>
                         </div>
                     </div>
@@ -2258,10 +2258,12 @@
                             </svg>
 
                             <div class="step-btns">
-                                <button type="button" class="map-btn" data-step="1">1. VẼ TUYẾN d₁</button>
-                                <button type="button" class="map-btn" data-step="2">2. VẼ TUYẾN d₂</button>
-                                <button type="button" class="map-btn" data-step="3">3. TÔ MIỀN OABC</button>
-                                <button type="button" class="map-btn active" data-step="4">4. TOÀN BỘ + ĐỈNH</button>
+                                <button type="button" class="map-btn" id="playMapBtn" style="background:var(--dark);border-color:var(--dark);color:var(--gold);">▶ VẼ TỪNG BƯỚC</button>
+                                <button type="button" class="map-btn" data-step="1">1. VẼ d₁</button>
+                                <button type="button" class="map-btn" data-step="2">2. VẼ d₂</button>
+                                <button type="button" class="map-btn" data-step="3">3. TÔ OABC</button>
+                                <button type="button" class="map-btn" data-step="4">4. ĐỦ 4 ĐỈNH</button>
+                                <button type="button" class="map-btn" id="resetMapBtn" title="Xóa đồ thị để vẽ lại">↻</button>
                             </div>
                         </div>
 
@@ -2308,7 +2310,7 @@
                         <div class="lab-map rv-zoom d1">
                             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:17px;">
                                 <span><strong>Chạm / kéo</strong> điểm trên bản đồ để kiểm tra lịch trình!</span>
-                                <span class="mono" style="background:var(--dark);color:var(--gold);padding:4px 12px;font-weight:700;" id="kReadout">F = 2x + 3y = 17 điểm</span>
+                                <span class="mono" style="background:var(--dark);color:var(--gold);padding:4px 12px;font-weight:700;" id="kReadout">F = 2x + 3y = 0 điểm</span>
                             </div>
 
                             <svg id="simSvg" class="sim-svg" viewBox="0 0 760 535" aria-label="Bản đồ tương tác">
@@ -2399,7 +2401,10 @@
                         <div class="stamp">TOÀN THẮNG</div>
                     </div>
 
-                    <h2 class="doc-title rv d1" style="font-size:66px;">Thay 4 đỉnh vào F(x; y) = 2x + 3y</h2>
+                    <div class="rv d1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;">
+                        <h2 class="doc-title" style="font-size:66px;">Thay 4 đỉnh vào F(x; y) = 2x + 3y</h2>
+                        <button type="button" class="map-btn" id="playCompareBtn" style="background:var(--dark);border-color:var(--dark);color:var(--gold);padding:13px 22px;font-size:16px;white-space:nowrap;">▶ SO SÁNH LẦN LƯỢT</button>
+                    </div>
 
                     <div class="phase-line rv d2">
                         <div class="phase-node"><div class="mono" style="font-weight:800;">ĐỢT 1</div><div class="pn-dot"></div><div class="mono">O(0; 0)</div></div>
@@ -2477,7 +2482,7 @@
                                 </div>
                                 <div class="s9-glass">
                                     <strong data-count="90" data-suffix=".000đ">90.000đ</strong>
-                                    <span>15.000·4 + 10.000·3 = 90.000đ<br>tiêu vừa khít quỹ</span>
+                                    <span>15.000·4 + 10.000·3<br>= 90.000đ · khít quỹ</span>
                                 </div>
                                 <div class="s9-glass">
                                     <strong data-count="10" data-suffix=" đv NL">10 đv NL</strong>
@@ -2490,23 +2495,26 @@
                             </div>
                         </div>
 
-                        <div class="s9-right-emblem rv-zoom d3" style="position:relative;">
-                            <svg class="math-compass-ring" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-                                <circle cx="120" cy="120" r="108" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="6 6"/>
-                                <circle cx="120" cy="120" r="88" stroke="#7dd3fc" stroke-width="1.4"/>
-                                <circle cx="120" cy="120" r="64" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 5"/>
-                                <line x1="120" y1="4" x2="120" y2="236" stroke="#7dd3fc" stroke-width="1"/>
-                                <line x1="4" y1="120" x2="236" y2="120" stroke="#7dd3fc" stroke-width="1"/>
-                                <line x1="38" y1="38" x2="202" y2="202" stroke="#fef08a" stroke-width="0.9" stroke-dasharray="4 4"/>
-                                <line x1="202" y1="38" x2="38" y2="202" stroke="#fef08a" stroke-width="0.9" stroke-dasharray="4 4"/>
-                                <polygon points="120,18 208,171 32,171" stroke="#ffffff" stroke-width="1.2" opacity="0.55"/>
-                            </svg>
-                            <svg class="glow-star" width="210" height="210" viewBox="0 0 120 120" style="position:relative;z-index:2;">
-                                <polygon points="60,6 75,42 114,44 84,69 94,108 60,86 26,108 36,69 6,44 45,42" fill="#fbbf24" stroke="#fff3c4" stroke-width="2"/>
-                            </svg>
+                        <div class="s9-right-emblem rv-zoom d3">
+                            <div style="position:relative;width:360px;height:360px;display:flex;align-items:center;justify-content:center;">
+                                <svg class="math-compass-ring" style="width:360px;height:360px;" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                                    <circle cx="120" cy="120" r="108" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="6 6"/>
+                                    <circle cx="120" cy="120" r="88" stroke="#7dd3fc" stroke-width="1.4"/>
+                                    <circle cx="120" cy="120" r="64" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 5"/>
+                                    <line x1="120" y1="4" x2="120" y2="236" stroke="#7dd3fc" stroke-width="1"/>
+                                    <line x1="4" y1="120" x2="236" y2="120" stroke="#7dd3fc" stroke-width="1"/>
+                                    <line x1="38" y1="38" x2="202" y2="202" stroke="#fef08a" stroke-width="0.9" stroke-dasharray="4 4"/>
+                                    <line x1="202" y1="38" x2="38" y2="202" stroke="#fef08a" stroke-width="0.9" stroke-dasharray="4 4"/>
+                                    <polygon points="120,18 208,171 32,171" stroke="#ffffff" stroke-width="1.2" opacity="0.55"/>
+                                </svg>
+                                <svg class="glow-star" width="210" height="210" viewBox="0 0 120 120" style="position:relative;z-index:2;">
+                                    <polygon points="60,6 75,42 114,44 84,69 94,108 60,86 26,108 36,69 6,44 45,42" fill="#fbbf24" stroke="#fff3c4" stroke-width="2"/>
+                                </svg>
+                            </div>
                             <div style="text-align:center;">
                                 <div class="doc-title" style="font-size:52px;color:var(--gold);">B(4; 3)</div>
                                 <div class="mono" style="font-size:20px;color:var(--cream-soft);margin-top:6px;">4 giờ cà phê + 3 trận kéo rank</div>
+                                <button type="button" class="tac-btn" id="sparkSlide9Btn" style="margin-top:20px;font-size:15px;padding:10px 22px;">✦ PHÁO SÁNG CHÚC MỪNG</button>
                             </div>
                         </div>
                     </div>
@@ -2760,7 +2768,7 @@
                 const suffix = el.dataset.suffix || '';
                 if (target === 0) { el.textContent = `${prefix}0${suffix}`; return; }
                 const start = performance.now();
-                const dur = 560;
+                const dur = 950;
                 const tick = (now) => {
                     const t = Math.min(1, (now - start) / dur);
                     const eased = 1 - Math.pow(1 - t, 3);
@@ -2776,7 +2784,7 @@
            3. MAIN PRESENTATION CONTROLLER + MORPH TIMELINE
            =================================================== */
         const labels = ['MỞ MÀN', 'BỐI CẢNH', 'SỐ LIỆU', 'HỆ BPT', 'MỤC TIÊU', 'BẢN ĐỒ', 'TÁC CHIẾN', '4 ĐỈNH', 'ĐẠI THẮNG', 'QUIZ', 'KẾT'];
-        const SLIDE_DURATIONS = [5500, 6000, 5500, 6000, 5000, 6800, 7200, 6600, 6500, 7500, 6000];
+        const SLIDE_DURATIONS = [8000, 9000, 8500, 9000, 8000, 11500, 11000, 10500, 9000, 11000, 8500];
         let slideTimers = [];
         function addSlideTimer(fn, ms) {
             const id = setTimeout(fn, ms);
@@ -2789,6 +2797,8 @@
             if (typeof stopAutoSweep === 'function') stopAutoSweep();
             document.querySelectorAll('.reel-card.auto-focus').forEach(c => c.classList.remove('auto-focus'));
             if (typeof pauseQuizTimer === 'function') pauseQuizTimer();
+            const pm = document.getElementById('playMapBtn'); if (pm) pm.textContent = '▶ VẼ TỪNG BƯỚC';
+            const pc = document.getElementById('playCompareBtn'); if (pc) pc.textContent = '▶ SO SÁNH LẦN LƯỢT';
         }
 
         class CineDeck {
@@ -2923,58 +2933,38 @@
                 const reduce = prefersReduced();
                 runCountUps(el);
 
-                // Slide 4: Auto show raw form -> smoothly simplify to 3x+2y <= 18
+                // Presenter-paced by default: stay calm until user clicks a run button!
+                // (Only auto-play sequences when full-deck Auto-Play mode is explicitly turned ON.)
                 if (i === 3) {
-                    if (reduce) {
-                        setSimpState(true, false);
-                    } else {
-                        setSimpState(false, false);
-                        addSlideTimer(() => setSimpState(true, true), 1500);
+                    setSimpState(false, false);
+                    if (this.autoPlaying && !reduce) {
+                        addSlideTimer(() => setSimpState(true, true), 2600);
                     }
                 }
 
-                // Slide 6: Auto-choreograph battle map build 1 -> 2 -> 3 -> 4
                 if (i === 5) {
-                    if (reduce) {
-                        setGraphStep(4, false);
-                    } else {
-                        setGraphStep(0, true);
-                        addSlideTimer(() => setGraphStep(1, false), 200);
-                        addSlideTimer(() => setGraphStep(2, false), 950);
-                        addSlideTimer(() => setGraphStep(3, false), 1750);
-                        addSlideTimer(() => setGraphStep(4, false), 2400);
+                    setGraphStep(reduce ? 4 : 0, !reduce);
+                    if (this.autoPlaying && !reduce) {
+                        addSlideTimer(() => playMapSequence(), 800);
                     }
                 }
 
-                // Slide 7: Auto-run silky smooth RAF sweep 0 -> 17 and lock on B(4;3)
                 if (i === 6) {
-                    if (reduce) {
-                        updateSim(4, 3, true, false);
-                    } else {
-                        updateSim(0, 0, true, false);
-                        addSlideTimer(() => startSmoothSweep(2100), 650);
+                    updateSim(0, 0, true, false);
+                    if (this.autoPlaying && !reduce) {
+                        addSlideTimer(() => startSmoothSweep(4500), 900);
                     }
                 }
 
-                // Slide 8: Auto-spotlight 4 vertex cards in sequence -> lock on B(4;3)
                 if (i === 7) {
-                    const cards = Array.from(el.querySelectorAll('.reel-card'));
-                    if (reduce) {
-                        cards[3]?.classList.add('auto-focus');
-                    } else {
-                        cards.forEach(c => c.classList.remove('auto-focus'));
-                        [0, 1, 2, 3].forEach((idx, pos) => {
-                            addSlideTimer(() => {
-                                cards.forEach(c => c.classList.remove('auto-focus'));
-                                cards[idx]?.classList.add('auto-focus');
-                            }, 650 + pos * 680);
-                        });
+                    el.querySelectorAll('.reel-card').forEach(c => c.classList.remove('auto-focus'));
+                    if (this.autoPlaying && !reduce) {
+                        addSlideTimer(() => playCompareSequence(), 900);
                     }
                 }
 
-                // Slide 9: Celebratory golden spark ring around B(4;3)
-                if (i === 8) {
-                    addSlideTimer(() => fireGoldSparks(1465, 470, 70, 96), 420);
+                if (i === 8 && this.autoPlaying && !reduce) {
+                    addSlideTimer(() => fireGoldSparks(1465, 360, 72, 96), 800);
                 }
 
                 // Stamp slam micro-recoil
@@ -3030,7 +3020,7 @@
                 setTimeout(() => {
                     prevEl.classList.remove('exit-left', 'exit-right');
                     this.busy = false;
-                }, 620);
+                }, 780);
             }
 
             next() { this.goTo(this.current + 1); }
@@ -3075,7 +3065,7 @@
         /* ===================================================
            4. SLIDE 4: SIMPLIFY TOGGLE
            =================================================== */
-        let isSimp = true;
+        let isSimp = false;
         function setSimpState(simplified, pulse = false) {
             isSimp = simplified;
             const line1 = document.getElementById('sysLine1');
@@ -3086,7 +3076,7 @@
             badge.textContent = isSimp ? 'RÚT GỌN' : 'DẠNG GỐC';
             btn.textContent = isSimp
                 ? '⇄ XEM DẠNG GỐC (15x + 10y ≤ 90)'
-                : '⇄ RÚT GỌN LẠI (CHIA 5)';
+                : '⇄ RÚT GỌN (CHIA 5)';
             if (pulse) {
                 line1.classList.remove('sys-morph-pop');
                 void line1.offsetWidth;
@@ -3125,14 +3115,39 @@
             document.getElementById('bPoly').style.opacity = step >= 3 ? '1' : '0';
             document.getElementById('bPolyText').style.opacity = step >= 3 ? '1' : '0';
             document.getElementById('bProj').style.opacity = step >= 4 ? '1' : '0';
-            document.getElementById('bVerts').style.opacity = step >= 4 ? '1' : '0.12';
+            document.getElementById('bVerts').style.opacity = step >= 4 ? '1' : '0';
         }
-        mapBtns.forEach(b => b.addEventListener('click', () => {
+        function playMapSequence() {
+            clearSlideTimers();
+            const btn = document.getElementById('playMapBtn');
+            if (btn) btn.textContent = '■ ĐANG VẼ...';
+            setGraphStep(0, true);
+            addSlideTimer(() => setGraphStep(1, false), 220);
+            addSlideTimer(() => setGraphStep(2, false), 1850);
+            addSlideTimer(() => setGraphStep(3, false), 3500);
+            addSlideTimer(() => {
+                setGraphStep(4, false);
+                if (btn) btn.textContent = '↻ VẼ LẠI';
+            }, 5000);
+        }
+        document.getElementById('playMapBtn')?.addEventListener('click', () => {
+            deck?.stopAutoPlay();
+            playMapSequence();
+        });
+        document.getElementById('resetMapBtn')?.addEventListener('click', () => {
             clearSlideTimers();
             deck?.stopAutoPlay();
-            setGraphStep(Number(b.dataset.step), false);
-        }));
-        setGraphStep(4, false);
+            setGraphStep(0, true);
+        });
+        mapBtns.forEach(b => {
+            if (!b.dataset.step) return;
+            b.addEventListener('click', () => {
+                clearSlideTimers();
+                deck?.stopAutoPlay();
+                setGraphStep(Number(b.dataset.step), false);
+            });
+        });
+        setGraphStep(0, false);
 
         /* ===================================================
            6. SLIDE 7: INTERACTIVE TACTICAL MAP LAB
@@ -3277,7 +3292,7 @@
                 playSweepBtn.textContent = '▶ QUÉT TỰ ĐỘNG';
             }
         }
-        function startSmoothSweep(duration = 2100) {
+        function startSmoothSweep(duration = 4500) {
             stopAutoSweep();
             playSweepBtn.textContent = '■ ĐANG QUÉT...';
             const t0 = performance.now();
@@ -3315,9 +3330,9 @@
         playSweepBtn.addEventListener('click', () => {
             if (sweepRaf !== null) { stopAutoSweep(); return; }
             deck?.stopAutoPlay();
-            startSmoothSweep(2100);
+            startSmoothSweep(4500);
         });
-        updateSim(4, 3, true, false);
+        updateSim(0, 0, true, false);
 
         /* ===================================================
            7. SLIDE 10: UPGRADED INTERACTIVE QUIZ
@@ -3524,6 +3539,40 @@
         et.onmouseenter = () => clearTimeout(ht);
         et.onmouseleave = () => { ht = setTimeout(() => { if (!ed) et.classList.remove('show'); }, 400); };
         document.addEventListener('keydown', e => { if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') toggleEd(); });
+
+        /* Slide 8: Click-to-run relaxed spotlight sequence & individual card click */
+        function playCompareSequence() {
+            clearSlideTimers();
+            const cards = Array.from(document.querySelectorAll('.reel-card'));
+            const btn = document.getElementById('playCompareBtn');
+            if (btn) btn.textContent = '■ ĐANG SO SÁNH...';
+            cards.forEach(c => c.classList.remove('auto-focus'));
+            [0, 1, 2, 3].forEach((idx, pos) => {
+                addSlideTimer(() => {
+                    cards.forEach(c => c.classList.remove('auto-focus'));
+                    cards[idx]?.classList.add('auto-focus');
+                    if (idx === 3 && btn) btn.textContent = '↻ CHẠY LẠI';
+                }, 150 + pos * 1400);
+            });
+        }
+        document.getElementById('playCompareBtn')?.addEventListener('click', () => {
+            deck?.stopAutoPlay();
+            playCompareSequence();
+        });
+        document.querySelectorAll('.reel-card').forEach(card => {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', () => {
+                clearSlideTimers();
+                deck?.stopAutoPlay();
+                document.querySelectorAll('.reel-card').forEach(c => c.classList.remove('auto-focus'));
+                card.classList.add('auto-focus');
+            });
+        });
+
+        /* Slide 9: Manual celebratory spark button */
+        document.getElementById('sparkSlide9Btn')?.addEventListener('click', () => {
+            fireGoldSparks(1465, 360, 78, 96);
+        });
 
         // Boot deck!
         var deck = new CineDeck();
