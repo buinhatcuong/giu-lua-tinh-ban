@@ -1496,8 +1496,63 @@
         }
 
         /* ===================================================
-           SLIDE 10: HỎI ĐÁP NHANH (TACTICAL BRIEFING QUIZ)
+           SLIDE 10: HỎI ĐÁP NHANH (UPGRADED INTERACTIVE QUIZ)
            =================================================== */
+        .quiz-top-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 28px;
+            margin-bottom: 54px;
+        }
+        .quiz-hud {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .qh-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--paper-card);
+            border: 2px solid rgba(18, 76, 130, 0.26);
+            box-shadow: 0 10px 24px rgba(15, 76, 129, 0.08);
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1;
+        }
+        .qh-pill.score-pill {
+            background: var(--dark);
+            border-color: var(--dark);
+            color: #fff;
+        }
+        .qh-pill.score-pill.perfect {
+            background: var(--sage);
+            border-color: var(--sage);
+            box-shadow: 0 10px 28px rgba(5, 150, 105, 0.35);
+            animation: qPop 0.45s var(--ease-stamp);
+        }
+        .qh-pill.score-pill strong { color: var(--gold); font-size: 22px; }
+        .qh-pill.score-pill.perfect strong { color: #fef08a; }
+        .qh-btn {
+            cursor: pointer;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+        }
+        .qh-btn:hover { background: var(--dark); border-color: var(--dark); color: var(--gold); transform: translateY(-2px); }
+        .qh-btn.timer-running { background: #fef3c7; border-color: var(--gold-deep); color: #92400e; }
+        .qh-btn.timer-danger {
+            background: #fee2e2; border-color: var(--crimson); color: var(--crimson-dark);
+            animation: timerPulse 0.65s ease-in-out infinite alternate;
+        }
+        @keyframes timerPulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.06); }
+        }
+
         .quiz-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1507,55 +1562,193 @@
         .q-dossier {
             position: relative;
             background: var(--paper-card);
-            border: 2px solid rgba(18, 76, 130, 0.24);
-            padding: 42px 40px 32px;
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.12);
+            border: 2.5px solid rgba(18, 76, 130, 0.24);
+            padding: 40px 38px 30px;
+            box-shadow: 0 20px 44px rgba(15, 76, 129, 0.10);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .q-dossier.solved {
+            border-color: var(--sage);
+            box-shadow: 0 22px 48px rgba(5, 150, 105, 0.18);
+        }
+        .q-tools {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .q-tool-btns {
+            display: flex;
+            gap: 8px;
+        }
+        .q-tool-btn {
+            padding: 7px 14px;
+            border: 1.5px solid rgba(18, 76, 130, 0.32);
+            background: #f0f7ff;
+            color: var(--dark);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+        }
+        .q-tool-btn:hover:not(:disabled) {
+            background: var(--dark);
+            border-color: var(--dark);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+        .q-tool-btn.used,
+        .q-tool-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .q-badge-done {
+            display: inline-block;
+            padding: 6px 14px;
+            margin-right: 44px;
+            border: 2.5px solid var(--sage);
+            color: var(--sage);
+            background: #ecfdf5;
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            border-radius: 4px;
+            transform: rotate(-4deg) scale(0.7);
+            opacity: 0;
+            transition: opacity 0.28s ease, transform 0.38s var(--ease-stamp);
+        }
+        .q-dossier.solved .q-badge-done {
+            opacity: 1;
+            transform: rotate(-4deg) scale(1);
         }
         .q-q {
             font-family: var(--font-display);
-            font-size: 38px;
+            font-size: 36px;
             font-weight: 600;
             line-height: 1.24;
             color: var(--ink);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             text-transform: uppercase;
         }
         .q-opts {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 16px;
-            margin: 10px 0 24px;
+            margin: 6px 0 22px;
         }
         .q-btn {
-            padding: 26px 22px;
-            border: 2px solid var(--ink);
-            background: var(--parchment);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 20px;
+            border: 2px solid rgba(18, 76, 130, 0.38);
+            background: #f5faff;
             color: var(--ink);
             font-family: var(--font-body);
             font-size: 22px;
             font-weight: 700;
             text-align: left;
             cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+            box-shadow: 0 5px 0 rgba(15, 76, 129, 0.14);
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.14s ease, opacity 0.25s ease;
         }
-        .q-btn:hover { background: var(--dark); color: var(--gold); }
-        .q-btn.correct { background: var(--sage); color: #fff; border-color: var(--sage); }
-        .q-btn.wrong { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+        .q-letter {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 800;
+            border-radius: 6px;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .q-text {
+            flex: 1;
+            line-height: 1.25;
+        }
+        .q-btn:hover:not(:disabled):not(.correct):not(.wrong) {
+            background: var(--dark);
+            border-color: var(--dark);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(15, 76, 129, 0.22);
+        }
+        .q-btn:hover:not(:disabled):not(.correct):not(.wrong) .q-letter {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .q-btn:active:not(:disabled) {
+            transform: translateY(1px) scale(0.985);
+            box-shadow: 0 2px 0 rgba(15, 76, 129, 0.14);
+        }
+        .q-btn.correct {
+            background: var(--sage);
+            border-color: #047857;
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.34);
+            animation: qPop 0.42s var(--ease-stamp);
+        }
+        .q-btn.correct .q-letter { background: #fef08a; color: #065f46; }
+        .q-btn.wrong {
+            background: #fee2e2;
+            border-color: var(--crimson);
+            color: #991b1b;
+            box-shadow: none;
+            animation: qShake 0.38s ease;
+            cursor: not-allowed;
+        }
+        .q-btn.wrong .q-letter { background: var(--crimson); color: #fff; }
+        .q-btn.wrong .q-text { text-decoration: line-through; opacity: 0.78; }
+        .q-btn.eliminated {
+            opacity: 0.28;
+            pointer-events: none;
+            box-shadow: none;
+            filter: grayscale(0.7);
+        }
+        .q-btn.eliminated .q-text { text-decoration: line-through; }
+        .q-btn.dimmed {
+            opacity: 0.48;
+            box-shadow: none;
+            cursor: default;
+        }
+        @keyframes qShake {
+            0%, 100% { transform: translateX(0); }
+            22% { transform: translateX(-8px); }
+            48% { transform: translateX(7px); }
+            72% { transform: translateX(-4px); }
+        }
+        @keyframes qPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.045); }
+            100% { transform: scale(1); }
+        }
+
         .q-fb {
-            min-height: 86px;
+            min-height: 92px;
             padding: 16px 20px;
-            border-left: 6px solid var(--ink-muted);
+            border-left: 6px solid rgba(18, 76, 130, 0.42);
             background: var(--parchment-2);
             font-size: 19px;
-            line-height: 1.45;
+            line-height: 1.46;
             display: flex;
             align-items: center;
+            color: var(--ink);
+            transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
         }
+        .q-fb.hint { border-left-color: var(--gold-deep); background: #fef3c7; color: #78350f; font-weight: 600; }
         .q-fb.ok { border-left-color: var(--sage); background: #d1fae5; color: #065f46; font-weight: 700; }
-        .q-fb.bad { border-left-color: var(--crimson); background: #fee2e2; color: #b91c1c; font-weight: 600; }
+        .q-fb.bad { border-left-color: var(--crimson); background: #fee2e2; color: #991b1b; font-weight: 600; }
 
         /* ===================================================
            SLIDE 11: TỔNG KẾT & CẢM ƠN (OUTRO)
@@ -2325,33 +2518,58 @@
                         <div class="kicker">KIỂM TRA NHANH 30 GIÂY · TƯƠNG TÁC CẢ LỚP</div>
                     </div>
 
-                    <h2 class="doc-title rv d1" style="font-size:68px;margin-bottom:62px;">Thử thách chiến thuật!</h2>
+                    <div class="quiz-top-row rv d1">
+                        <h2 class="doc-title" style="font-size:66px;">Thử thách chiến thuật!</h2>
+                        <div class="quiz-hud" aria-label="Bảng điểm và đồng hồ đếm ngược">
+                            <button type="button" class="qh-pill qh-btn" id="quizTimerBtn" title="Bấm để chạy/dừng đồng hồ 30 giây">
+                                <span>⏱</span><span id="quizTimerVal">30s</span>
+                            </button>
+                            <div class="qh-pill score-pill" id="quizScorePill">
+                                <span>ĐIỂM:</span><strong id="quizScoreVal">0/2</strong>
+                            </div>
+                            <button type="button" class="qh-pill qh-btn" id="quizResetBtn" title="Chơi lại cả 2 câu">↺ LÀM LẠI</button>
+                        </div>
+                    </div>
 
                     <div class="quiz-grid">
                         <div class="q-dossier rv-l d2" data-quiz="q1" data-answer="2">
                             <div class="folder-tab">CÂU HỎI 01</div>
                             <svg class="paperclip" viewBox="0 0 34 64" fill="none" stroke="#525252" stroke-width="3.5" stroke-linecap="round"><path d="M12 18 V50 A8 8 0 0 0 28 50 V12 A10 10 0 0 0 8 12 V46"/></svg>
+                            <div class="q-tools">
+                                <div class="q-tool-btns">
+                                    <button type="button" class="q-tool-btn" data-action="hint">GỢI Ý</button>
+                                    <button type="button" class="q-tool-btn" data-action="fifty">50/50</button>
+                                </div>
+                                <span class="q-badge-done">ĐÚNG RỒI ✓</span>
+                            </div>
                             <div class="q-q">Nếu mẹ tăng quỹ đen lên 120K và năng lượng tăng lên 12 đv, Điểm Gắn Kết tối đa mới là?</div>
                             <div class="q-opts">
-                                <button type="button" class="q-btn" data-idx="0">A. 18 điểm</button>
-                                <button type="button" class="q-btn" data-idx="1">B. 20 điểm</button>
-                                <button type="button" class="q-btn" data-idx="2">C. 21 điểm</button>
-                                <button type="button" class="q-btn" data-idx="3">D. 24 điểm</button>
+                                <button type="button" class="q-btn" data-idx="0"><span class="q-letter">A</span><span class="q-text">18 điểm</span></button>
+                                <button type="button" class="q-btn" data-idx="1"><span class="q-letter">B</span><span class="q-text">20 điểm</span></button>
+                                <button type="button" class="q-btn" data-idx="2"><span class="q-letter">C</span><span class="q-text">21 điểm</span></button>
+                                <button type="button" class="q-btn" data-idx="3"><span class="q-letter">D</span><span class="q-text">24 điểm</span></button>
                             </div>
-                            <div class="q-fb" id="fb-q1">Bấm chọn đáp án A, B, C hoặc D để kiểm tra!</div>
+                            <div class="q-fb" id="fb-q1">Bấm chọn đáp án A, B, C hoặc D — có thể dùng Gợi ý hoặc 50/50!</div>
                         </div>
 
                         <div class="q-dossier rv-r d3" data-quiz="q2" data-answer="0">
                             <div class="folder-tab" style="background:var(--steel);">CÂU HỎI 02</div>
                             <svg class="paperclip" viewBox="0 0 34 64" fill="none" stroke="#525252" stroke-width="3.5" stroke-linecap="round"><path d="M12 18 V50 A8 8 0 0 0 28 50 V12 A10 10 0 0 0 8 12 V46"/></svg>
+                            <div class="q-tools">
+                                <div class="q-tool-btns">
+                                    <button type="button" class="q-tool-btn" data-action="hint">GỢI Ý</button>
+                                    <button type="button" class="q-tool-btn" data-action="fifty">50/50</button>
+                                </div>
+                                <span class="q-badge-done">ĐÚNG RỒI ✓</span>
+                            </div>
                             <div class="q-q">Chọn đỉnh C(0; 5) (đánh 5 trận liên tiếp) thì nhóm bị bỏ phí nguồn lực nào?</div>
                             <div class="q-opts">
-                                <button type="button" class="q-btn" data-idx="0">A. Dư 40.000đ</button>
-                                <button type="button" class="q-btn" data-idx="1">B. Dư 4 NL</button>
-                                <button type="button" class="q-btn" data-idx="2">C. Dư cả hai</button>
-                                <button type="button" class="q-btn" data-idx="3">D. Không dư gì</button>
+                                <button type="button" class="q-btn" data-idx="0"><span class="q-letter">A</span><span class="q-text">Dư 40.000đ</span></button>
+                                <button type="button" class="q-btn" data-idx="1"><span class="q-letter">B</span><span class="q-text">Dư 4 NL</span></button>
+                                <button type="button" class="q-btn" data-idx="2"><span class="q-letter">C</span><span class="q-text">Dư cả hai</span></button>
+                                <button type="button" class="q-btn" data-idx="3"><span class="q-letter">D</span><span class="q-text">Không dư gì</span></button>
                             </div>
-                            <div class="q-fb" id="fb-q2">Bấm chọn đáp án A, B, C hoặc D để kiểm tra!</div>
+                            <div class="q-fb" id="fb-q2">Bấm chọn đáp án A, B, C hoặc D — có thể dùng Gợi ý hoặc 50/50!</div>
                         </div>
                     </div>
                 </div>
@@ -2565,6 +2783,7 @@
             slideTimers = [];
             if (typeof stopAutoSweep === 'function') stopAutoSweep();
             document.querySelectorAll('.reel-card.auto-focus').forEach(c => c.classList.remove('auto-focus'));
+            if (typeof pauseQuizTimer === 'function') pauseQuizTimer();
         }
 
         class CineDeck {
@@ -3096,25 +3315,185 @@
         updateSim(4, 3, true, false);
 
         /* ===================================================
-           7. SLIDE 10: QUIZ
+           7. SLIDE 10: UPGRADED INTERACTIVE QUIZ
+           (50/50, Hint, per-option feedback, 30s timer, score, reset)
            =================================================== */
-        const qMsg = {
-            q1: { ok: 'CHÍNH XÁC! 3x+2y=24 & x+2y=12 giao tại (6;3) → F = 2·6 + 3·3 = 21 điểm!', bad: 'Chưa đúng rồi! Thử giải hệ { 3x+2y=24 ; x+2y=12 } nhé.' },
-            q2: { ok: 'CHUẨN XÁC! 5 trận chỉ hết 5·10k = 50k (còn dư 40k), nhưng cạn 10/10 NL!', bad: 'Thử nhân lại tiền nước: 5 × 10.000đ so với 90.000đ!' }
+        const quizData = {
+            q1: {
+                hint: 'Gợi ý: Lập hệ mới { 3x + 2y = 24 ; x + 2y = 12 }. Trừ vế với vế để tìm x, y rồi thay vào F = 2x + 3y!',
+                ok: 'CHÍNH XÁC! Hệ giao tại (6; 3) → F = 2·6 + 3·3 = 21 điểm tối đa!',
+                wrongByIdx: {
+                    0: 'Chưa tối ưu! 18 điểm là chỉ đánh 6 trận tại (0; 6) — thử kết hợp thêm giờ cà phê nhé.',
+                    1: 'Gần đúng rồi! Kiểm tra lại nghiệm hệ { 3x+2y=24 ; x+2y=12 } và thay vào 2x + 3y.',
+                    3: 'Vượt giới hạn rồi! Điểm (6; 4) tốn 14 đv năng lượng (> 12 đv).'
+                },
+                eliminate: [0, 3],
+                defaultFb: 'Bấm chọn đáp án A, B, C hoặc D — có thể dùng Gợi ý hoặc 50/50!'
+            },
+            q2: {
+                hint: 'Gợi ý: Tại C(0; 5), tính tiền = 5 × 10.000đ (so với 90k) và năng lượng = 5 × 2 (so với 10 đv).',
+                ok: 'CHUẨN XÁC! 5 trận hết 50k (dư 40.000đ chưa tiêu), còn năng lượng đã cạn 10/10 đv!',
+                wrongByIdx: {
+                    1: 'Nhầm đỉnh A(6; 0) rồi! Đỉnh A mới hết 90k và dư 4 NL.',
+                    2: 'Kiểm tra lại năng lượng ở C(0; 5): 0 + 2·5 = 10/10 đv (cạn sạch pin!).',
+                    3: 'Chỉ đỉnh tối ưu B(4; 3) mới vừa khít cả tiền (90k) lẫn năng lượng (10 đv)!'
+                },
+                eliminate: [1, 3],
+                defaultFb: 'Bấm chọn đáp án A, B, C hoặc D — có thể dùng Gợi ý hoặc 50/50!'
+            }
         };
-        document.querySelectorAll('.q-dossier').forEach(card => {
-            const qid = card.dataset.quiz, ans = Number(card.dataset.answer);
-            const fb = document.getElementById(`fb-${qid}`);
-            const btns = card.querySelectorAll('.q-btn');
-            btns.forEach(btn => btn.addEventListener('click', () => { deck?.stopAutoPlay();
-                btns.forEach(b => b.classList.remove('correct', 'wrong'));
-                if (Number(btn.dataset.idx) === ans) {
-                    btn.classList.add('correct'); fb.className = 'q-fb ok'; fb.textContent = qMsg[qid].ok;
-                    fireGoldSparks(qid === 'q1' ? 520 : 1400, 480, 55);
-                } else {
-                    btn.classList.add('wrong'); fb.className = 'q-fb bad'; fb.textContent = qMsg[qid].bad;
+
+        const solvedSet = new Set();
+        const scoreVal = document.getElementById('quizScoreVal');
+        const scorePill = document.getElementById('quizScorePill');
+        const timerBtn = document.getElementById('quizTimerBtn');
+        const timerVal = document.getElementById('quizTimerVal');
+        const resetBtn = document.getElementById('quizResetBtn');
+        let quizSec = 30;
+        let quizTick = null;
+
+        function sparkAtEl(el, count = 52) {
+            const st = document.getElementById('deckStage').getBoundingClientRect();
+            const r = el.getBoundingClientRect();
+            const sx = ((r.left + r.width / 2 - st.left) / st.width) * 1920;
+            const sy = ((r.top + r.height / 2 - st.top) / st.height) * 1080;
+            fireGoldSparks(sx, sy, count, 10);
+        }
+
+        function updateScoreUI() {
+            scoreVal.textContent = `${solvedSet.size}/2`;
+            scorePill.classList.toggle('perfect', solvedSet.size === 2);
+        }
+
+        function pauseQuizTimer() {
+            if (quizTick) { clearInterval(quizTick); quizTick = null; }
+            timerBtn?.classList.remove('timer-running');
+            if (quizSec > 0) timerBtn?.classList.remove('timer-danger');
+        }
+
+        function resetQuizTimer() {
+            pauseQuizTimer();
+            quizSec = 30;
+            timerVal.textContent = '30s';
+            timerBtn?.classList.remove('timer-danger');
+        }
+
+        timerBtn?.addEventListener('click', () => {
+            deck?.stopAutoPlay();
+            if (quizTick) { pauseQuizTimer(); return; }
+            if (quizSec <= 0) quizSec = 30;
+            timerVal.textContent = `${quizSec}s`;
+            timerBtn.classList.add('timer-running');
+            timerBtn.classList.toggle('timer-danger', quizSec <= 5);
+            quizTick = setInterval(() => {
+                quizSec--;
+                if (quizSec <= 0) {
+                    quizSec = 0;
+                    clearInterval(quizTick); quizTick = null;
+                    timerVal.textContent = 'HẾT GIỜ!';
+                    timerBtn.classList.remove('timer-running');
+                    timerBtn.classList.add('timer-danger');
+                    return;
                 }
-            }));
+                timerVal.textContent = `${quizSec}s`;
+                if (quizSec <= 5) timerBtn.classList.add('timer-danger');
+            }, 1000);
+        });
+
+        const letters = ['A', 'B', 'C', 'D'];
+        document.querySelectorAll('.q-dossier').forEach(card => {
+            const qid = card.dataset.quiz;
+            const ans = Number(card.dataset.answer);
+            const data = quizData[qid];
+            const fb = document.getElementById(`fb-${qid}`);
+            const btns = Array.from(card.querySelectorAll('.q-btn'));
+            const hintBtn = card.querySelector('[data-action="hint"]');
+            const fiftyBtn = card.querySelector('[data-action="fifty"]');
+
+            hintBtn?.addEventListener('click', () => {
+                deck?.stopAutoPlay();
+                if (card.classList.contains('solved')) return;
+                fb.className = 'q-fb hint';
+                fb.textContent = data.hint;
+                hintBtn.classList.add('used');
+            });
+
+            fiftyBtn?.addEventListener('click', () => {
+                deck?.stopAutoPlay();
+                if (card.classList.contains('solved') || fiftyBtn.disabled) return;
+                data.eliminate.forEach(i => {
+                    const b = btns[i];
+                    if (b && !b.classList.contains('wrong')) {
+                        b.classList.add('eliminated');
+                        b.disabled = true;
+                    }
+                });
+                fiftyBtn.disabled = true;
+                fiftyBtn.classList.add('used');
+                fb.className = 'q-fb hint';
+                fb.textContent = 'Đã loại 2 phương án sai — còn 2 lựa chọn sáng giá nhất!';
+            });
+
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    deck?.stopAutoPlay();
+                    if (card.classList.contains('solved') || btn.disabled) return;
+                    const idx = Number(btn.dataset.idx);
+                    const badge = btn.querySelector('.q-letter');
+
+                    if (idx === ans) {
+                        btn.classList.add('correct');
+                        if (badge) badge.textContent = '✓';
+                        btns.forEach(b => {
+                            b.disabled = true;
+                            if (b !== btn && !b.classList.contains('wrong') && !b.classList.contains('eliminated')) {
+                                b.classList.add('dimmed');
+                            }
+                        });
+                        card.classList.add('solved');
+                        hintBtn && (hintBtn.disabled = true);
+                        fiftyBtn && (fiftyBtn.disabled = true);
+                        fb.className = 'q-fb ok';
+                        fb.textContent = data.ok;
+                        solvedSet.add(qid);
+                        updateScoreUI();
+                        sparkAtEl(btn, 58);
+                        if (solvedSet.size === 2) {
+                            pauseQuizTimer();
+                            setTimeout(() => fireGoldSparks(960, 260, 80, 24), 240);
+                        }
+                    } else {
+                        btn.classList.add('wrong');
+                        btn.disabled = true;
+                        if (badge) badge.textContent = '✕';
+                        fb.className = 'q-fb bad';
+                        fb.textContent = data.wrongByIdx[idx] || 'Chưa đúng rồi! Thử chọn lại hoặc bấm Gợi ý nhé.';
+                    }
+                });
+            });
+        });
+
+        resetBtn?.addEventListener('click', () => {
+            deck?.stopAutoPlay();
+            solvedSet.clear();
+            updateScoreUI();
+            resetQuizTimer();
+            document.querySelectorAll('.q-dossier').forEach(card => {
+                const qid = card.dataset.quiz;
+                card.classList.remove('solved');
+                card.querySelectorAll('.q-btn').forEach((b, i) => {
+                    b.disabled = false;
+                    b.classList.remove('correct', 'wrong', 'eliminated', 'dimmed');
+                    const l = b.querySelector('.q-letter');
+                    if (l) l.textContent = letters[i];
+                });
+                card.querySelectorAll('.q-tool-btn').forEach(t => {
+                    t.disabled = false;
+                    t.classList.remove('used');
+                });
+                const fb = document.getElementById(`fb-${qid}`);
+                if (fb) { fb.className = 'q-fb'; fb.textContent = quizData[qid].defaultFb; }
+            });
         });
 
         /* ===================================================
