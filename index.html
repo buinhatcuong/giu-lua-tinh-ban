@@ -417,14 +417,25 @@
             margin-top: 28px;
             flex-shrink: 0;
         }
+        .meme-thumb {
+            width: 112px;
+            height: 86px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2.5px solid var(--dark);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+            flex-shrink: 0;
+            display: block;
+            background: #e2e8f0;
+        }
         .meme-card {
             display: flex;
             align-items: center;
-            gap: 20px;
-            padding: 16px 24px;
-            background: #fffdf5;
-            border: 2.5px dashed var(--dark);
-            box-shadow: 0 10px 24px rgba(15, 76, 129, 0.10);
+            gap: 18px;
+            padding: 12px 20px 12px 12px;
+            background: #ffffff;
+            border: 2.5px solid var(--dark);
+            box-shadow: 0 12px 26px rgba(15, 76, 129, 0.14);
             transform: rotate(var(--mrot, -1deg));
             transition: transform 0.25s var(--ease-cine);
         }
@@ -456,17 +467,22 @@
             margin-bottom: 10px;
         }
         .hud-meme-box {
-            width: 74px;
-            height: 74px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.16);
+            width: 108px;
+            height: 92px;
+            border-radius: 8px;
+            background: #fff;
             border: 3px solid var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            overflow: hidden;
             flex-shrink: 0;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
             transition: transform 0.25s var(--ease-stamp);
+        }
+        .hud-meme-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            display: block;
         }
         .hud-meme-box.pop { animation: scoreBump 0.4s var(--ease-stamp); }
 
@@ -497,20 +513,30 @@
         .quiz-meme-toast {
             position: absolute;
             left: 50%;
-            bottom: 94px;
+            bottom: 92px;
             transform: translate(-50%, 30px) scale(0.86);
             display: flex;
             align-items: center;
-            gap: 16px;
-            padding: 14px 28px 14px 18px;
+            gap: 18px;
+            padding: 10px 26px 10px 10px;
             background: var(--dark);
             color: #fff;
             border: 3px solid var(--gold);
-            box-shadow: 0 18px 40px rgba(7, 30, 56, 0.42);
+            box-shadow: 0 18px 40px rgba(7, 30, 56, 0.46);
             opacity: 0;
             pointer-events: none;
             z-index: 60;
             transition: opacity 0.28s ease, transform 0.38s var(--ease-stamp);
+        }
+        .q-toast-img {
+            width: 112px;
+            height: 92px;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 6px;
+            border: 2.5px solid #fff;
+            display: block;
+            flex-shrink: 0;
         }
         .quiz-meme-toast.show {
             opacity: 1;
@@ -2260,37 +2286,18 @@
                     <!-- Hilarious 12A12 Meme Strip -->
                     <div class="s3-meme-strip rv d4">
                         <div class="meme-card" style="--mrot:-1.1deg;">
-                            <svg width="78" height="72" viewBox="0 0 80 72" fill="none" aria-hidden="true">
-                                <rect x="8" y="18" width="60" height="42" rx="8" fill="#fef3c7" stroke="#122c4a" stroke-width="3.5"/>
-                                <path d="M8 28 H68" stroke="#122c4a" stroke-width="3"/>
-                                <rect x="48" y="34" width="24" height="14" rx="4" fill="#fbbf24" stroke="#122c4a" stroke-width="3"/>
-                                <circle cx="57" cy="41" r="2.5" fill="#122c4a"/>
-                                <path d="M22 44 Q28 38 34 44" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
-                                <path d="M24 50 C22 57 26 59 24 62" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-                                <path d="M52 10 Q46 4 42 12 Q48 16 52 10 Z" fill="#94a3b8" stroke="#122c4a" stroke-width="1.8"/>
-                                <path d="M52 10 Q58 4 62 12 Q56 16 52 10 Z" fill="#94a3b8" stroke="#122c4a" stroke-width="1.8"/>
-                            </svg>
+                            <img class="meme-thumb" src="memes/meo-vi-rong.jpg" alt="Meme mèo khóc cầm ví rỗng">
                             <div>
                                 <div class="meme-tag">POV: VÍ CUỐI TUẦN</div>
-                                <div class="meme-cap">Mở ví ra thấy đúng 90.000đ + một con bướm bay ngang — cấm tiêu lố 1 đồng!</div>
+                                <div class="meme-cap">Còn đúng 90.000đ nhưng vẫn khóc thầm giơ like đi chơi cùng 12A12!</div>
                             </div>
                         </div>
 
                         <div class="meme-card" style="--mrot:1.0deg;">
-                            <svg width="78" height="72" viewBox="0 0 80 72" fill="none" aria-hidden="true">
-                                <circle cx="34" cy="38" r="25" fill="#e0f2fe" stroke="#122c4a" stroke-width="3.5"/>
-                                <path d="M22 33 Q26 30 30 33" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/>
-                                <path d="M38 33 Q42 30 46 33" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/>
-                                <path d="M27 47 Q34 43 41 47" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/>
-                                <path d="M22 38 C22 41 29 41 29 38" stroke="#64748b" stroke-width="2" fill="none"/>
-                                <path d="M39 38 C39 41 46 41 46 38" stroke="#64748b" stroke-width="2" fill="none"/>
-                                <rect x="61" y="18" width="14" height="36" rx="3" fill="#fff" stroke="#122c4a" stroke-width="2.5"/>
-                                <rect x="65" y="13" width="6" height="5" rx="1" fill="#122c4a"/>
-                                <rect x="64" y="45" width="8" height="6" fill="#ef4444"/>
-                            </svg>
+                            <img class="meme-thumb" src="memes/that-chat.jpg" alt="Meme thắt chặt chi tiêu" style="object-position:center center;background:#fff;">
                             <div>
                                 <div class="meme-tag" style="background:#bae6fd;">POV: NÃO SAU 2 BÀI KIỂM TRA</div>
-                                <div class="meme-cap">Pin còn đúng 1 vạch đỏ (10 đv NL) — chơi quá là sập nguồn tại chỗ!</div>
+                                <div class="meme-cap">Pin còn đúng 10 đv NL — phải “thắt chặt chi tiêu” cả tiền lẫn sức!</div>
                             </div>
                         </div>
                     </div>
@@ -2393,8 +2400,9 @@
                             </div>
                         </div>
 
-                        <div class="rv d5" style="padding:18px 34px;background:var(--dark);color:var(--gold);font-size:24px;font-style:italic;">
-                            “Hệ số 3 &gt; 2 — vậy có nên đánh giải 5 trận liên tiếp? Mở bản đồ chiến dịch OABC để kiểm chứng!”
+                        <div class="rv d5" style="display:flex;align-items:center;gap:22px;padding:12px 28px 12px 14px;background:var(--dark);color:var(--gold);font-size:23px;font-style:italic;border:2.5px solid var(--gold);box-shadow:0 14px 32px rgba(15,76,129,0.2);">
+                            <img src="memes/meo-ua-la-sao.jpg" alt="Meme mèo ủa là sao không hỉu" style="width:112px;height:112px;object-fit:cover;object-position:center center;border-radius:6px;border:2px solid #fff;flex-shrink:0;">
+                            <span>“Hệ số 3 &gt; 2 — vậy có nên đánh giải 5 trận liên tiếp? Mở bản đồ OABC tính coi kẻo lú!”</span>
                         </div>
                     </div>
                 </div>
@@ -2784,19 +2792,11 @@
                                 “Đỉnh O(0; 0) là tọa độ của team ở nhà lướt TikTok — còn B(4; 3) chính là tọa độ chân ái của tình bạn lớp 12A12!”
                             </div>
 
-                            <div class="stonks-sticker rv-zoom d6">
-                                <svg width="74" height="62" viewBox="0 0 80 64" fill="none" aria-hidden="true">
-                                    <polyline points="6,52 24,38 38,44 64,14" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <polygon points="68,8 52,14 64,26" fill="#059669"/>
-                                    <circle cx="28" cy="24" r="14" fill="#fef08a" stroke="#122c4a" stroke-width="3"/>
-                                    <rect x="18" y="19" width="9" height="6" rx="1.5" fill="#122c4a"/>
-                                    <rect x="29" y="19" width="9" height="6" rx="1.5" fill="#122c4a"/>
-                                    <line x1="27" y1="21" x2="29" y2="21" stroke="#122c4a" stroke-width="2"/>
-                                    <path d="M23 30 Q28 34 33 30" stroke="#122c4a" stroke-width="2.5" stroke-linecap="round"/>
-                                </svg>
+                            <div class="stonks-sticker rv-zoom d6" style="padding:10px 22px 10px 10px;">
+                                <img src="memes/dinh-noc.jpg" alt="Meme Đỉnh nóc kịch trần" style="width:142px;height:94px;object-fit:cover;object-position:62% 20%;border-radius:6px;border:2.5px solid var(--dark);flex-shrink:0;">
                                 <div>
-                                    <div class="stonks-badge">STONKS ↑ +17 ĐIỂM</div>
-                                    <div style="font-size:16px;font-weight:600;color:var(--ink-soft);">Khi cả lớp tưởng Toán 12 chỉ để thi… nhưng nó cứu vớt nguyên ngày Chủ Nhật!</div>
+                                    <div class="stonks-badge">ĐỈNH NÓC, KỊCH TRẦN ↑ +17 ĐIỂM</div>
+                                    <div style="font-size:16.5px;font-weight:600;color:var(--ink-soft);margin-top:4px;">Khi cả lớp tưởng Toán 12 chỉ để thi… nhưng nó cứu vớt nguyên ngày Chủ Nhật!</div>
                                 </div>
                             </div>
                         </div>
@@ -2940,11 +2940,14 @@
                             <p style="font-size:23px;line-height:1.52;color:var(--ink-soft);margin-bottom:32px;font-style:italic;">
                                 “Toán học không chỉ nằm trên giấy — nó giúp cả nhóm đi chơi đúng điệu, không cháy túi, không sập nguồn!”
                             </p>
-                            <button type="button" class="tac-btn" id="restartBtn" style="background:var(--crimson);border-color:var(--crimson);color:#fff;padding:16px 36px;font-size:19px;">
-                                ↺ XEM LẠI TỪ ĐẦU
-                            </button>
-                            <div style="margin-top:20px;display:inline-block;padding:6px 16px;background:#fef3c7;border:2px dashed var(--gold-deep);color:#92400e;font-family:var(--font-mono);font-size:14px;font-weight:700;transform:rotate(-1.2deg);">
-                                ★ Vỗ tay nhẹ cho nhóm 12A12 — đừng để bài rơi vào miền loại nha!
+                            <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+                                <button type="button" class="tac-btn" id="restartBtn" style="background:var(--crimson);border-color:var(--crimson);color:#fff;padding:16px 36px;font-size:19px;">
+                                    ↺ XEM LẠI TỪ ĐẦU
+                                </button>
+                                <div style="display:inline-flex;align-items:center;gap:14px;padding:8px 18px 8px 8px;background:#fef3c7;border:2.5px solid var(--dark);color:var(--ink);font-family:var(--font-mono);font-size:14px;font-weight:800;transform:rotate(-1deg);box-shadow:0 8px 20px rgba(0,0,0,0.14);">
+                                    <img src="memes/meo-cuoi-hong.jpg" alt="Meme mèo má hồng cười" style="width:82px;height:70px;object-fit:cover;object-position:center 20%;border-radius:5px;border:2px solid var(--dark);flex-shrink:0;">
+                                    <span style="text-align:left;line-height:1.35;">Vỗ tay nhẹ cho nhóm 12A12<br>cười tít mắt chốt 10 điểm nhé!</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -3602,12 +3605,12 @@
             energyFill.className = `m-fill steel${oe ? ' over' : ''}`;
 
             const memeFaces = {
-                sleep: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="32" r="22" fill="#e0f2fe" stroke="#122c4a" stroke-width="3"/><path d="M18 30 Q22 34 26 30 M34 30 Q38 34 42 30" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="42" r="4" fill="#122c4a"/><text x="41" y="16" font-family="JetBrains Mono" font-size="13" font-weight="800" fill="#fbbf24">Zzz</text></svg>',
-                dizzy: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#ffedd5" stroke="#122c4a" stroke-width="3"/><circle cx="22" cy="27" r="4" stroke="#ef4444" stroke-width="2.5"/><circle cx="38" cy="27" r="4" stroke="#ef4444" stroke-width="2.5"/><path d="M21 42 Q26 37 30 42 T39 42" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/></svg>',
-                tired: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#dbeafe" stroke="#122c4a" stroke-width="3"/><line x1="18" y1="27" x2="26" y2="27" stroke="#122c4a" stroke-width="3.2" stroke-linecap="round"/><line x1="34" y1="27" x2="42" y2="27" stroke="#122c4a" stroke-width="3.2" stroke-linecap="round"/><path d="M20 33 C20 36 25 36 25 33 M35 33 C35 36 40 36 40 33" stroke="#64748b" stroke-width="2"/><path d="M23 44 Q30 39 37 44" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/></svg>',
-                chad: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#fef08a" stroke="#122c4a" stroke-width="3"/><rect x="13" y="22" width="15" height="9" rx="2" fill="#122c4a"/><rect x="32" y="22" width="15" height="9" rx="2" fill="#122c4a"/><line x1="28" y1="25" x2="32" y2="25" stroke="#122c4a" stroke-width="3"/><path d="M21 40 Q30 48 40 39" stroke="#122c4a" stroke-width="3.5" stroke-linecap="round"/><polygon points="50,6 52,11 57,12 53,16 54,21 50,18 46,21 47,16 43,12 48,11" fill="#fbbf24" stroke="#122c4a" stroke-width="1.2"/></svg>',
-                panic: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#fee2e2" stroke="#b91c1c" stroke-width="3.5"/><circle cx="22" cy="25" r="5" fill="#fff" stroke="#122c4a" stroke-width="2.5"/><circle cx="22" cy="25" r="2" fill="#122c4a"/><circle cx="38" cy="25" r="5" fill="#fff" stroke="#122c4a" stroke-width="2.5"/><circle cx="38" cy="25" r="2" fill="#122c4a"/><ellipse cx="30" cy="42" rx="7" ry="8" fill="#122c4a"/></svg>',
-                meh: '<svg width="56" height="56" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="31" r="22" fill="#e0f2fe" stroke="#122c4a" stroke-width="3"/><circle cx="22" cy="27" r="3" fill="#122c4a"/><circle cx="38" cy="27" r="3" fill="#122c4a"/><path d="M22 41 Q30 44 38 39" stroke="#122c4a" stroke-width="3" stroke-linecap="round"/></svg>'
+                sleep: '<img src="memes/meo-ua-la-sao.jpg" alt="Meme mèo ủa là sao" style="object-position:center 25%;">',
+                dizzy: '<img src="memes/meo-like-gian.jpg" alt="Meme mèo giơ like" style="object-position:center 25%;">',
+                tired: '<img src="memes/meo-vi-rong.jpg" alt="Meme mèo khóc ví rỗng" style="object-position:center 35%;">',
+                chad: '<img src="memes/dinh-noc.jpg" alt="Meme Đỉnh nóc kịch trần" style="object-position:68% 18%;">',
+                panic: '<img src="memes/an-xin.jpg" alt="Meme ăn xin cháy túi" style="object-position:center center;">',
+                meh: '<img src="memes/meo-hoi-cham.jpg" alt="Meme mèo hỏi chấm" style="object-position:center center;">'
             };
             const memeBox = document.getElementById('hudMemeBox');
             let faceKey = 'meh';
@@ -3621,7 +3624,7 @@
                 faceKey = 'chad';
                 dashStatus.className = 'hud-badge opt';
                 dashStatus.textContent = '★ CHÂN ÁI · ĐỈNH TỐI ƯU';
-                dashJoke.textContent = '“Đỉnh cao 12A12! Vừa khít 90.000đ, vừa trọn 10 đv NL — hết nước chấm!”';
+                dashJoke.textContent = '“ĐỈNH NÓC, KỊCH TRẦN! Vừa khít 90.000đ, vừa trọn 10 đv NL — 12A12 hết nước chấm!”';
                 if (burst) {
                     const st = document.getElementById('deckStage').getBoundingClientRect();
                     const dr = simDot.getBoundingClientRect();
@@ -3769,9 +3772,9 @@
             const iconEl = document.getElementById('qToastIcon');
             if (!toast || !iconEl) return;
             const icons = {
-                bad: '<svg width="50" height="50" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="24" fill="#fee2e2" stroke="#fff" stroke-width="3"/><circle cx="21" cy="24" r="5" fill="#fff"/><circle cx="21" cy="24" r="2" fill="#122c4a"/><circle cx="39" cy="24" r="5" fill="#fff"/><circle cx="39" cy="24" r="2" fill="#122c4a"/><ellipse cx="30" cy="42" rx="6" ry="7" fill="#122c4a"/></svg>',
-                ok: '<svg width="50" height="50" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="24" fill="#fef08a" stroke="#122c4a" stroke-width="3"/><rect x="13" y="21" width="15" height="9" rx="2" fill="#122c4a"/><rect x="32" y="21" width="15" height="9" rx="2" fill="#122c4a"/><path d="M21 40 Q30 47 39 39" stroke="#122c4a" stroke-width="3.5" stroke-linecap="round"/></svg>',
-                perfect: '<svg width="50" height="50" viewBox="0 0 60 60" fill="none"><polygon points="10,24 18,8 30,19 42,8 50,24" fill="#fbbf24" stroke="#122c4a" stroke-width="2.5"/><rect x="10" y="24" width="40" height="10" rx="3" fill="#fef08a" stroke="#122c4a" stroke-width="2.5"/><circle cx="30" cy="44" r="10" fill="#fff" stroke="#122c4a" stroke-width="2.5"/><path d="M26 44 L29 47 L35 41" stroke="#059669" stroke-width="3" stroke-linecap="round"/></svg>'
+                bad: '<img class="q-toast-img" src="memes/ong-70-tuoi.jpg" alt="Meme Tôi năm nay hơn 70 tuổi" style="object-position:center 18%;">',
+                ok: '<img class="q-toast-img" src="memes/meo-like-gian.jpg" alt="Meme mèo giơ like" style="object-position:center 25%;">',
+                perfect: '<img class="q-toast-img" src="memes/muoi-diem-vn.jpg" alt="Meme 10 điểm không có nhưng" style="object-position:center 22%;">'
             };
             iconEl.innerHTML = icons[kind] || icons.ok;
             document.getElementById('qToastTitle').textContent = title;
@@ -3895,7 +3898,7 @@
                         if (badge) badge.textContent = '✕';
                         fb.className = 'q-fb bad';
                         fb.textContent = data.wrongByIdx[idx] || 'Chưa đúng rồi! Thử chọn lại hoặc bấm Gợi ý nhé.';
-                        showQuizMeme('bad', 'Ơ KÌA… TÍNH LẠI COI!', 'Máy tính bỏ túi đâu rồi? Thử bấm Gợi ý hoặc 50/50 nhé!');
+                        showQuizMeme('bad', 'HƠN 70 TUỔI CHƯA GẶP CA NÀY!', 'Tính lại coi — thử bấm Gợi ý hoặc 50/50 nhé!');
                     }
                 });
             });
