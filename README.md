@@ -12,9 +12,10 @@ Bài thuyết trình web tương tác (11 slide, chuẩn 16:9, single-file HTML/
   - **Slide 7:** Tự quét mượt đường mục tiêu `2x + 3y = k` (`0 → 17` bằng `requestAnimationFrame`) rồi chốt đỉnh `B(4; 3)` kèm tia sáng vàng.
   - **Slide 8:** Tự chạy đèn spotlight lần lượt qua 4 đỉnh `O → A → C → B(4; 3)`.
   - **Slide 9:** Vòng thước đo góc xoay chậm quanh ngôi sao `B(4; 3)` + vòng tia sáng vàng tỏa ra.
+  - **Slide 10 (Thử thách chiến thuật):** Bảng điểm `0/2 → 2/2`, đồng hồ đếm ngược `30s`, nút **Gợi ý**, **50/50**, **Làm lại**, nhãn `A/B/C/D`, giải thích chi tiết theo từng đáp án sai/đúng, hiệu ứng rung/nảy, đóng dấu `ĐÚNG RỒI ✓` và bắn tia sáng đúng tâm nút!
   - *(Chạm bất kỳ nút, thanh trượt hay kéo điểm nào sẽ nhường quyền điều khiển ngay lập tức cho người thuyết trình.)*
 - **Chế độ tự động chuyển cả bài (`▶` trên góc phải hoặc phím `A`):** Tự chuyển slide theo thời lượng riêng cho từng slide, kèm thanh đếm ngược vàng mượt ở cạnh trên timeline. Tự dừng khi người thuyết trình thao tác.
-- **Tối ưu hiệu năng GPU:** Bỏ `filter: blur` trên slide 1920×1080, chỉ bật `will-change` khi đang chuyển cảnh, `contain: layout style paint` cho từng slide, tự tạm dừng animation ngoài màn hình, canvas hạt `+`/`○` tự **ngủ** trên slide sáng khi không có tia sáng, timeline chạy bằng `transform: scaleX / translate3d` thay cho `width/left`.
+- **Tối ưu hiệu năng GPU:** Bỏ `filter: blur` trên slide 1920×1080, chỉ bật `will-change` khi đang chuyển cảnh, `contain: layout style` cho từng slide, tự tạm dừng animation ngoài màn hình, canvas hạt `+`/`○` tự **ngủ** trên slide sáng khi không có tia sáng, timeline chạy bằng `transform: scaleX / translate3d` thay cho `width/left`.
 
 ## Phím tắt khi thuyết trình
 - `→` / `↓` / `Space`: Slide tiếp · `←` / `↑`: Slide trước · `Home` / `End`: Đầu / Cuối
