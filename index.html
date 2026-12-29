@@ -2898,9 +2898,8 @@
 
                         <div class="hud-dossier rv-r d2">
                             <div class="hud-main">
-                                <div class="hud-top-bar">
+                                <div class="hud-top-bar" style="margin-bottom:14px;">
                                     <div class="hud-badge opt" id="dashStatus" style="margin-bottom:0;">★ TOÀN THẮNG · ĐỈNH TỐI ƯU</div>
-                                    <div class="hud-meme-box" id="hudMemeBox" title="Biểu cảm meme theo tọa độ"></div>
                                 </div>
                                 <div style="display:flex;justify-content:space-between;align-items:baseline;">
                                     <div>
@@ -3460,8 +3459,6 @@
         const labels = ['MỞ MÀN', 'BỐI CẢNH', 'SỐ LIỆU', 'HỆ BPT', 'MỤC TIÊU', 'BẢN ĐỒ', 'TÁC CHIẾN', '4 ĐỈNH', 'ĐẠI THẮNG', 'QUIZ', 'KẾT'];
         const SLIDE_DURATIONS = [12000, 13000, 13000, 14500, 12000, 19000, 19000, 19500, 14500, 16000, 13000];
         let slideTimers = [];
-        let outMemeTimer = null;
-        let outMemeShown = false;
         let lastQuizMemeSpec = null;
         function addSlideTimer(fn, ms) {
             const id = setTimeout(fn, ms);
@@ -3471,8 +3468,6 @@
         function clearSlideTimers() {
             slideTimers.forEach(clearTimeout);
             slideTimers = [];
-            clearTimeout(outMemeTimer);
-            outMemeTimer = null;
             if (typeof stopAutoSweep === 'function') stopAutoSweep();
             if (typeof stopDotGlide === 'function') stopDotGlide();
             document.querySelectorAll('.reel-card.auto-focus').forEach(c => c.classList.remove('auto-focus'));
@@ -3640,7 +3635,6 @@
                 }
 
                 if (i === 6) {
-                    outMemeShown = false;
                     simCurX = 0; simCurY = 0;
                     updateSim(0, 0, true, false);
                     if (this.autoPlaying && !reduce) {
@@ -3981,84 +3975,40 @@
             moneyFill.className = `m-fill${om ? ' over' : ''}`;
             energyFill.className = `m-fill steel${oe ? ' over' : ''}`;
 
-            const memeFaces = {
-                sleep: '<img src="memes/meo-ua-la-sao.jpg" alt="Meme mèo ủa là sao" style="object-fit:contain;background:#272320;padding:2px;">',
-                dizzy: '<img src="memes/meo-like-gian.jpg" alt="Meme mèo giơ like" style="object-fit:contain;background:#1e293b;padding:2px;">',
-                tired: '<img src="memes/het-tien-vi.jpg" alt="Meme dốc ngược ví rỗng" style="object-fit:contain;background:#dfe7f5;padding:2px;">',
-                chad: '<img src="memes/dinh-noc.jpg" alt="Meme Đỉnh nóc kịch trần" style="object-fit:contain;background:#0f172a;padding:2px;">',
-                panic: '<img src="memes/con-cai-nit.jpg" alt="Meme Còn đúng cái nịt" style="object-fit:contain;background:#fde047;padding:2px;">',
-                uturn: '<img src="memes/hai-quay-xe.jpg" alt="Meme Hải quay xe" style="object-fit:contain;background:#1e293b;padding:2px;">',
-                meh: '<img src="memes/ngo-ngang.jpg" alt="Meme Ngỡ ngàng ngơ ngác" style="object-fit:contain;background:#f4f0eb;padding:2px;">'
-            };
-            const memeBox = document.getElementById('hudMemeBox');
-            let faceKey = 'meh';
-
             if (!ok) {
-                faceKey = om ? 'panic' : 'uturn';
                 dashStatus.className = 'hud-badge bad';
                 dashStatus.textContent = (om && oe) ? '✕ CHÁY TÚI & SẬP NGUỒN' : om ? '✕ CHÁY TÚI (> 90.000đ)' : '✕ SẬP NGUỒN (> 10 đv NL)';
                 dashJoke.textContent = (om && oe)
-                    ? '“CHÁY TÚI & SẬP NGUỒN! Vừa quá 90.000đ vừa cạn sạch 10 đv NL — quay xe gấp!”'
+                    ? '“CHÁY TÚI & SẬP NGUỒN! Vừa quá 90.000đ vừa cạn sạch 10 đv NL — kéo lại vùng đỏ!”'
                     : om
-                        ? '“CÒN ĐÚNG CÁI NỊT! Vượt 90.000đ rồi — kéo lùi lại gấp!”'
-                        : '“HẢI QUAY XEEEEE! Hết năng lượng rồi, sập nguồn mất!”';
-                if (typeof deck !== 'undefined' && deck?.current === 6 && !outMemeShown && !prefersReduced()) {
-                    clearTimeout(outMemeTimer);
-                    outMemeTimer = setTimeout(() => {
-                        outMemeTimer = null;
-                        if (deck?.current === 6 && !outMemeShown && !memeStage.classList.contains('open')) {
-                            outMemeShown = true;
-                            openMemePip(om ? 'con_nit' : 'quay_xe', 'pip-bl', 5500, true, {
-                                sfx: om ? 'con_cai_nit' : 'cuu_tui',
-                                tag: (om && oe) ? 'CHÁY TÚI & SẬP NGUỒN!' : om ? 'QUÁ 90.000Đ RỒI!' : 'QUÁ 10 ĐV NL RỒI!',
-                                title: om ? 'CÒN ĐÚNG CÁI NỊT!' : 'HẢI QUAY XEEEEE!',
-                                sub: 'Kéo điểm quay lại vùng màu đỏ nhé!'
-                            });
-                        }
-                    }, 650);
-                }
+                        ? '“Vượt 90.000đ rồi — cháy túi mất, kéo lùi lại vùng màu đỏ!”'
+                        : '“Vượt 10 đv NL rồi — sập nguồn mất, kéo lùi lại vùng màu đỏ!”';
             } else {
-                clearTimeout(outMemeTimer);
-                outMemeTimer = null;
-                if (outMemeShown) closeMemePip();
-                outMemeShown = false;
                 if (opt) {
-                faceKey = 'chad';
-                dashStatus.className = 'hud-badge opt';
-                dashStatus.textContent = '★ CHÂN ÁI · ĐỈNH TỐI ƯU';
-                dashJoke.textContent = '“ĐỈNH NÓC, KỊCH TRẦN! Vừa khít 90.000đ, vừa trọn 10 đv NL — 12A12 hết nước chấm!”';
-                if (burst) {
-                    const st = document.getElementById('deckStage').getBoundingClientRect();
-                    const dr = simDot.getBoundingClientRect();
-                    const sx = ((dr.left + dr.width / 2 - st.left) / st.width) * 1920;
-                    const sy = ((dr.top + dr.height / 2 - st.top) / st.height) * 1080;
-                    fireGoldSparks(sx, sy, 58, 12);
-                    SFX.fanfare();
-                }
+                    dashStatus.className = 'hud-badge opt';
+                    dashStatus.textContent = '★ CHÂN ÁI · ĐỈNH TỐI ƯU';
+                    dashJoke.textContent = '“Tọa độ chân ái! Vừa khít 90.000đ, vừa trọn 10 đv NL — 12A12 hết nước chấm!”';
+                    if (burst) {
+                        const st = document.getElementById('deckStage').getBoundingClientRect();
+                        const dr = simDot.getBoundingClientRect();
+                        const sx = ((dr.left + dr.width / 2 - st.left) / st.width) * 1920;
+                        const sy = ((dr.top + dr.height / 2 - st.top) / st.height) * 1080;
+                        fireGoldSparks(sx, sy, 58, 12);
+                        SFX.fanfare();
+                    }
                 } else if (x === 0 && y === 0) {
-                faceKey = 'sleep';
-                dashStatus.className = 'hud-badge'; dashStatus.textContent = '● HỢP LỆ (HƠI BUỒN)';
-                dashJoke.textContent = '“Team hướng nội: ở nhà đắp chăn lướt TikTok — tình bạn đóng băng!”';
+                    dashStatus.className = 'hud-badge'; dashStatus.textContent = '● HỢP LỆ (HƠI BUỒN)';
+                    dashJoke.textContent = '“Team hướng nội: ở nhà đắp chăn lướt TikTok — tình bạn đóng băng!”';
                 } else if (x === 6 && y === 0) {
-                faceKey = 'dizzy';
-                dashStatus.className = 'hud-badge'; dashStatus.textContent = '● ĐỈNH A(6; 0)';
-                dashJoke.textContent = '“Uống hết sạch 90.000đ, cổ họng bốc khói mà vẫn dư 4 đv NL!”';
+                    dashStatus.className = 'hud-badge'; dashStatus.textContent = '● ĐỈNH A(6; 0)';
+                    dashJoke.textContent = '“Uống hết sạch 90.000đ, cổ họng bốc khói mà vẫn dư 4 đv NL!”';
                 } else if (x === 0 && y === 5) {
-                faceKey = 'tired';
-                dashStatus.className = 'hud-badge'; dashStatus.textContent = '● ĐỈNH C(0; 5)';
-                dashJoke.textContent = '“Gánh team sập nguồn, dư 40.000đ ngồi ngắm không kịp tiêu!”';
+                    dashStatus.className = 'hud-badge'; dashStatus.textContent = '● ĐỈNH C(0; 5)';
+                    dashJoke.textContent = '“Gánh team sập nguồn, dư 40.000đ ngồi ngắm không kịp tiêu!”';
                 } else {
-                faceKey = 'meh';
-                dashStatus.className = 'hud-badge'; dashStatus.textContent = '● TRONG MIỀN NGHIỆM';
-                dashJoke.textContent = `“Kéo thêm về B(4; 3) để húp trọn thêm ${17 - sc} điểm gắn kết nữa!”`;
+                    dashStatus.className = 'hud-badge'; dashStatus.textContent = '● TRONG MIỀN NGHIỆM';
+                    dashJoke.textContent = `“Kéo thêm về B(4; 3) để húp trọn thêm ${17 - sc} điểm gắn kết nữa!”`;
                 }
-            }
-            if (memeBox && memeBox.dataset.face !== faceKey) {
-                memeBox.dataset.face = faceKey;
-                memeBox.innerHTML = memeFaces[faceKey];
-                memeBox.classList.remove('pop');
-                void memeBox.offsetWidth;
-                memeBox.classList.add('pop');
             }
 
             pBtns.forEach(b => {
@@ -4153,12 +4103,7 @@
                     simCurX = 4; simCurY = 3;
                     updateSim(4, 3, true, true);
                     playSweepBtn.textContent = '↻ QUÉT LẠI';
-                    schedulePipMeme('dinhnoc', 1100, 'pip-bl', 6800, false, {
-                        sfx: 'muoi_diem',
-                        tag: 'TÌM RA B(4; 3) = 17!',
-                        title: 'ĐỈNH NÓC, KỊCH TRẦN!',
-                        sub: 'Kịch sàn luôn — vừa khít 90.000đ & 10 đv NL!'
-                    });
+                    addSlideTimer(() => playMemeSound('muoi_diem', 0.9), 420);
                 }
             };
             sweepRaf = requestAnimationFrame(tick);
@@ -4740,7 +4685,7 @@
             null, // S4 (meme removed per user request)
             { key: 'ualasao',   opts: null }, // S5
             null, // S6 (meme removed per user request)
-            { key: 'dinhnoc',   opts: null }, // S7 (overridden dynamically by hudMemeBox face!)
+            null, // S7 (meme removed per user request)
             { key: 'dinhnoc',   opts: { tag: 'CHỐT HẠ 4 PHƯƠNG ÁN', title: 'B(4; 3) VÔ ĐỊCH — 17 ĐIỂM!', sub: 'Hơn A(6; 0) tận 5 điểm &amp; hơn C(0; 5) tận 2 điểm!' } }, // S8
             null, // S9 (meme removed per user request)
             { key: 'muoidiem',  opts: null }, // S10 (overridden dynamically by lastQuizMemeSpec!)
@@ -4871,21 +4816,7 @@
             if (cur === 9 && lastQuizMemeSpec) {
                 return lastQuizMemeSpec;
             }
-            // 3. On Slide 7 Lab, match the live HUD face & exact coordinate status!
-            if (cur === 6) {
-                const face = document.getElementById('hudMemeBox')?.dataset.face;
-                const map = {
-                    sleep: { key: 'ualasao', opts: { tag: 'ĐỈNH O(0; 0)', title: 'Ở NHÀ ĐẮP CHĂN!', sub: '0đ · 0 đv NL — tình bạn đóng băng!' } },
-                    dizzy: { key: 'like', opts: { tag: 'ĐỈNH A(6; 0)', title: 'HẾT 90.000Đ VẪN GIƠ LIKE', sub: '6 giờ cà phê, còn dư 4 đv NL!' } },
-                    tired: { key: 'het_vi', opts: { tag: 'ĐỈNH C(0; 5)', title: 'SẬP NGUỒN, DƯ 40.000Đ!', sub: '5 trận game cạn 10/10 đv NL!' } },
-                    chad: { key: 'dinhnoc', opts: null },
-                    panic: { key: 'con_nit', opts: { tag: 'VƯỢT 90.000Đ!', title: 'CÒN ĐÚNG CÁI NỊT!', sub: 'Vượt miền nghiệm rồi — kéo lùi lại vùng đỏ!' } },
-                    uturn: { key: 'quay_xe', opts: { tag: 'VƯỢT 10 ĐV NL!', title: 'HẢI QUAY XEEEEE!', sub: 'Hết năng lượng rồi — kéo lại vùng đỏ!' } },
-                    meh: { key: 'ngo_ngang', opts: { tag: 'TRONG MIỀN NGHIỆM', title: 'CHƯA MAX ĐÂU NHA!', sub: 'Kéo thử về giao điểm B(4; 3) xem điểm nhảy tới 17!' } }
-                };
-                return map[face] || SLIDE_DEFAULT_MEME_SPEC[6];
-            }
-            return SLIDE_DEFAULT_MEME_SPEC[cur] || { key: 'dinhnoc', opts: null };
+            return SLIDE_DEFAULT_MEME_SPEC[cur] || null;
         }
 
         function toggleSlideMeme() {
@@ -4912,12 +4843,8 @@
             stopAllMemeSounds();
         });
 
-        // Click any inline meme on Slides 5, 7, 11 to BOOM it huge center-stage!
+        // Click any inline meme on Slides 5, 11 to BOOM it huge center-stage!
         document.getElementById('s5MemeTrigger')?.addEventListener('click', () => openMeme('ualasao', true));
-        document.getElementById('hudMemeBox')?.addEventListener('click', () => {
-            const spec = getCurrentSlideMemeSpec();
-            if (spec) openMeme(spec.key, true, 0, spec.opts);
-        });
         document.getElementById('s11MemeTrigger')?.addEventListener('click', () => openMeme('cam_on', true));
 
         /* Slide 9: Manual celebratory spark button (no meme popup!) */
