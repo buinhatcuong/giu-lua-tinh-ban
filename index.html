@@ -4736,8 +4736,8 @@
                 }
                 const el = audioPool[name];
                 try { el.currentTime = 0; } catch (_) {}
-                // Softer classroom-friendly meme volume (keep ending song slightly fuller)
-                const scale = name === 'this_is_the_end' ? 0.72 : 0.55;
+                // Meme clips set to ~1/10 of normal audio level; keep ending song & intro score normal
+                const scale = name === 'this_is_the_end' ? 0.72 : 0.10;
                 el.volume = Math.max(0, Math.min(1, volume * scale));
                 const limit = customMaxMs || cfg.maxMs || 0;
                 const entry = { el, stopTimer: null, fadeTimer: null };
@@ -4749,9 +4749,10 @@
                 };
                 el.onended = cleanup;
                 if (limit > 0) {
+                    const fadeStep = Math.max(0.008, el.volume / 6);
                     entry.stopTimer = setTimeout(() => {
                         entry.fadeTimer = setInterval(() => {
-                            if (el.volume > 0.06) el.volume = Math.max(0, el.volume - 0.06);
+                            if (el.volume > fadeStep) el.volume = Math.max(0, el.volume - fadeStep);
                             else {
                                 clearInterval(entry.fadeTimer);
                                 try { el.pause(); el.currentTime = 0; } catch (_) {}
