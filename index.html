@@ -4145,9 +4145,8 @@
                 }
 
                 if (i === 10 && !reduce) {
-                    addSlideTimer(() => playMemeSound('this_is_the_end', 0.85, 7000), 1600);
                     schedulePipMeme('nhom_tiep', 4200, 'pip-bl', 7500, false, {
-                        sfx: 'silent',
+                        sfx: 'this_is_the_end',
                         tag: 'KẾT THÚC 12A12',
                         title: 'XIN MỜI NHÓM TIẾP THEO!',
                         sub: 'Hết giờ diễn rồi — This is the end!'
@@ -4736,8 +4735,8 @@
                 }
                 const el = audioPool[name];
                 try { el.currentTime = 0; } catch (_) {}
-                // Meme clips set to ~1/10 of normal audio level; keep ending song & intro score normal
-                const scale = name === 'this_is_the_end' ? 0.72 : 0.10;
+                // Meme clips at ~1/10 volume; ending song lowered gently (~22%) so speakers stay comfortable
+                const scale = name === 'this_is_the_end' ? 0.22 : 0.10;
                 el.volume = Math.max(0, Math.min(1, volume * scale));
                 const limit = customMaxMs || cfg.maxMs || 0;
                 const entry = { el, stopTimer: null, fadeTimer: null };
