@@ -2628,6 +2628,174 @@
         }
         .intro-skip-link:hover { color: var(--gold); }
 
+        /* ===================================================
+           FLOATING & ORBITING MATH FORMULAS LAYER (GPU, NON-BLOCKING)
+           =================================================== */
+        .math-float-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .mf-item {
+            position: absolute;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            user-select: none;
+            will-change: transform;
+            color: rgba(254, 240, 138, 0.24);
+            text-shadow: 0 0 16px rgba(56, 189, 248, 0.20);
+        }
+        .mf-item.cyan { color: rgba(125, 211, 252, 0.24); }
+        .math-float-layer.is-light .mf-item {
+            color: rgba(15, 76, 129, 0.14);
+            text-shadow: none;
+        }
+        .math-float-layer.is-light .mf-item.cyan {
+            color: rgba(239, 68, 68, 0.12);
+        }
+        @keyframes mfDriftA {
+            0%   { transform: translate3d(0, 0, 0) rotate(-4deg); }
+            33%  { transform: translate3d(38px, -28px, 0) rotate(3deg); }
+            66%  { transform: translate3d(-24px, -52px, 0) rotate(-2deg); }
+            100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+        }
+        @keyframes mfDriftB {
+            0%   { transform: translate3d(0, 0, 0) rotate(5deg); }
+            50%  { transform: translate3d(-44px, 34px, 0) rotate(-4deg); }
+            100% { transform: translate3d(0, 0, 0) rotate(5deg); }
+        }
+        @keyframes mfOrbit {
+            0%   { transform: rotate(0deg) translateX(52px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(52px) rotate(-360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mf-item, .intro-orbit-ring, .intro-orbit-chip, .intro-radar { animation: none !important; }
+        }
+
+        /* Enhanced Intro WOW FX: Radar Sweep, Shockwave, Orbiting Formula Ring, Mini Graph */
+        .intro-radar {
+            position: absolute;
+            width: 1180px;
+            height: 1180px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, rgba(251, 191, 36, 0.18) 0deg, rgba(56, 189, 248, 0.08) 28deg, transparent 70deg, transparent 360deg);
+            pointer-events: none;
+            z-index: 2;
+            animation: protractorSpin 10s linear infinite;
+            opacity: 0.72;
+        }
+        .intro-flare {
+            position: absolute;
+            left: -10%;
+            right: -10%;
+            top: 50%;
+            height: 3px;
+            margin-top: -1.5px;
+            background: linear-gradient(90deg, transparent 0%, rgba(254, 240, 138, 0.85) 50%, transparent 100%);
+            box-shadow: 0 0 36px 8px rgba(251, 191, 36, 0.45);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 11;
+        }
+        .intro-flare.shoot { animation: introFlareShoot 1.15s var(--ease-cine) forwards; }
+        @keyframes introFlareShoot {
+            0%   { opacity: 0; transform: scaleX(0.1); }
+            25%  { opacity: 1; transform: scaleX(1.1); }
+            100% { opacity: 0; transform: scaleX(1.4); }
+        }
+        .intro-shockwave {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 180px;
+            height: 180px;
+            margin: -90px 0 0 -90px;
+            border-radius: 50%;
+            border: 5px solid #fef08a;
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.7), inset 0 0 30px rgba(56, 189, 248, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 11;
+        }
+        .intro-shockwave.boom { animation: introShockExpand 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes introShockExpand {
+            0%   { opacity: 0.95; transform: scale(0.3); }
+            100% { opacity: 0; transform: scale(10.5); }
+        }
+        .intro-orbit-wrap {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            overflow: hidden;
+        }
+        .intro-orbit-ring {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0;
+            height: 0;
+            animation: protractorSpin 34s linear infinite;
+        }
+        .intro-orbit-ring.fast {
+            animation-duration: 24s;
+            animation-direction: reverse;
+        }
+        .intro-orbit-chip {
+            position: absolute;
+            left: 0;
+            top: 0;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: rgba(9, 46, 84, 0.56);
+            border: 1.5px solid rgba(254, 240, 138, 0.44);
+            color: rgba(254, 240, 138, 0.88);
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 0 22px rgba(251, 191, 36, 0.18);
+            opacity: 0.72;
+            backdrop-filter: blur(4px);
+            animation: counterSpin 34s linear infinite;
+        }
+        .intro-orbit-ring.fast .intro-orbit-chip {
+            border-color: rgba(125, 211, 252, 0.44);
+            color: rgba(186, 230, 253, 0.85);
+            font-size: 16px;
+            opacity: 0.62;
+            animation-duration: 24s;
+            animation-direction: reverse;
+        }
+        @keyframes counterSpin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to   { transform: translate(-50%, -50%) rotate(-360deg); }
+        }
+        .intro-mini-graph {
+            width: 380px;
+            height: 196px;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 10px 30px rgba(56, 189, 248, 0.35));
+        }
+        .intro-mini-graph .ig-draw {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+        }
+        #introAct1.on .intro-mini-graph .ig-draw {
+            animation: igDrawLine 1.7s var(--ease-cine) forwards;
+        }
+        #introAct1.on .intro-mini-graph .ig-draw.d2 { animation-delay: 0.45s; }
+        #introAct1.on .intro-mini-graph .ig-poly {
+            opacity: 0;
+            animation: igFadeIn 1.0s ease 1.1s forwards;
+        }
+        @keyframes igDrawLine { to { stroke-dashoffset: 0; } }
+        @keyframes igFadeIn { to { opacity: 1; } }
+
         .intro-coord-ticker {
             margin-top: 28px;
             padding: 10px 28px;
@@ -2766,6 +2934,7 @@
                 <button class="ctrl-btn" id="fsBtn" type="button" title="Toàn màn hình (F)">⛶</button>
             </div>
             <div class="film-grain" aria-hidden="true"></div>
+            <div class="math-float-layer" id="mathFloatLayer" aria-hidden="true"></div>
             <div class="left-spine" id="leftSpine" aria-hidden="true"></div>
             <div class="iris-flash" id="irisFlash" aria-hidden="true"></div>
             <canvas id="emberCanvas" width="1920" height="1080" aria-hidden="true"></canvas>
@@ -3688,7 +3857,14 @@
             <div class="cine-intro" id="cineIntro" aria-hidden="true">
                 <div class="intro-letterbox-top"></div>
                 <div class="intro-letterbox-bot"></div>
+                <div class="intro-radar" aria-hidden="true"></div>
+                <div class="intro-flare" id="introFlare" aria-hidden="true"></div>
+                <div class="intro-shockwave" id="introShockwave" aria-hidden="true"></div>
                 <div class="intro-flash" id="introFlash"></div>
+                <div class="intro-orbit-wrap" id="introOrbitWrap" aria-hidden="true">
+                    <div class="intro-orbit-ring" id="introOrbitOuter"></div>
+                    <div class="intro-orbit-ring fast" id="introOrbitInner"></div>
+                </div>
 
                 <svg class="intro-rings" viewBox="0 0 600 600" fill="none" aria-hidden="true">
                     <circle cx="300" cy="300" r="286" stroke="#fbbf24" stroke-width="2" stroke-dasharray="10 12"/>
@@ -3711,10 +3887,19 @@
                     <button type="button" class="intro-skip-link" id="introGateSkip">Bỏ qua vào thẳng slide →</button>
                 </div>
 
-                <!-- Act 1: Blueprint Ignition -->
+                <!-- Act 1: Blueprint Ignition + Live Drawing Mini Graph -->
                 <div class="intro-scene" id="introAct1">
+                    <svg class="intro-mini-graph" viewBox="0 0 380 196" fill="none" aria-hidden="true">
+                        <polygon class="ig-poly" points="54,166 234,166 174,104 54,74" fill="rgba(251,191,36,0.28)" stroke="#fef08a" stroke-width="2"/>
+                        <line x1="54" y1="166" x2="346" y2="166" stroke="#bae6fd" stroke-width="3"/>
+                        <line x1="54" y1="166" x2="54" y2="18" stroke="#bae6fd" stroke-width="3"/>
+                        <line class="ig-draw" pathLength="100" x1="54" y1="22" x2="234" y2="166" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
+                        <line class="ig-draw d2" pathLength="100" x1="54" y1="74" x2="324" y2="166" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                        <circle class="ig-poly" cx="174" cy="104" r="9" fill="#fbbf24" stroke="#ffffff" stroke-width="3"/>
+                        <text class="ig-poly" x="190" y="96" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#fef08a">B(4; 3) ★</text>
+                    </svg>
                     <div class="intro-kicker">LỚP 12A12 · NĂM HỌC 2026</div>
-                    <div class="intro-big-title" style="font-size:112px;">MỘT BÀI TOÁN<br>TỐI ƯU HOÁ</div>
+                    <div class="intro-big-title" style="font-size:108px;">MỘT BÀI TOÁN<br>TỐI ƯU HOÁ</div>
                     <div class="intro-coord-ticker" id="introTicker">O(0; 0) → A(6; 0) → C(0; 5) → B(4; 3) ★</div>
                 </div>
 
@@ -4032,6 +4217,7 @@
                 if (isDark) wakeCanvas();
                 this.dock.classList.toggle('is-dark', isDark);
                 this.dock.classList.toggle('is-light', !isDark);
+                document.getElementById('mathFloatLayer')?.classList.toggle('is-light', !isDark);
 
                 const frac = (i + 0.5) / this.slides.length;
                 const trackW = this.tlTrack.offsetWidth || 1812;
@@ -5101,6 +5287,65 @@
         });
 
         /* ===================================================
+           FLOATING MATH FORMULAS + INTRO ORBIT RING BUILDER
+           =================================================== */
+        (function initFloatingFormulas() {
+            const layer = document.getElementById('mathFloatLayer');
+            if (layer) {
+                const specs = [
+                    { t: '3x + 2y ≤ 18',   x: '3%',   y: '11%', s: '17px', a: 'mfDriftA', d: '34s', c: '' },
+                    { t: 'F(x;y) = 2x+3y', x: '43%',  y: '3.2%',s: '16px', a: 'mfDriftB', d: '40s', c: 'cyan' },
+                    { t: 'x + 2y ≤ 10',    x: '2.5%', y: '86%', s: '16px', a: 'mfOrbit',  d: '30s', c: 'cyan' },
+                    { t: 'B(4; 3) = 17',   x: '86%',  y: '85%', s: '18px', a: 'mfDriftA', d: '36s', c: '' },
+                    { t: '15x + 10y ≤ 90', x: '24%',  y: '3.8%',s: '15px', a: 'mfDriftB', d: '44s', c: '' },
+                    { t: 'x ≥ 0, y ≥ 0',   x: '90%',  y: '46%', s: '15px', a: 'mfDriftA', d: '38s', c: 'cyan' },
+                    { t: 'A(6; 0) → 12',   x: '1.8%', y: '48%', s: '15px', a: 'mfOrbit',  d: '33s', c: '' },
+                    { t: 'C(0; 5) → 15',   x: '60%',  y: '88%', s: '15px', a: 'mfDriftB', d: '41s', c: 'cyan' },
+                    { t: 'max F = 17 điểm',x: '36%',  y: '87.5%',s:'15px', a: 'mfDriftA', d: '46s', c: '' },
+                    { t: 'x, y ∈ ℕ',       x: '64%',  y: '4%',  s: '15px', a: 'mfOrbit',  d: '28s', c: 'cyan' }
+                ];
+                specs.forEach((f, idx) => {
+                    const span = document.createElement('span');
+                    span.className = `mf-item${f.c ? ' ' + f.c : ''}`;
+                    span.textContent = f.t;
+                    span.style.left = f.x;
+                    span.style.top = f.y;
+                    span.style.fontSize = f.s;
+                    span.style.animation = `${f.a} ${f.d} ease-in-out infinite`;
+                    span.style.animationDelay = `-${idx * 2.8}s`;
+                    layer.appendChild(span);
+                });
+            }
+
+            // Populate dual counter-rotating orbital formula rings inside #cineIntro
+            const outer = document.getElementById('introOrbitOuter');
+            const inner = document.getElementById('introOrbitInner');
+            const outerItems = ['3x + 2y ≤ 18', 'F(x; y) = 2x + 3y', 'B(4; 3) ★ 17 điểm', 'x + 2y ≤ 10', '15x + 10y ≤ 90', 'max F = 17'];
+            const innerItems = ['A(6; 0)', 'C(0; 5)', 'x, y ≥ 0', 'O(0; 0)', 'd₁ ∩ d₂', '90.000đ'];
+            const place = (ring, list, rx, ry) => {
+                if (!ring) return;
+                list.forEach((txt, i) => {
+                    const ang = (i / list.length) * Math.PI * 2;
+                    const chip = document.createElement('div');
+                    chip.className = 'intro-orbit-chip';
+                    chip.textContent = txt;
+                    chip.style.left = `${Math.round(Math.cos(ang) * rx)}px`;
+                    chip.style.top = `${Math.round(Math.sin(ang) * ry)}px`;
+                    ring.appendChild(chip);
+                });
+            };
+            place(outer, outerItems, 825, 425);
+            place(inner, innerItems, 685, 355);
+        })();
+
+        function triggerIntroShock() {
+            const fl = document.getElementById('introFlare');
+            const sw = document.getElementById('introShockwave');
+            if (fl) { fl.classList.remove('shoot'); void fl.offsetWidth; fl.classList.add('shoot'); }
+            if (sw) { sw.classList.remove('boom'); void sw.offsetWidth; sw.classList.add('boom'); }
+        }
+
+        /* ===================================================
            EPIC CINEMATIC TRAILER INTRO + WEB AUDIO SCORE
            =================================================== */
         const cineIntro = document.getElementById('cineIntro');
@@ -5310,10 +5555,11 @@
                 addIntroTimer(() => { if (introTicker) introTicker.textContent = txt; }, idx * 650);
             });
 
-            // Act 2: 3.0s - 6.2s (Title Slam!)
+            // Act 2: 3.0s - 6.2s (Title Slam + Golden Shockwave + Flare!)
             addIntroTimer(() => {
                 triggerIntroFlash();
-                fireGoldSparks(960, 500, 95, 110);
+                triggerIntroShock();
+                fireGoldSparks(960, 500, 110, 120);
                 setIntroScene(introAct2);
             }, 3000);
 
@@ -5329,10 +5575,11 @@
                 }, 6300 + idx * 900);
             });
 
-            // Act 4: 12.0s - 14.0s (Grand Finale!)
+            // Act 4: 12.0s - 14.0s (Grand Finale + Shockwave!)
             addIntroTimer(() => {
                 triggerIntroFlash();
-                fireGoldSparks(960, 480, 110, 90);
+                triggerIntroShock();
+                fireGoldSparks(960, 480, 120, 96);
                 setIntroScene(introAct4);
             }, 12000);
 
