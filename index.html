@@ -3975,8 +3975,7 @@
                     dotGlideRaf = null;
                     simCurX = tx; simCurY = ty;
                     updateSim(tx, ty, true, tx === 4 && ty === 3);
-                    if (tx === 4 && ty === 3) playMemeSound('muoi_diem', 0.85);
-                    else if (tx === 0 && ty === 0) playMemeSound('sad_violin', 0.55, 3800);
+                    if (tx === 0 && ty === 0) playMemeSound('sad_violin', 0.55, 3800);
                 }
             };
             dotGlideRaf = requestAnimationFrame(step);
@@ -4025,7 +4024,6 @@
                     simCurX = 4; simCurY = 3;
                     updateSim(4, 3, true, true);
                     playSweepBtn.textContent = '↻ QUÉT LẠI';
-                    addSlideTimer(() => playMemeSound('muoi_diem', 0.9), 420);
                 }
             };
             sweepRaf = requestAnimationFrame(tick);
