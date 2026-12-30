@@ -4709,7 +4709,7 @@
             activeAudios.clear();
         }
 
-        function playMemeSound(name, volume = 0.85, customMaxMs = 0) {
+        function playMemeSound(name, volume = 0.48, customMaxMs = 0) {
             if (!sfxEnabled) return;
             const cfg = MEME_SOUNDS[name];
             if (!cfg) return;
@@ -4722,7 +4722,9 @@
                 }
                 const el = audioPool[name];
                 try { el.currentTime = 0; } catch (_) {}
-                el.volume = Math.max(0, Math.min(1, volume));
+                // Softer classroom-friendly meme volume (keep ending song slightly fuller)
+                const scale = name === 'this_is_the_end' ? 0.72 : 0.55;
+                el.volume = Math.max(0, Math.min(1, volume * scale));
                 const limit = customMaxMs || cfg.maxMs || 0;
                 const entry = { el, stopTimer: null, fadeTimer: null };
                 activeAudios.add(entry);
@@ -4735,7 +4737,7 @@
                 if (limit > 0) {
                     entry.stopTimer = setTimeout(() => {
                         entry.fadeTimer = setInterval(() => {
-                            if (el.volume > 0.12) el.volume = Math.max(0, el.volume - 0.12);
+                            if (el.volume > 0.06) el.volume = Math.max(0, el.volume - 0.06);
                             else {
                                 clearInterval(entry.fadeTimer);
                                 try { el.pause(); el.currentTime = 0; } catch (_) {}
