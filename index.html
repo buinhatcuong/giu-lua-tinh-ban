@@ -308,7 +308,7 @@
 
         .tl-labels {
             display: grid;
-            grid-template-columns: repeat(11, 1fr);
+            grid-template-columns: repeat(10, 1fr);
             font-family: var(--font-mono);
             font-size: 13px;
             font-weight: 700;
@@ -2358,7 +2358,7 @@
             <!-- Stage-scaled minimal presenter controls -->
             <div class="deck-controls" aria-label="Điều khiển slide">
                 <button class="ctrl-btn" id="prevBtn" type="button" title="Trước (←)">‹</button>
-                <span id="currNum" style="color:var(--gold);min-width:56px;text-align:center;">01/11</span>
+                <span id="currNum" style="color:var(--gold);min-width:56px;text-align:center;">01/10</span>
                 <button class="ctrl-btn" id="nextBtn" type="button" title="Tiếp (→ / Space)">›</button>
                 <button class="ctrl-btn" id="autoPlayBtn" type="button" title="Tự động chuyển slide (A)" style="font-size:15px;">▶</button>
                 <button class="ctrl-btn" id="sfxBtn" type="button" title="Tắt âm thanh (S)" style="background:rgba(56,189,248,0.28);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
@@ -3117,81 +3117,7 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 10: HỎI ĐÁP NHANH (INTERACTIVE BRIEFING QUIZ)
-                 =================================================== -->
-            <section class="slide bg-parchment" data-theme="light" aria-label="Hỏi đáp tương tác cả lớp">
-                <div class="ghost-watermark">THỬ THÁCH</div>
-                <div class="pad">
-                    <div class="header-row">
-                        <div class="kicker">KIỂM TRA NHANH 30 GIÂY · TƯƠNG TÁC CẢ LỚP</div>
-                    </div>
-
-                    <div class="quiz-top-row rv d1">
-                        <h2 class="doc-title" style="font-size:66px;">Thử thách chiến thuật!</h2>
-                        <div class="quiz-hud" aria-label="Bảng điểm và đồng hồ đếm ngược">
-                            <button type="button" class="qh-pill qh-btn" id="quizTimerBtn" title="Bấm để chạy/dừng đồng hồ 30 giây">
-                                <span>⏱</span><span id="quizTimerVal">30s</span>
-                            </button>
-                            <div class="qh-pill score-pill" id="quizScorePill">
-                                <span>ĐIỂM:</span><strong id="quizScoreVal">0/2</strong>
-                            </div>
-                            <button type="button" class="qh-pill qh-btn" id="quizResetBtn" title="Chơi lại cả 2 câu">↺ LÀM LẠI</button>
-                        </div>
-                    </div>
-
-                    <div class="quiz-grid">
-                        <div class="q-dossier rv-l d2" data-quiz="q1" data-answer="2">
-                            <div class="folder-tab">CÂU HỎI 01</div>
-                            <svg class="paperclip" viewBox="0 0 34 64" fill="none" stroke="#525252" stroke-width="3.5" stroke-linecap="round"><path d="M12 18 V50 A8 8 0 0 0 28 50 V12 A10 10 0 0 0 8 12 V46"/></svg>
-                            <div class="q-tools">
-                                <div class="q-tool-btns">
-                                    <button type="button" class="q-tool-btn" data-action="hint">GỢI Ý</button>
-                                    <button type="button" class="q-tool-btn" data-action="fifty">50/50</button>
-                                </div>
-                                <span class="q-badge-done">ĐÚNG RỒI ✓</span>
-                            </div>
-                            <div class="q-q">Nếu mẹ tăng quỹ đen lên 120.000đ và năng lượng lên 12 đv NL, Điểm Gắn Kết tối đa mới là?</div>
-                            <div class="q-opts">
-                                <button type="button" class="q-btn" data-idx="0"><span class="q-letter">A</span><span class="q-text">18 điểm</span></button>
-                                <button type="button" class="q-btn" data-idx="1"><span class="q-letter">B</span><span class="q-text">20 điểm</span></button>
-                                <button type="button" class="q-btn" data-idx="2"><span class="q-letter">C</span><span class="q-text">21 điểm</span></button>
-                                <button type="button" class="q-btn" data-idx="3"><span class="q-letter">D</span><span class="q-text">24 điểm</span></button>
-                            </div>
-                            <div class="q-fb" id="fb-q1">Bấm chọn đáp án A, B, C hoặc D — có thể dùng Gợi ý hoặc 50/50!</div>
-                        </div>
-
-                        <div class="q-dossier rv-r d3" data-quiz="q2" data-answer="0">
-                            <div class="folder-tab" style="background:var(--steel);">CÂU HỎI 02</div>
-                            <svg class="paperclip" viewBox="0 0 34 64" fill="none" stroke="#525252" stroke-width="3.5" stroke-linecap="round"><path d="M12 18 V50 A8 8 0 0 0 28 50 V12 A10 10 0 0 0 8 12 V46"/></svg>
-                            <div class="q-tools">
-                                <div class="q-tool-btns">
-                                    <button type="button" class="q-tool-btn" data-action="hint">GỢI Ý</button>
-                                    <button type="button" class="q-tool-btn" data-action="fifty">50/50</button>
-                                </div>
-                                <span class="q-badge-done">ĐÚNG RỒI ✓</span>
-                            </div>
-                            <div class="q-q">Chọn đỉnh C(0; 5) (đánh 5 trận liên tiếp) thì nhóm bị bỏ phí nguồn lực nào?</div>
-                            <div class="q-opts">
-                                <button type="button" class="q-btn" data-idx="0"><span class="q-letter">A</span><span class="q-text">Dư 40.000đ</span></button>
-                                <button type="button" class="q-btn" data-idx="1"><span class="q-letter">B</span><span class="q-text">Dư 4 đv NL</span></button>
-                                <button type="button" class="q-btn" data-idx="2"><span class="q-letter">C</span><span class="q-text">Dư cả hai</span></button>
-                                <button type="button" class="q-btn" data-idx="3"><span class="q-letter">D</span><span class="q-text">Không dư gì</span></button>
-                            </div>
-                            <div class="q-fb" id="fb-q2">Bấm chọn đáp án A, B, C hoặc D — có thể dùng Gợi ý hoặc 50/50!</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="quiz-meme-toast" id="quizMemeToast" aria-live="polite">
-                    <div id="qToastIcon"></div>
-                    <div>
-                        <strong id="qToastTitle"></strong>
-                        <span id="qToastSub"></span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================
-                 SLIDE 11: TỔNG KẾT & CẢM ƠN
+                 SLIDE 10: TỔNG KẾT & CẢM ƠN
                  =================================================== -->
             <section class="slide bg-cine-dark" data-theme="dark" aria-label="Tổng kết và cảm ơn">
                 <div class="vignette" aria-hidden="true"></div>
@@ -3456,10 +3382,9 @@
         /* ===================================================
            3. MAIN PRESENTATION CONTROLLER + MORPH TIMELINE
            =================================================== */
-        const labels = ['MỞ MÀN', 'BỐI CẢNH', 'SỐ LIỆU', 'HỆ BPT', 'MỤC TIÊU', 'BẢN ĐỒ', 'TÁC CHIẾN', '4 ĐỈNH', 'ĐẠI THẮNG', 'QUIZ', 'KẾT'];
-        const SLIDE_DURATIONS = [12000, 13000, 13000, 14500, 12000, 19000, 19000, 19500, 14500, 16000, 13000];
+        const labels = ['MỞ MÀN', 'BỐI CẢNH', 'SỐ LIỆU', 'HỆ BPT', 'MỤC TIÊU', 'BẢN ĐỒ', 'TÁC CHIẾN', '4 ĐỈNH', 'ĐẠI THẮNG', 'KẾT'];
+        const SLIDE_DURATIONS = [12000, 13000, 13000, 14500, 12000, 19000, 19000, 19500, 14500, 13000];
         let slideTimers = [];
-        let lastQuizMemeSpec = null;
         function addSlideTimer(fn, ms) {
             const id = setTimeout(fn, ms);
             slideTimers.push(id);
@@ -3471,9 +3396,6 @@
             if (typeof stopAutoSweep === 'function') stopAutoSweep();
             if (typeof stopDotGlide === 'function') stopDotGlide();
             document.querySelectorAll('.reel-card.auto-focus').forEach(c => c.classList.remove('auto-focus'));
-            if (typeof pauseQuizTimer === 'function') pauseQuizTimer();
-            document.getElementById('quizMemeToast')?.classList.remove('show');
-            lastQuizMemeSpec = null;
             if (typeof closeMemeStage === 'function') closeMemeStage();
             if (typeof closeMemePip === 'function') closeMemePip();
             if (typeof stopAllMemeSounds === 'function') stopAllMemeSounds();
@@ -3656,7 +3578,7 @@
                     }, 3400);
                 }
 
-                if (i === 10 && !reduce) {
+                if (i === 9 && !reduce) {
                     addSlideTimer(() => playMemeSound('this_is_the_end', 0.85, 7000), 1600);
                     schedulePipMeme('nhom_tiep', 4200, 'pip-bl', 7500, false, {
                         sfx: 'silent',
@@ -4123,238 +4045,7 @@
         updateSim(0, 0, true, false);
 
         /* ===================================================
-           7. SLIDE 10: UPGRADED INTERACTIVE QUIZ
-           (50/50, Hint, per-option feedback, 30s timer, score, reset)
-           =================================================== */
-        const quizData = {
-            q1: {
-                hint: 'Gợi ý: Lập hệ mới { 3x + 2y = 24 ; x + 2y = 12 }. Trừ vế với vế để tìm x, y rồi thay vào F = 2x + 3y!',
-                ok: 'CHÍNH XÁC! Hệ giao tại (6; 3) → F = 2·6 + 3·3 = 21 điểm tối đa!',
-                wrongByIdx: {
-                    0: 'Chưa tối ưu! 18 điểm là chỉ đánh 6 trận tại (0; 6) — thử kết hợp thêm giờ cà phê nhé.',
-                    1: 'Gần đúng rồi! Kiểm tra lại nghiệm hệ { 3x+2y=24 ; x+2y=12 } và thay vào 2x + 3y.',
-                    3: 'Vượt giới hạn rồi! Điểm (6; 4) tốn 14 đv NL (> 12 đv NL).'
-                },
-                eliminate: [0, 3],
-                defaultFb: 'Bấm chọn đáp án A, B, C hoặc D — có thể dùng Gợi ý hoặc 50/50!'
-            },
-            q2: {
-                hint: 'Gợi ý: Tại C(0; 5), tính tiền = 5 × 10.000đ (so với 90.000đ) và năng lượng = 5 × 2 (so với 10 đv NL).',
-                ok: 'CHUẨN XÁC! 5 trận hết 50.000đ (dư 40.000đ chưa tiêu), còn năng lượng đã cạn 10/10 đv NL!',
-                wrongByIdx: {
-                    1: 'Nhầm đỉnh A(6; 0) rồi! Đỉnh A mới hết 90.000đ và dư 4 đv NL.',
-                    2: 'Kiểm tra lại năng lượng ở C(0; 5): 0 + 2·5 = 10/10 đv NL (cạn sạch pin!).',
-                    3: 'Chỉ đỉnh tối ưu B(4; 3) mới vừa khít cả tiền (90.000đ) lẫn năng lượng (10 đv NL)!'
-                },
-                eliminate: [1, 3],
-                defaultFb: 'Bấm chọn đáp án A, B, C hoặc D — có thể dùng Gợi ý hoặc 50/50!'
-            }
-        };
-
-        const solvedSet = new Set();
-        const scoreVal = document.getElementById('quizScoreVal');
-        const scorePill = document.getElementById('quizScorePill');
-        const timerBtn = document.getElementById('quizTimerBtn');
-        const timerVal = document.getElementById('quizTimerVal');
-        const resetBtn = document.getElementById('quizResetBtn');
-        let quizSec = 30;
-        let quizTick = null;
-
-        function sparkAtEl(el, count = 52) {
-            const st = document.getElementById('deckStage').getBoundingClientRect();
-            const r = el.getBoundingClientRect();
-            const sx = ((r.left + r.width / 2 - st.left) / st.width) * 1920;
-            const sy = ((r.top + r.height / 2 - st.top) / st.height) * 1080;
-            fireGoldSparks(sx, sy, count, 10);
-        }
-
-        let toastTimer = null;
-        function showQuizMeme(kind, title, sub) {
-            const toast = document.getElementById('quizMemeToast');
-            const iconEl = document.getElementById('qToastIcon');
-            if (!toast || !iconEl) return;
-            const icons = {
-                bad: '<img class="q-toast-img" src="memes/ong-70-tuoi.jpg" alt="Meme Tôi năm nay hơn 70 tuổi" style="background:#0f172a;">',
-                bad_nit: '<img class="q-toast-img" src="memes/con-cai-nit.jpg" alt="Meme Còn đúng cái nịt" style="background:#fde047;padding:4px;">',
-                ok: '<img class="q-toast-img" src="memes/meo-like-gian.jpg" alt="Meme mèo giơ like" style="background:#1e293b;">',
-                perfect: '<img class="q-toast-img" src="memes/muoi-diem-vn.jpg" alt="Meme 10 điểm không có nhưng" style="background:#0f172a;">'
-            };
-            const mapKey = { bad: 'ong70', bad_nit: 'con_nit', ok: 'like', perfect: 'muoidiem' };
-            lastQuizMemeSpec = {
-                key: mapKey[kind] || 'muoidiem',
-                opts: {
-                    tag: (kind === 'bad' || kind === 'bad_nit') ? 'CHƯA ĐÚNG RỒI!' : (kind === 'perfect' ? 'PHÁ ĐẢO 2/2!' : 'CHUẨN BÀI 12A12!'),
-                    title,
-                    sub
-                }
-            };
-            iconEl.innerHTML = icons[kind] || icons.ok;
-            document.getElementById('qToastTitle').textContent = title;
-            document.getElementById('qToastSub').textContent = sub;
-            toast.className = `quiz-meme-toast show ${(kind === 'bad' || kind === 'bad_nit') ? 'is-bad' : 'is-ok'}`;
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 6200);
-        }
-
-        function updateScoreUI() {
-            scoreVal.textContent = `${solvedSet.size}/2`;
-            scorePill.classList.toggle('perfect', solvedSet.size === 2);
-            scoreVal.classList.remove('score-bump');
-            void scoreVal.offsetWidth;
-            scoreVal.classList.add('score-bump');
-        }
-
-        function pauseQuizTimer() {
-            if (quizTick) { clearInterval(quizTick); quizTick = null; }
-            timerBtn?.classList.remove('timer-running');
-            if (quizSec > 0) timerBtn?.classList.remove('timer-danger');
-        }
-
-        function resetQuizTimer() {
-            pauseQuizTimer();
-            quizSec = 30;
-            timerVal.textContent = '30s';
-            timerBtn?.classList.remove('timer-danger');
-        }
-
-        timerBtn?.addEventListener('click', () => {
-            deck?.stopAutoPlay();
-            if (quizTick) { pauseQuizTimer(); return; }
-            if (quizSec <= 0) quizSec = 30;
-            timerVal.textContent = `${quizSec}s`;
-            timerBtn.classList.add('timer-running');
-            timerBtn.classList.toggle('timer-danger', quizSec <= 5);
-            quizTick = setInterval(() => {
-                quizSec--;
-                if (quizSec <= 0) {
-                    quizSec = 0;
-                    clearInterval(quizTick); quizTick = null;
-                    timerVal.textContent = 'HẾT GIỜ!';
-                    timerBtn.classList.remove('timer-running');
-                    timerBtn.classList.add('timer-danger');
-                    return;
-                }
-                timerVal.textContent = `${quizSec}s`;
-                if (quizSec <= 5) timerBtn.classList.add('timer-danger');
-            }, 1000);
-        });
-
-        const letters = ['A', 'B', 'C', 'D'];
-        document.querySelectorAll('.q-dossier').forEach(card => {
-            const qid = card.dataset.quiz;
-            const ans = Number(card.dataset.answer);
-            const data = quizData[qid];
-            const fb = document.getElementById(`fb-${qid}`);
-            const btns = Array.from(card.querySelectorAll('.q-btn'));
-            const hintBtn = card.querySelector('[data-action="hint"]');
-            const fiftyBtn = card.querySelector('[data-action="fifty"]');
-
-            hintBtn?.addEventListener('click', () => {
-                deck?.stopAutoPlay();
-                if (card.classList.contains('solved')) return;
-                SFX.click();
-                fb.className = 'q-fb hint';
-                fb.textContent = data.hint;
-                hintBtn.classList.add('used');
-            });
-
-            fiftyBtn?.addEventListener('click', () => {
-                deck?.stopAutoPlay();
-                if (card.classList.contains('solved') || fiftyBtn.disabled) return;
-                SFX.click();
-                data.eliminate.forEach(i => {
-                    const b = btns[i];
-                    if (b && !b.classList.contains('wrong')) {
-                        b.classList.add('eliminated');
-                        b.disabled = true;
-                    }
-                });
-                fiftyBtn.disabled = true;
-                fiftyBtn.classList.add('used');
-                fb.className = 'q-fb hint';
-                fb.textContent = 'Đã loại 2 phương án sai — còn 2 lựa chọn sáng giá nhất!';
-            });
-
-            btns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    deck?.stopAutoPlay();
-                    if (card.classList.contains('solved') || btn.disabled) return;
-                    const idx = Number(btn.dataset.idx);
-                    const badge = btn.querySelector('.q-letter');
-
-                    if (idx === ans) {
-                        btn.classList.add('correct');
-                        if (badge) badge.textContent = '✓';
-                        btns.forEach(b => {
-                            b.disabled = true;
-                            if (b !== btn && !b.classList.contains('wrong') && !b.classList.contains('eliminated')) {
-                                b.classList.add('dimmed');
-                            }
-                        });
-                        card.classList.add('solved');
-                        hintBtn && (hintBtn.disabled = true);
-                        fiftyBtn && (fiftyBtn.disabled = true);
-                        fb.className = 'q-fb ok';
-                        fb.textContent = data.ok;
-                        solvedSet.add(qid);
-                        updateScoreUI();
-                        sparkAtEl(btn, 58);
-                        if (solvedSet.size === 2) {
-                            pauseQuizTimer();
-                            playMemeSound('muoi_diem', 0.95);
-                            addSlideTimer(() => fireGoldSparks(960, 260, 80, 24), 950);
-                            showQuizMeme('perfect', '10 ĐIỂM KHÔNG CÓ NHƯNG!!', 'Cả lớp 12A12 quá đỉnh — phá đảo luôn 2/2 câu!');
-                        } else {
-                            playMemeSound('anime_wow', 0.85);
-                            showQuizMeme('ok', 'KHÉT LẸT! CHUẨN BÀI 12A12!', 'Còn 1 câu nữa là giành trọn 2/2 điểm!');
-                        }
-                    } else {
-                        btn.classList.add('wrong');
-                        btn.disabled = true;
-                        if (badge) badge.textContent = '✕';
-                        fb.className = 'q-fb bad';
-                        fb.textContent = data.wrongByIdx[idx] || 'Chưa đúng rồi! Thử chọn lại hoặc bấm Gợi ý nhé.';
-                        if (qid === 'q1') {
-                            playMemeSound('con_cai_nit', 0.9);
-                            showQuizMeme('bad_nit', 'CÒN ĐÚNG CÁI NỊT!!', 'Chưa đúng rồi — thử bấm Gợi ý hoặc 50/50 nhé!');
-                        } else {
-                            playMemeSound('bay_muoi_tuoi', 0.9);
-                            showQuizMeme('bad', 'HƠN 70 TUỔI CHƯA GẶP CA NÀY!', 'Tính lại coi — thử bấm Gợi ý hoặc 50/50 nhé!');
-                        }
-                    }
-                });
-            });
-        });
-
-        resetBtn?.addEventListener('click', () => {
-            deck?.stopAutoPlay();
-            stopAllMemeSounds();
-            clearTimeout(toastTimer);
-            lastQuizMemeSpec = null;
-            document.getElementById('quizMemeToast')?.classList.remove('show');
-            solvedSet.clear();
-            updateScoreUI();
-            resetQuizTimer();
-            document.querySelectorAll('.q-dossier').forEach(card => {
-                const qid = card.dataset.quiz;
-                card.classList.remove('solved');
-                card.querySelectorAll('.q-btn').forEach((b, i) => {
-                    b.disabled = false;
-                    b.classList.remove('correct', 'wrong', 'eliminated', 'dimmed');
-                    const l = b.querySelector('.q-letter');
-                    if (l) l.textContent = letters[i];
-                });
-                card.querySelectorAll('.q-tool-btn').forEach(t => {
-                    t.disabled = false;
-                    t.classList.remove('used');
-                });
-                const fb = document.getElementById(`fb-${qid}`);
-                if (fb) { fb.className = 'q-fb'; fb.textContent = quizData[qid].defaultFb; }
-            });
-        });
-
-        /* ===================================================
-           8. INLINE EDIT (E KEY)
+           7. INLINE EDIT (E KEY)
            =================================================== */
         const EDIT_KEY = 'giu-lua-math-atlas-v6';
         const hz = document.querySelector('.edit-hotzone'), et = document.getElementById('editToggle');
@@ -4688,8 +4379,7 @@
             null, // S7 (meme removed per user request)
             { key: 'dinhnoc',   opts: { tag: 'CHỐT HẠ 4 PHƯƠNG ÁN', title: 'B(4; 3) VÔ ĐỊCH — 17 ĐIỂM!', sub: 'Hơn A(6; 0) tận 5 điểm &amp; hơn C(0; 5) tận 2 điểm!' } }, // S8
             null, // S9 (meme removed per user request)
-            { key: 'muoidiem',  opts: null }, // S10 (overridden dynamically by lastQuizMemeSpec!)
-            { key: 'cam_on',    opts: null }  // S11 (overridden by PIP nhom_tiep when PIP is open!)
+            { key: 'cam_on',    opts: null }  // S10 (overridden by PIP nhom_tiep when PIP is open!)
         ];
 
         function openMemePip(key, posClass = 'pip-br', autoCloseMs = 4200, isAlert = false, customOpts = null) {
@@ -4812,10 +4502,6 @@
                 return { key: activePipKey, opts: activePipOpts };
             }
             const cur = deck ? deck.current : 0;
-            // 2. On Slide 10 Quiz, match the last shown Quiz reaction!
-            if (cur === 9 && lastQuizMemeSpec) {
-                return lastQuizMemeSpec;
-            }
             return SLIDE_DEFAULT_MEME_SPEC[cur] || null;
         }
 
@@ -4837,13 +4523,8 @@
         document.getElementById('pipExpandBtn')?.addEventListener('click', (e) => { e.stopPropagation(); openMeme(activePipKey, true, 0, activePipOpts); });
         document.getElementById('pipImg')?.addEventListener('click', () => openMeme(activePipKey, true, 0, activePipOpts));
         memePip?.addEventListener('click', (e) => { if (e.target.id !== 'pipExpandBtn' && e.target.id !== 'pipImg') { closeMemePip(); stopAllMemeSounds(); } });
-        document.getElementById('quizMemeToast')?.addEventListener('click', () => {
-            clearTimeout(toastTimer);
-            document.getElementById('quizMemeToast')?.classList.remove('show');
-            stopAllMemeSounds();
-        });
 
-        // Click any inline meme on Slides 5, 11 to BOOM it huge center-stage!
+        // Click any inline meme on Slides 5, 10 to BOOM it huge center-stage!
         document.getElementById('s5MemeTrigger')?.addEventListener('click', () => openMeme('ualasao', true));
         document.getElementById('s11MemeTrigger')?.addEventListener('click', () => openMeme('cam_on', true));
 
