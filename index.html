@@ -235,7 +235,7 @@
             right: 0;
             bottom: 0;
             height: 76px;
-            padding: 14px 48px 14px;
+            padding: 12px 36px 10px;
             background: rgba(11, 57, 99, 0.92);
             border-top: 2.5px solid rgba(251, 191, 36, 0.62);
             backdrop-filter: blur(8px);
@@ -310,9 +310,9 @@
             display: grid;
             grid-template-columns: repeat(11, 1fr);
             font-family: var(--font-mono);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.04em;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
         }
 
         .tl-node {
@@ -353,17 +353,17 @@
             backdrop-filter: blur(12px);
             color: var(--cream-text);
             font-family: var(--font-mono);
-            font-size: 16px;
-            font-weight: 700;
-            opacity: 0.85;
+            font-size: 18px;
+            font-weight: 800;
+            opacity: 0.90;
             transition: opacity 0.2s ease;
         }
         .deck-controls:hover { opacity: 1; }
         .ctrl-btn {
-            width: 34px; height: 34px; border-radius: 999px; border: none;
+            width: 38px; height: 38px; border-radius: 999px; border: none;
             background: rgba(255, 255, 255, 0.18); color: var(--cream-text);
             display: inline-flex; align-items: center; justify-content: center;
-            font-size: 20px; line-height: 1;
+            font-size: 22px; line-height: 1;
             cursor: pointer; transition: background 0.18s ease, transform 0.12s ease;
         }
         .ctrl-btn:hover:not(:disabled) { background: var(--gold); color: var(--dark); }
@@ -629,11 +629,11 @@
         .meme-pop-tag {
             display: inline-block;
             margin-bottom: 12px;
-            padding: 5px 18px;
+            padding: 6px 20px;
             background: var(--crimson);
             color: #fff;
             font-family: var(--font-mono);
-            font-size: 16px;
+            font-size: 20px;
             font-weight: 800;
             letter-spacing: 0.08em;
             border-radius: 999px;
@@ -650,7 +650,7 @@
         }
         .meme-pop-title {
             font-family: var(--font-display);
-            font-size: 46px;
+            font-size: 52px;
             font-weight: 700;
             color: var(--dark);
             margin-top: 16px;
@@ -658,7 +658,7 @@
             text-transform: uppercase;
         }
         .meme-pop-sub {
-            font-size: 22px;
+            font-size: 27px;
             font-weight: 600;
             color: var(--ink-soft);
             margin-top: 8px;
@@ -684,7 +684,7 @@
         .meme-hint-bar {
             margin-top: 12px;
             font-family: var(--font-mono);
-            font-size: 13px;
+            font-size: 18px;
             font-weight: 700;
             color: var(--ink-muted);
         }
@@ -788,13 +788,13 @@
         .pip-mini-btn:hover { transform: scale(1.14); }
         .pip-tag {
             display: inline-block;
-            padding: 3px 11px;
-            margin-bottom: 5px;
+            padding: 4px 13px;
+            margin-bottom: 6px;
             border-radius: 999px;
             background: var(--crimson);
             color: #fff;
             font-family: var(--font-mono);
-            font-size: 12px;
+            font-size: 16px;
             font-weight: 800;
             letter-spacing: 0.06em;
         }
@@ -813,14 +813,14 @@
         .pip-img.is-contain { object-fit: contain; padding: 2px; }
         .pip-title {
             font-family: var(--font-display);
-            font-size: 27px;
+            font-size: 33px;
             font-weight: 700;
             color: var(--dark);
             line-height: 1.06;
             text-transform: uppercase;
         }
         .pip-sub {
-            font-size: 15.5px;
+            font-size: 20px;
             font-weight: 600;
             color: var(--ink-soft);
             margin-top: 4px;
@@ -927,7 +927,7 @@
             position: fixed; top: 18px; left: 26px; z-index: 10001;
             padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(245, 183, 49, 0.5);
             background: rgba(11, 57, 99, 0.92); color: var(--gold);
-            font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+            font-family: var(--font-mono); font-size: 15px; font-weight: 800;
             cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
         }
         .edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
@@ -976,12 +976,12 @@
         .stamp {
             display: inline-block;
             padding: 8px 22px;
-            margin-right: 458px;
+            margin-right: 520px;
             border: 5px solid var(--crimson);
             color: var(--crimson);
             background: rgba(255, 255, 255, 0.92);
             font-family: var(--font-display);
-            font-size: 32px;
+            font-size: 34px;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -1058,7 +1058,7 @@
             position: relative;
             width: 100%;
             height: 100%;
-            padding: 48px 76px 118px 88px;
+            padding: 42px 64px 104px 76px;
             display: flex;
             flex-direction: column;
             z-index: 6;
@@ -1068,7 +1068,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
             flex-shrink: 0;
         }
 
@@ -1077,9 +1077,9 @@
             align-items: center;
             gap: 12px;
             font-family: var(--font-mono);
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
             color: var(--crimson);
             border-left: 4px solid var(--crimson);
             padding-left: 14px;
@@ -1137,8 +1137,8 @@
             to { transform: translateX(-50%); }
         }
         .film-frame {
-            width: 240px;
-            height: 92px;
+            width: 280px;
+            height: 94px;
             background: rgba(20, 96, 168, 0.82);
             border: 2px solid rgba(251, 191, 36, 0.62);
             display: flex;
@@ -1146,14 +1146,15 @@
             align-items: center;
             justify-content: center;
             font-family: var(--font-mono);
-            font-size: 14px;
+            font-size: 17px;
+            font-weight: 700;
             color: var(--cream-soft);
             flex-shrink: 0;
             gap: 4px;
         }
         .film-frame strong {
             font-family: var(--font-display);
-            font-size: 20px;
+            font-size: 25px;
             color: var(--gold);
             letter-spacing: 0.03em;
         }
@@ -1190,14 +1191,14 @@
         }
         .snap-cap {
             position: absolute;
-            left: 10px;
-            right: 10px;
-            bottom: 8px;
-            padding: 4px 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 6px;
+            padding: 5px 8px;
             background: var(--dark);
             color: var(--gold);
             font-family: var(--font-display);
-            font-size: 16px;
+            font-size: 20px;
             letter-spacing: 0.05em;
             text-align: center;
             text-transform: uppercase;
@@ -1274,20 +1275,20 @@
         }
         .s1-subkicker {
             font-family: var(--font-mono);
-            font-size: 20px;
+            font-size: 25px;
             font-weight: 700;
             color: var(--gold);
             letter-spacing: 0.14em;
             margin-bottom: 18px;
         }
         .s1-h1 {
-            font-size: 98px;
+            font-size: 108px;
             color: var(--cream-text);
             margin-bottom: 8px;
             text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
         }
         .s1-h1-gold {
-            font-size: 86px;
+            font-size: 92px;
             background: linear-gradient(180deg, #fef08a 0%, #fbbf24 58%, #f59e0b 100%);
             -webkit-background-clip: text;
             background-clip: text;
@@ -1299,10 +1300,10 @@
             filter: drop-shadow(0 8px 24px rgba(245, 183, 49, 0.25));
         }
         .s1-lead {
-            font-size: 25px;
-            line-height: 1.5;
+            font-size: 31px;
+            line-height: 1.46;
             color: var(--cream-soft);
-            max-width: 720px;
+            max-width: 780px;
             font-style: italic;
         }
         .s1-collage {
@@ -1319,17 +1320,17 @@
         }
         .s1-snap-l {
             position: absolute;
-            left: 0px;
+            left: -12px;
             bottom: -14px;
-            width: 268px;
+            width: 296px;
             --rot: -4.2deg;
             z-index: 5;
         }
         .s1-snap-r {
             position: absolute;
-            right: 36px;
+            right: 16px;
             bottom: -24px;
-            width: 274px;
+            width: 300px;
             --rot: 5deg;
             z-index: 6;
         }
@@ -1362,27 +1363,28 @@
             gap: 24px;
         }
         .s2-title {
-            font-size: 74px;
+            font-size: 80px;
             color: var(--ink);
             margin-bottom: 4px;
         }
         .s2-quote-box {
             background: var(--dark);
             color: var(--cream-text);
-            padding: 34px 40px;
+            padding: 28px 36px;
             position: relative;
             border-left: 8px solid var(--gold);
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
         }
         .s2-quote-text {
-            font-size: 27px;
+            font-size: 32px;
             font-style: italic;
-            line-height: 1.48;
+            line-height: 1.42;
             margin-bottom: 14px;
         }
         .s2-quote-src {
             font-family: var(--font-mono);
-            font-size: 16px;
+            font-size: 20px;
+            font-weight: 700;
             color: var(--gold);
             letter-spacing: 0.08em;
         }
@@ -1410,7 +1412,7 @@
         }
         .seal-label {
             font-family: var(--font-display);
-            font-size: 17px;
+            font-size: 23px;
             white-space: nowrap;
             font-weight: 700;
             text-transform: uppercase;
@@ -1445,8 +1447,8 @@
            =================================================== */
         .s3-grid {
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 54px;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 42px;
             flex: 1;
             align-items: center;
         }
@@ -1460,21 +1462,21 @@
         .dossier-table th {
             background: var(--dark);
             color: var(--gold);
-            padding: 20px 24px;
+            padding: 20px 20px;
             font-family: var(--font-display);
-            font-size: 22px;
+            font-size: 26px;
             letter-spacing: 0.05em;
             text-align: left;
             text-transform: uppercase;
         }
         .dossier-table td {
-            padding: 20px 22px;
+            padding: 22px 18px;
             border-top: 1.5px solid rgba(18, 76, 130, 0.18);
             vertical-align: middle;
         }
         .td-big {
             font-family: var(--font-display);
-            font-size: 32px;
+            font-size: 38px;
             white-space: nowrap;
             font-weight: 700;
             color: var(--crimson);
@@ -1489,13 +1491,13 @@
         }
         .folder-tab {
             position: absolute;
-            top: -36px;
+            top: -42px;
             left: 24px;
             background: var(--dark);
             color: var(--gold);
             padding: 8px 22px;
             font-family: var(--font-display);
-            font-size: 19px;
+            font-size: 24px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
@@ -1507,14 +1509,14 @@
         }
         .kpi-num {
             font-family: var(--font-display);
-            font-size: 38px;
+            font-size: 44px;
             white-space: nowrap;
             font-weight: 700;
             line-height: 0.96;
             color: var(--crimson);
         }
         .kpi-lbl {
-            font-size: 16px;
+            font-size: 21px;
             color: var(--ink-soft);
             margin-top: 8px;
             font-weight: 600;
@@ -1523,7 +1525,7 @@
             background: #e6f2ff;
             border-left: 6px solid var(--crimson);
             padding: 18px 22px;
-            font-size: 20px;
+            font-size: 24px;
             line-height: 1.45;
             color: var(--ink);
         }
@@ -1549,7 +1551,8 @@
         .intel-row.blue { border-left-color: #60a5fa; }
         .intel-lbl {
             font-family: var(--font-mono);
-            font-size: 17px;
+            font-size: 21px;
+            font-weight: 700;
             color: var(--gold);
             margin-bottom: 8px;
             display: flex;
@@ -1557,7 +1560,7 @@
         }
         .intel-math {
             font-family: var(--font-mono);
-            font-size: 32px;
+            font-size: 38px;
             font-weight: 700;
             color: var(--cream-text);
         }
@@ -1569,19 +1572,19 @@
         }
         .sys-rows {
             font-family: var(--font-mono);
-            font-size: 48px;
+            font-size: 56px;
             font-weight: 700;
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
         .tac-btn {
-            padding: 13px 24px;
-            border: 2px solid var(--gold);
+            padding: 14px 26px;
+            border: 2.5px solid var(--gold);
             background: rgba(245, 183, 49, 0.14);
             color: var(--gold);
             font-family: var(--font-mono);
-            font-size: 17px;
+            font-size: 21px;
             font-weight: 700;
             cursor: pointer;
             transition: background 0.2s ease, transform 0.15s ease;
@@ -1625,8 +1628,8 @@
             grid-template-columns: 1fr 1fr;
             gap: 44px;
             width: 100%;
-            max-width: 1320px;
-            margin: 24px 0 22px;
+            max-width: 1460px;
+            margin: 22px 0 22px;
             text-align: left;
         }
         .s5-box {
@@ -1667,12 +1670,12 @@
             flex-wrap: wrap;
         }
         .map-btn {
-            padding: 9px 18px;
+            padding: 10px 18px;
             border: 2px solid var(--ink);
             background: var(--paper-card);
             color: var(--ink);
             font-family: var(--font-mono);
-            font-size: 15px;
+            font-size: 19px;
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
@@ -1683,13 +1686,14 @@
             color: #fff;
         }
         .v-brief {
-            padding: 16px 20px;
+            padding: 14px 18px;
+            font-size: 22px;
             border-left: 5px solid var(--ink);
             background: rgba(255, 255, 255, 0.65);
             margin-bottom: 12px;
             display: grid;
-            grid-template-columns: 108px 1fr;
-            gap: 14px;
+            grid-template-columns: 120px 1fr;
+            gap: 16px;
             align-items: center;
         }
         .v-brief.win {
@@ -1699,7 +1703,7 @@
         }
         .vb-tag {
             font-family: var(--font-mono);
-            font-size: 20px;
+            font-size: 24px;
             font-weight: 800;
             padding: 5px 8px;
             background: var(--crimson);
@@ -1775,9 +1779,9 @@
         }
         .hud-badge {
             display: inline-block;
-            padding: 5px 14px;
+            padding: 6px 16px;
             font-family: var(--font-mono);
-            font-size: 14px;
+            font-size: 19px;
             font-weight: 800;
             letter-spacing: 0.06em;
             background: var(--sage);
@@ -1813,10 +1817,10 @@
         }
         .p-btn {
             padding: 13px 8px;
-            border: 2px solid var(--ink);
+            border: 2.5px solid var(--ink);
             background: var(--paper-card);
             font-family: var(--font-mono);
-            font-size: 17px;
+            font-size: 22px;
             font-weight: 800;
             cursor: pointer;
             transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
@@ -1830,16 +1834,16 @@
            SLIDE 8: SO SÁNH 4 PHƯƠNG ÁN (CLEAR, ZERO-JARGON)
            =================================================== */
         .s8-sub {
-            font-size: 21px;
+            font-size: 26px;
             color: var(--ink-soft);
-            margin: 10px 0 26px;
+            margin: 8px 0 18px;
             line-height: 1.4;
         }
         .s8-sub strong { color: var(--dark); }
         .reel-cards {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 22px;
+            gap: 18px;
             flex: 1;
             align-items: stretch;
         }
@@ -1859,25 +1863,25 @@
             box-shadow: 0 22px 48px rgba(15, 76, 129, 0.28);
         }
         .rc-strip {
-            height: 46px;
+            height: 50px;
             background: var(--dark);
             border-bottom: 2px solid rgba(251, 191, 36, 0.5);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: var(--font-mono);
-            font-size: 15px;
+            font-size: 19px;
             font-weight: 800;
             color: var(--gold);
             letter-spacing: 0.05em;
         }
         .rc-body {
-            padding: 20px 20px 18px;
+            padding: 16px 16px 15px;
             display: flex;
             flex-direction: column;
             flex: 1;
             justify-content: space-between;
-            gap: 14px;
+            gap: 11px;
             text-align: left;
         }
         .rc-plan {
@@ -1887,12 +1891,12 @@
         .reel-card.winner .rc-plan { border-bottom-color: rgba(255, 255, 255, 0.18); }
         .rc-plan strong {
             display: block;
-            font-size: 19px;
+            font-size: 24px;
             color: var(--ink);
             margin-bottom: 3px;
         }
         .reel-card.winner .rc-plan strong { color: #fff; }
-        .rc-plan span { font-size: 15px; color: var(--ink-muted); font-style: italic; }
+        .rc-plan span { font-size: 19px; color: var(--ink-muted); font-style: italic; }
         .reel-card.winner .rc-plan span { color: var(--cream-soft); }
         .rc-math-box {
             text-align: center;
@@ -1906,7 +1910,7 @@
         }
         .rc-eq {
             font-family: var(--font-mono);
-            font-size: 16px;
+            font-size: 21px;
             font-weight: 700;
             color: var(--ink-soft);
             margin-bottom: 4px;
@@ -1914,7 +1918,7 @@
         .reel-card.winner .rc-eq { color: var(--cream-soft); }
         .rc-score {
             font-family: var(--font-display);
-            font-size: 62px;
+            font-size: 68px;
             font-weight: 700;
             line-height: 1.02;
             color: var(--crimson);
@@ -1939,16 +1943,16 @@
             flex-direction: column;
             gap: 8px;
             font-family: var(--font-mono);
-            font-size: 13.5px;
-            line-height: 1.38;
+            font-size: 18px;
+            line-height: 1.32;
             color: var(--ink-soft);
         }
         .reel-card.winner .rc-checks { color: var(--cream-soft); }
         .rc-checks strong { color: var(--ink); }
         .reel-card.winner .rc-checks strong { color: #fff; }
         .rc-verdict {
-            padding: 9px 12px;
-            font-size: 15.5px;
+            padding: 10px 12px;
+            font-size: 20px;
             font-weight: 700;
             text-align: center;
             background: #e6f2ff;
@@ -1958,12 +1962,12 @@
         .rc-verdict.bad { background: #fee2e2; color: #991b1b; border-left-color: var(--crimson); }
         .rc-verdict.ok { background: var(--gold); color: var(--dark); border-left-color: #fff; font-weight: 800; }
         .s8-summary {
-            margin-top: 22px;
+            margin-top: 16px;
             padding: 16px 26px;
             background: var(--dark);
             color: #fff;
             border-left: 8px solid var(--gold);
-            font-size: 20px;
+            font-size: 25px;
             line-height: 1.4;
         }
         .s8-summary strong { color: var(--gold); }
@@ -1981,7 +1985,8 @@
         }
         .s9-date {
             font-family: var(--font-mono);
-            font-size: 20px;
+            font-size: 24px;
+            font-weight: 800;
             color: var(--gold);
             letter-spacing: 0.12em;
             border-left: 4px solid var(--gold);
@@ -1989,7 +1994,7 @@
             margin-bottom: 16px;
         }
         .s9-h1 {
-            font-size: 66px;
+            font-size: 74px;
             color: var(--cream-text);
             margin-bottom: 12px;
         }
@@ -2008,7 +2013,7 @@
             filter: drop-shadow(0 12px 32px rgba(245, 183, 49, 0.35));
         }
         .s9-quote {
-            font-size: 28px;
+            font-size: 33px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -2019,25 +2024,26 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 18px;
-            max-width: 980px;
+            max-width: 1120px;
         }
         .s9-glass {
             background: rgba(255, 255, 255, 0.14);
             border: 1.5px solid rgba(254, 240, 138, 0.55);
             backdrop-filter: blur(8px);
-            padding: 24px 26px;
+            padding: 24px 20px;
         }
         .s9-glass strong {
             display: block;
             font-family: var(--font-display);
-            font-size: 44px;
+            font-size: 48px;
             white-space: nowrap;
             color: var(--gold);
             line-height: 0.96;
             margin-bottom: 8px;
         }
         .s9-glass span {
-            font-size: 18px;
+            font-size: 23px;
+            line-height: 1.35;
             color: var(--cream-soft);
         }
         .s9-right-emblem {
@@ -2049,10 +2055,10 @@
         }
         .s9-joke {
             margin-top: 18px;
-            padding: 14px 24px;
+            padding: 16px 26px;
             border-left: 5px solid var(--crimson);
             background: rgba(239, 68, 68, 0.26);
-            font-size: 22px;
+            font-size: 27px;
             font-style: italic;
             color: var(--cream-text);
             max-width: 960px;
@@ -2332,7 +2338,7 @@
         }
         .recap-num {
             font-family: var(--font-display);
-            font-size: 46px;
+            font-size: 54px;
             font-weight: 700;
             color: var(--gold);
             line-height: 0.95;
@@ -2340,12 +2346,12 @@
         }
         .recap-text h3 {
             font-family: var(--font-display);
-            font-size: 28px;
+            font-size: 35px;
             text-transform: uppercase;
             color: var(--cream-text);
             margin-bottom: 6px;
         }
-        .recap-text p { font-size: 19px; color: var(--cream-soft); line-height: 1.4; }
+        .recap-text p { font-size: 25px; color: var(--cream-soft); line-height: 1.38; }
         .s11-card {
             background: var(--paper-card);
             color: var(--ink);
@@ -2363,19 +2369,19 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 30px 36px;
+            gap: 28px 34px;
             margin: 18px auto 0;
-            max-width: 1580px;
+            max-width: 1700px;
             flex: 1;
             align-content: center;
         }
         .member-card {
             position: relative;
-            width: 472px;
+            width: 520px;
             background: var(--paper-card);
             border: 2px solid rgba(15, 76, 129, 0.22);
             border-top: 9px solid var(--mc, var(--dark));
-            padding: 28px 30px 26px;
+            padding: 30px 30px 28px;
             box-shadow: 0 18px 42px rgba(15, 76, 129, 0.12);
             display: flex;
             align-items: center;
@@ -2392,7 +2398,7 @@
             top: 14px;
             right: 18px;
             font-family: var(--font-mono);
-            font-size: 16px;
+            font-size: 20px;
             font-weight: 800;
             color: var(--mc, var(--dark));
             opacity: 0.72;
@@ -2417,7 +2423,7 @@
         .mc-info { min-width: 0; }
         .mc-tag {
             font-family: var(--font-mono);
-            font-size: 13px;
+            font-size: 18px;
             font-weight: 800;
             letter-spacing: 0.08em;
             color: var(--mc, var(--crimson));
@@ -2426,28 +2432,28 @@
         }
         .mc-name {
             font-family: var(--font-display);
-            font-size: 36px;
+            font-size: 44px;
             font-weight: 700;
             color: var(--ink);
             text-transform: uppercase;
             line-height: 1.08;
         }
         .mc-role {
-            font-size: 17px;
+            font-size: 22px;
             font-weight: 600;
             color: var(--ink-muted);
             margin-top: 6px;
         }
         .team-footer-note {
             margin-top: 18px;
-            padding: 14px 26px;
+            padding: 16px 28px;
             background: var(--dark);
             color: #fff;
             border-left: 7px solid var(--gold);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 19px;
+            font-size: 24px;
         }
         .team-footer-note strong { color: var(--gold); }
 
@@ -2564,7 +2570,7 @@
         }
         .intro-kicker {
             font-family: var(--font-mono);
-            font-size: 22px;
+            font-size: 28px;
             font-weight: 800;
             letter-spacing: 0.24em;
             color: var(--gold);
@@ -2588,20 +2594,20 @@
         .intro-sub {
             margin-top: 20px;
             font-family: var(--font-mono);
-            font-size: 25px;
+            font-size: 30px;
             font-weight: 700;
             letter-spacing: 0.12em;
             color: #bae6fd;
         }
         .intro-start-btn {
             margin-top: 42px;
-            padding: 20px 48px;
+            padding: 22px 52px;
             border: 3px solid #fef08a;
             border-radius: 999px;
             background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
             color: #07294d;
             font-family: var(--font-display);
-            font-size: 30px;
+            font-size: 34px;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -2617,9 +2623,9 @@
             margin-top: 18px;
             background: none;
             border: none;
-            color: rgba(255, 255, 255, 0.72);
+            color: rgba(255, 255, 255, 0.80);
             font-family: var(--font-mono);
-            font-size: 16px;
+            font-size: 21px;
             font-weight: 700;
             letter-spacing: 0.1em;
             cursor: pointer;
@@ -2798,11 +2804,11 @@
 
         .intro-coord-ticker {
             margin-top: 28px;
-            padding: 10px 28px;
+            padding: 12px 32px;
             border: 2px solid rgba(125, 211, 252, 0.55);
             background: rgba(6, 33, 64, 0.68);
             font-family: var(--font-mono);
-            font-size: 26px;
+            font-size: 31px;
             font-weight: 800;
             color: #fef08a;
             letter-spacing: 0.12em;
@@ -2835,7 +2841,7 @@
         }
         .cast-num {
             font-family: var(--font-mono);
-            font-size: 15px;
+            font-size: 20px;
             font-weight: 800;
             color: #7dd3fc;
             letter-spacing: 0.18em;
@@ -2859,7 +2865,7 @@
         }
         .cast-name {
             font-family: var(--font-display);
-            font-size: 32px;
+            font-size: 38px;
             font-weight: 700;
             color: #fff;
             text-transform: uppercase;
@@ -2868,7 +2874,7 @@
         .cast-role {
             margin-top: 8px;
             font-family: var(--font-mono);
-            font-size: 13px;
+            font-size: 18px;
             font-weight: 700;
             color: var(--gold);
             letter-spacing: 0.12em;
@@ -2877,15 +2883,15 @@
             position: absolute;
             left: 56px;
             right: 56px;
-            bottom: 10px;
-            height: 36px;
+            bottom: 12px;
+            height: 40px;
             z-index: 16;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 24px;
             font-family: var(--font-mono);
-            font-size: 14px;
+            font-size: 18px;
             font-weight: 800;
         }
         .intro-prog-track {
@@ -2925,12 +2931,12 @@
             <!-- Stage-scaled minimal presenter controls -->
             <div class="deck-controls" aria-label="Điều khiển slide">
                 <button class="ctrl-btn" id="prevBtn" type="button" title="Trước (←)">‹</button>
-                <span id="currNum" style="color:var(--gold);min-width:56px;text-align:center;">01/11</span>
+                <span id="currNum" style="color:var(--gold);min-width:64px;text-align:center;">01/11</span>
                 <button class="ctrl-btn" id="nextBtn" type="button" title="Tiếp (→ / Space)">›</button>
-                <button class="ctrl-btn" id="introTopBtn" type="button" title="Phát lại trailer mở màn" style="width:auto;padding:0 11px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,0.20);color:#fef08a;">INTRO</button>
-                <button class="ctrl-btn" id="autoPlayBtn" type="button" title="Tự động chuyển slide (A)" style="font-size:15px;">▶</button>
+                <button class="ctrl-btn" id="introTopBtn" type="button" title="Phát lại trailer mở màn" style="width:auto;padding:0 13px;font-size:15px;font-weight:800;background:rgba(255,255,255,0.20);color:#fef08a;">INTRO</button>
+                <button class="ctrl-btn" id="autoPlayBtn" type="button" title="Tự động chuyển slide (A)" style="font-size:17px;">▶</button>
                 <button class="ctrl-btn" id="sfxBtn" type="button" title="Tắt âm thanh (S)" style="background:rgba(56,189,248,0.28);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
-                <button class="ctrl-btn" id="memeTopBtn" type="button" title="Bật meme lớn của slide này (M)" style="width:auto;padding:0 12px;font-size:13px;font-weight:800;background:var(--gold);color:var(--dark);">MEME</button>
+                <button class="ctrl-btn" id="memeTopBtn" type="button" title="Bật meme lớn của slide này (M)" style="width:auto;padding:0 14px;font-size:15px;font-weight:800;background:var(--gold);color:var(--dark);">MEME</button>
                 <button class="ctrl-btn" id="fsBtn" type="button" title="Toàn màn hình (F)">⛶</button>
             </div>
             <div class="film-grain" aria-hidden="true"></div>
@@ -2950,7 +2956,7 @@
                 <div class="pad">
                     <div class="header-row">
                         <div class="kicker">TOÁN 12 · CHUYÊN ĐỀ 2 · BÀI 3</div>
-                        <div class="mono" style="font-size:17px;color:var(--cream-soft);margin-right:380px;">HỒ SƠ SỐ 12A12 · 2026</div>
+                        <div class="mono" style="font-size:22px;font-weight:700;color:var(--cream-soft);margin-right:520px;">HỒ SƠ SỐ 12A12 · 2026</div>
                     </div>
 
                     <div class="s1-grid">
@@ -2975,9 +2981,9 @@
                                     <line x1="65" y1="165" x2="465" y2="310" stroke="#0284c7" stroke-width="4.5"/>
                                     <circle cx="225" cy="223" r="10" fill="#fbbf24" stroke="#122c4a" stroke-width="3"/>
                                     <circle cx="225" cy="223" r="14" fill="none" stroke="#ef4444" stroke-width="2" class="radar-pulse"/>
-                                    <text x="246" y="214" font-family="JetBrains Mono" font-size="20" font-weight="800" fill="#122c4a">B(4; 3) ★</text>
-                                    <text x="282" y="340" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#ef4444">A(6;0)</text>
-                                    <text x="76" y="150" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#0284c7">C(0;5)</text>
+                                    <text x="244" y="214" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#122c4a">B(4; 3) ★</text>
+                                    <text x="272" y="344" font-family="JetBrains Mono" font-size="21" font-weight="800" fill="#ef4444">A(6;0)</text>
+                                    <text x="72" y="138" font-family="JetBrains Mono" font-size="21" font-weight="800" fill="#0284c7">C(0;5)</text>
                                 </svg>
                                 <div class="snap-cap">Bản đồ miền nghiệm OABC · Tọa độ chân ái</div>
                             </div>
@@ -2986,7 +2992,7 @@
                                 <div class="red-pin"></div>
                                 <div style="height:126px;background:#fff1e6;display:flex;align-items:center;justify-content:center;gap:14px;color:var(--crimson);">
                                     <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/></svg>
-                                    <div style="font-family:var(--font-display);font-size:27px;color:var(--ink);">15.000đ / GIỜ</div>
+                                    <div style="font-family:var(--font-display);font-size:31px;color:var(--ink);">15.000đ / GIỜ</div>
                                 </div>
                                 <div class="snap-cap">Mặt trận 1 · Cà phê</div>
                             </div>
@@ -2995,7 +3001,7 @@
                                 <div class="tape-strip" style="width:76px;transform:translateX(-50%) rotate(5deg);"></div>
                                 <div style="height:126px;background:#e0f2fe;display:flex;align-items:center;justify-content:center;gap:14px;color:var(--steel);">
                                     <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="6" width="20" height="12" rx="3"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
-                                    <div style="font-family:var(--font-display);font-size:27px;color:var(--ink);">10.000đ / TRẬN</div>
+                                    <div style="font-family:var(--font-display);font-size:31px;color:var(--ink);">10.000đ / TRẬN</div>
                                 </div>
                                 <div class="snap-cap">Mặt trận 2 · Kéo rank</div>
                             </div>
@@ -3037,8 +3043,8 @@
                     </div>
 
                     <div class="rv d1">
-                        <h2 class="doc-title" style="font-size:66px;color:var(--ink);">Thành viên nhóm thuyết trình</h2>
-                        <p style="font-size:21px;color:var(--ink-soft);margin-top:8px;">
+                        <h2 class="doc-title" style="font-size:74px;color:var(--ink);">Thành viên nhóm thuyết trình</h2>
+                        <p style="font-size:26px;color:var(--ink-soft);margin-top:8px;">
                             Toán 12 · Chuyên đề 2 · Bài 3 — <strong>Chiến dịch “Giữ lửa tình bạn”</strong> (bấm phím <span class="mono" style="background:rgba(15,76,129,0.1);padding:2px 8px;border-radius:4px;font-weight:700;">E</span> nếu muốn ghi thêm vai trò)
                         </p>
                     </div>
@@ -3093,7 +3099,7 @@
 
                     <div class="team-footer-note rv d6">
                         <span><strong>CẢ NHÓM CÙNG ĐỒNG HÀNH:</strong> Toán 12 — Quy hoạch tuyến tính hai ẩn ứng dụng thực tế.</span>
-                        <button type="button" id="replayIntroSlide2Btn" class="tac-btn" style="padding:8px 18px;font-size:14px;">↺ PHÁT LẠI INTRO</button>
+                        <button type="button" id="replayIntroSlide2Btn" class="tac-btn" style="padding:10px 22px;font-size:18px;white-space:nowrap;">↺ PHÁT LẠI INTRO</button>
                     </div>
                 </div>
             </section>
@@ -3118,7 +3124,7 @@
                             <div class="s2-quote-src">— LỆNH TRIỆU TẬP CỦA HỘI TRƯỞNG 12A12</div>
                         </div>
 
-                        <div class="mono rv d3" style="font-size:17px;font-weight:800;color:var(--crimson);letter-spacing:0.08em;">4 NGUYÊN TẮC VÀNG CỦA NGÀY CHỦ NHẬT</div>
+                        <div class="mono rv d3" style="font-size:21px;font-weight:800;color:var(--crimson);letter-spacing:0.06em;">4 NGUYÊN TẮC VÀNG CỦA NGÀY CHỦ NHẬT</div>
                         <div class="seal-row rv d3">
                             <div class="seal-item">
                                 <div class="seal-circle"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg></div>
@@ -3141,8 +3147,8 @@
                         <div class="s2-big-banner rv d4">
                             <div class="s2-big-num">02</div>
                             <div>
-                                <div class="doc-title" style="font-size:32px;color:var(--crimson);">Hoạt động chính được đề xuất</div>
-                                <div style="font-size:21px;color:var(--ink-soft);margin-top:4px;line-height:1.4;">Đi <strong>cà phê tám chuyện (x giờ)</strong> kết hợp <strong>kéo rank / đá banh (y trận)</strong> để đạt Điểm Gắn Kết cao nhất.</div>
+                                <div class="doc-title" style="font-size:37px;color:var(--crimson);">Hoạt động chính được đề xuất</div>
+                                <div style="font-size:26px;color:var(--ink-soft);margin-top:4px;line-height:1.38;">Đi <strong>cà phê tám chuyện (x giờ)</strong> kết hợp <strong>kéo rank / đá banh (y trận)</strong> để đạt Điểm Gắn Kết cao nhất.</div>
                             </div>
                         </div>
                     </div>
@@ -3150,20 +3156,20 @@
 
                 <!-- Right dark pinned dossier collage -->
                 <div class="s2-right-stage">
-                    <div class="dossier-snap rv-zoom d3" style="position:absolute;right:24px;top:16px;width:470px;--rot:3deg;">
+                    <div class="dossier-snap rv-zoom d3" style="position:absolute;right:24px;top:16px;width:510px;--rot:3deg;">
                         <div class="red-pin"></div>
                         <div style="height:260px;background:#fff1e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--crimson);">
                             <svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
-                            <div style="font-family:var(--font-mono);font-size:20px;font-weight:800;color:var(--ink);">15.000đ · 1 đv NL · +2 điểm</div>
+                            <div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--ink);">15.000đ · 1 đv NL · +2 điểm</div>
                         </div>
                         <div class="snap-cap">Cà phê deadline &amp; tám chuyện (x giờ)</div>
                     </div>
 
-                    <div class="dossier-snap rv-zoom d4" style="position:absolute;left:10px;bottom:48px;width:470px;--rot:-3.5deg;">
+                    <div class="dossier-snap rv-zoom d4" style="position:absolute;left:10px;bottom:48px;width:510px;--rot:-3.5deg;">
                         <div class="red-pin"></div>
                         <div style="height:260px;background:#e0f2fe;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--steel);">
                             <svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="3"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
-                            <div style="font-family:var(--font-mono);font-size:20px;font-weight:800;color:var(--ink);">10.000đ · 2 đv NL · +3 điểm</div>
+                            <div style="font-family:var(--font-mono);font-size:24px;font-weight:800;color:var(--ink);">10.000đ · 2 đv NL · +3 điểm</div>
                         </div>
                         <div class="snap-cap">Kéo rank / Đá banh giao hữu (y trận)</div>
                     </div>
@@ -3181,7 +3187,7 @@
                         <div class="stamp">ĐÃ CHỐT SỐ</div>
                     </div>
 
-                    <h2 class="doc-title rv d1" style="font-size:68px;margin-bottom:28px;">Hồ sơ quy đổi nguồn lực</h2>
+                    <h2 class="doc-title rv d1" style="font-size:76px;margin-bottom:22px;">Hồ sơ quy đổi nguồn lực</h2>
 
                     <div class="s3-grid" style="align-items:center;margin-top:16px;">
                         <table class="dossier-table rv-l d2">
@@ -3196,8 +3202,8 @@
                             <tbody>
                                 <tr>
                                     <td>
-                                        <div class="doc-title" style="font-size:30px;">1 giờ cà phê (x)</div>
-                                        <div style="font-size:17px;color:var(--ink-soft);margin-top:4px;">Tiền nước · mỏi miệng</div>
+                                        <div class="doc-title" style="font-size:34px;">1 giờ cà phê (x)</div>
+                                        <div style="font-size:22px;color:var(--ink-soft);margin-top:4px;">Tiền nước · mỏi miệng</div>
                                     </td>
                                     <td><div class="td-big" data-count="15" data-suffix=".000đ">15.000đ</div></td>
                                     <td><div class="td-big" style="color:var(--steel);" data-count="1" data-suffix=" đv NL">1 đv NL</div></td>
@@ -3205,8 +3211,8 @@
                                 </tr>
                                 <tr>
                                     <td>
-                                        <div class="doc-title" style="font-size:30px;">1 trận rank/banh (y)</div>
-                                        <div style="font-size:17px;color:var(--ink-soft);margin-top:4px;">Tiền máy/sân · gánh team</div>
+                                        <div class="doc-title" style="font-size:34px;">1 trận rank/banh (y)</div>
+                                        <div style="font-size:22px;color:var(--ink-soft);margin-top:4px;">Tiền máy/sân · gánh team</div>
                                     </td>
                                     <td><div class="td-big" data-count="10" data-suffix=".000đ">10.000đ</div></td>
                                     <td><div class="td-big" style="color:var(--steel);" data-count="2" data-suffix=" đv NL">2 đv NL</div></td>
@@ -3219,7 +3225,7 @@
                             <div class="folder-tab">HỒ SƠ GIỚI HẠN CHỦ NHẬT</div>
                             <svg class="paperclip" viewBox="0 0 34 64" fill="none" stroke="#525252" stroke-width="3.5" stroke-linecap="round"><path d="M12 18 V50 A8 8 0 0 0 28 50 V12 A10 10 0 0 0 8 12 V46"/></svg>
 
-                            <div class="mono" style="font-size:16px;color:var(--crimson);font-weight:700;letter-spacing:0.08em;">GIỚI HẠN TỐI ĐA CỦA MỖI THÀNH VIÊN</div>
+                            <div class="mono" style="font-size:20px;color:var(--crimson);font-weight:800;letter-spacing:0.05em;">GIỚI HẠN TỐI ĐA CỦA MỖI THÀNH VIÊN</div>
                             <div class="kpi-row">
                                 <div>
                                     <div class="kpi-num" data-count="90" data-suffix=".000đ">90.000đ</div>
@@ -3256,13 +3262,13 @@
 
                     <div class="s4-grid">
                         <div>
-                            <h2 class="doc-title rv d1" style="font-size:74px;margin-bottom:20px;color:var(--cream-text);">Thiết lập hệ ràng buộc</h2>
-                            <p class="rv d2" style="font-size:24px;color:var(--cream-soft);margin-bottom:28px;line-height:1.5;">
+                            <h2 class="doc-title rv d1" style="font-size:80px;margin-bottom:18px;color:var(--cream-text);">Thiết lập hệ ràng buộc</h2>
+                            <p class="rv d2" style="font-size:29px;color:var(--cream-soft);margin-bottom:24px;line-height:1.45;">
                                 Gọi <strong style="color:var(--gold);">x</strong> (giờ) là số giờ cà phê, <strong style="color:#bae6fd;">y</strong> (trận) là số trận kéo rank / đá banh (<span class="mono">x, y ≥ 0</span>; thực tế <span class="mono">x, y ∈ ℕ</span>).
                             </p>
 
                             <div class="intel-row red rv-l d2">
-                                <div class="intel-lbl"><span style="color:#fecaca;">1. RÀNG BUỘC QUỸ ĐEN (≤ 90.000đ · ĐƠN VỊ: NGHÌN ĐỒNG)</span><span>CHIA 5 RÚT GỌN</span></div>
+                                <div class="intel-lbl" style="gap:16px;align-items:baseline;"><span style="color:#fecaca;">1. QUỸ ĐEN (≤ 90.000đ · NGHÌN ĐỒNG)</span><span style="white-space:nowrap;">CHIA 5</span></div>
                                 <div class="intel-math">15x + 10y ≤ 90 ⇔ 3x + 2y ≤ 18</div>
                             </div>
 
@@ -3279,7 +3285,7 @@
 
                         <div class="sys-frame rv-zoom d3">
                             <div class="div5-chip" id="div5Chip">÷ 5</div>
-                            <div class="mono" style="display:flex;justify-content:space-between;font-size:16px;color:var(--gold);margin-bottom:28px;letter-spacing:0.08em;">
+                            <div class="mono" style="display:flex;justify-content:space-between;font-size:21px;font-weight:800;color:var(--gold);margin-bottom:24px;letter-spacing:0.05em;">
                                 <span>HỆ BPT BẬC NHẤT 2 ẨN</span>
                                 <span id="simpBadge">DẠNG GỐC</span>
                             </div>
@@ -3314,35 +3320,35 @@
                     </div>
 
                     <div class="s5-center">
-                        <div class="mono rv d1" style="font-size:20px;color:var(--ink-soft);letter-spacing:0.12em;">TỔNG ĐIỂM GẮN KẾT CỦA HỘI BẠN THÂN</div>
+                        <div class="mono rv d1" style="font-size:25px;font-weight:700;color:var(--ink-soft);letter-spacing:0.08em;">TỔNG ĐIỂM GẮN KẾT CỦA HỘI BẠN THÂN</div>
                         <div class="s5-eq rv d2">
                             <span>F(x; y) =</span>
                             <span class="c-red">2x</span>
                             <span>+</span>
                             <span class="c-blue">3y</span>
                         </div>
-                        <div class="mono rv d3" style="font-size:24px;color:var(--gold-deep);font-weight:700;">(đơn vị: điểm) → TÌM GIÁ TRỊ LỚN NHẤT</div>
+                        <div class="mono rv d3" style="font-size:29px;color:var(--gold-deep);font-weight:800;">(đơn vị: điểm) → TÌM GIÁ TRỊ LỚN NHẤT</div>
 
                         <div class="s5-cards">
                             <div class="s5-box rv-l d4">
                                 <div class="s5-big" style="color:var(--crimson);">2x</div>
                                 <div>
-                                    <div class="doc-title" style="font-size:30px;margin-bottom:6px;">Cà phê tám chuyện</div>
-                                    <div style="font-size:20px;color:var(--ink-soft);line-height:1.42;">Mỗi giờ cộng <strong>+2 điểm gắn kết</strong> (tốn 15.000đ và 1 đv năng lượng).</div>
+                                    <div class="doc-title" style="font-size:36px;margin-bottom:6px;">Cà phê tám chuyện</div>
+                                    <div style="font-size:25px;color:var(--ink-soft);line-height:1.38;">Mỗi giờ cộng <strong>+2 điểm gắn kết</strong> (tốn 15.000đ và 1 đv năng lượng).</div>
                                 </div>
                             </div>
                             <div class="s5-box b-blue rv-r d4">
                                 <div class="s5-big" style="color:var(--steel);">3y</div>
                                 <div>
-                                    <div class="doc-title" style="font-size:30px;margin-bottom:6px;">Kéo rank / Đá banh</div>
-                                    <div style="font-size:20px;color:var(--ink-soft);line-height:1.42;">Mỗi trận cộng <strong>+3 điểm gắn kết</strong> (tốn 10.000đ và 2 đv năng lượng).</div>
+                                    <div class="doc-title" style="font-size:36px;margin-bottom:6px;">Kéo rank / Đá banh</div>
+                                    <div style="font-size:25px;color:var(--ink-soft);line-height:1.38;">Mỗi trận cộng <strong>+3 điểm gắn kết</strong> (tốn 10.000đ và 2 đv năng lượng).</div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="rv d5" id="s5MemeTrigger" style="display:flex;align-items:center;gap:24px;padding:12px 30px 12px 14px;background:var(--dark);color:var(--gold);font-size:23px;font-style:italic;border:3px solid var(--gold);box-shadow:0 16px 36px rgba(15,76,129,0.24);cursor:pointer;" title="Bấm để phóng to meme!">
+                        <div class="rv d5" id="s5MemeTrigger" style="display:flex;align-items:center;gap:24px;padding:12px 30px 12px 14px;background:var(--dark);color:var(--gold);font-size:28px;font-style:italic;border:3px solid var(--gold);box-shadow:0 16px 36px rgba(15,76,129,0.24);cursor:pointer;" title="Bấm để phóng to meme!">
                             <img src="memes/meo-ua-la-sao.jpg" alt="Meme mèo ủa là sao không hỉu" style="width:166px;height:166px;object-fit:cover;object-position:center center;border-radius:8px;border:3px solid #fff;flex-shrink:0;">
-                            <div style="text-align:left;"><div>“Hệ số 3 &gt; 2 — vậy có nên đánh giải 5 trận liên tiếp? Mở bản đồ OABC tính coi kẻo lú!”</div><div style="margin-top:8px;font-family:var(--font-mono);font-size:14px;font-style:normal;color:#bae6fd;font-weight:700;">⤢ Bấm vào để bung meme lớn (hoặc phím M)</div></div>
+                            <div style="text-align:left;"><div>“Hệ số 3 &gt; 2 — vậy có nên đánh giải 5 trận liên tiếp? Mở bản đồ OABC tính coi kẻo lú!”</div><div style="margin-top:8px;font-family:var(--font-mono);font-size:18px;font-style:normal;color:#bae6fd;font-weight:700;">⤢ Bấm vào để bung meme lớn (hoặc phím M)</div></div>
                         </div>
                     </div>
                 </div>
@@ -3390,7 +3396,7 @@
 
                                 <!-- Feasible zone O(95,530), A(491,530), B(359,389), C(95,295) -->
                                 <polygon id="bPoly" points="95,530 491,530 359,389 95,295" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-width="2.5" style="transition:opacity 1.15s ease;"/>
-                                <text id="bPolyText" x="227" y="438" text-anchor="middle" font-family="Oswald" font-size="25" font-weight="700" fill="#b91c1c" letter-spacing="1" style="transition:opacity 1.15s;">MIỀN NGHIỆM<tspan x="227" dy="29">OABC</tspan></text>
+                                <text id="bPolyText" x="227" y="434" text-anchor="middle" font-family="Oswald" font-size="30" font-weight="700" fill="#b91c1c" letter-spacing="1" style="transition:opacity 1.15s;">MIỀN NGHIỆM<tspan x="227" dy="29">OABC</tspan></text>
 
                                 <!-- Dashed projections -->
                                 <g id="bProj" style="transition:opacity 0.95s;">
@@ -3405,50 +3411,50 @@
                                 <!-- Route d1 (0,9)->(95,107) to (6,0)->(491,530) -->
                                 <line id="bLine1" class="route-draw" pathLength="100" x1="95" y1="107" x2="491" y2="530" stroke="#ef4444" stroke-width="6" marker-end="url(#arrRed)"/>
                                 <g id="bLabel1" style="transition:opacity 0.85s;">
-                                    <rect x="176" y="142" width="176" height="32" fill="#ef4444"/>
-                                    <text x="264" y="164" text-anchor="middle" font-family="JetBrains Mono" font-size="17" font-weight="700" fill="#fff">d₁: 3x + 2y = 18</text>
+                                    <rect x="160" y="138" width="222" height="38" rx="3" fill="#ef4444"/>
+                                    <text x="271" y="165" text-anchor="middle" font-family="JetBrains Mono" font-size="21" font-weight="800" fill="#fff">d₁: 3x + 2y = 18</text>
                                 </g>
 
                                 <!-- Route d2 (0,5)->(95,295) to (10,0)->(755,530) -->
                                 <line id="bLine2" class="route-draw" pathLength="100" x1="95" y1="295" x2="755" y2="530" stroke="#0284c7" stroke-width="6" marker-end="url(#arrBlue)"/>
                                 <g id="bLabel2" style="transition:opacity 0.85s;">
-                                    <rect x="546" y="406" width="176" height="32" fill="#0284c7"/>
-                                    <text x="634" y="428" text-anchor="middle" font-family="JetBrains Mono" font-size="17" font-weight="700" fill="#fff">d₂: x + 2y = 10</text>
+                                    <rect x="526" y="402" width="214" height="38" rx="3" fill="#0284c7"/>
+                                    <text x="633" y="429" text-anchor="middle" font-family="JetBrains Mono" font-size="21" font-weight="800" fill="#fff">d₂: x + 2y = 10</text>
                                 </g>
 
                                 <!-- Ticks -->
-                                <g font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#365575" text-anchor="middle">
+                                <g font-family="JetBrains Mono" font-size="19" font-weight="800" fill="#365575" text-anchor="middle">
                                     <text x="95" y="556">0</text><text x="161" y="556">1</text><text x="227" y="556">2</text>
                                     <text x="293" y="556">3</text><text x="359" y="556" fill="#122c4a">4</text><text x="425" y="556">5</text>
                                     <text x="491" y="556" fill="#ef4444">6</text><text x="557" y="556">7</text>
                                     <text x="623" y="556">8</text><text x="689" y="556">9</text>
                                     <text x="755" y="556" fill="#0284c7">10</text>
                                 </g>
-                                <g font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#365575" text-anchor="end">
+                                <g font-family="JetBrains Mono" font-size="19" font-weight="800" fill="#365575" text-anchor="end">
                                     <text x="80" y="488">1</text><text x="80" y="441">2</text><text x="80" y="394" fill="#122c4a">3</text>
                                     <text x="80" y="347">4</text><text x="80" y="300" fill="#0284c7">5</text>
                                     <text x="80" y="253">6</text><text x="80" y="206">7</text><text x="80" y="159">8</text>
                                     <text x="80" y="112" fill="#ef4444">9</text><text x="80" y="65">10</text>
                                 </g>
 
-                                <text x="460" y="588" font-family="Be Vietnam Pro" font-size="18" font-weight="700" text-anchor="middle">Số giờ cà phê x (giờ)</text>
-                                <text x="22" y="295" font-family="Be Vietnam Pro" font-size="18" font-weight="700" text-anchor="middle" transform="rotate(-90 22 295)">Số trận kéo rank / đá banh y (trận)</text>
+                                <text x="460" y="592" font-family="Be Vietnam Pro" font-size="23" font-weight="800" text-anchor="middle">Số giờ cà phê x (giờ)</text>
+                                <text x="26" y="295" font-family="Be Vietnam Pro" font-size="23" font-weight="800" text-anchor="middle" transform="rotate(-90 26 295)">Số trận kéo rank / đá banh y (trận)</text>
 
                                 <!-- Vertices with radar pulse at B -->
                                 <g id="bVerts" style="transition:opacity 0.95s;">
                                     <circle cx="95" cy="530" r="8" fill="#122c4a"/>
-                                    <text x="110" y="516" font-family="JetBrains Mono" font-size="17" font-weight="700">O(0;0)</text>
+                                    <text x="108" y="516" font-family="JetBrains Mono" font-size="21" font-weight="800">O(0;0)</text>
 
                                     <circle cx="491" cy="530" r="9" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
-                                    <text x="506" y="516" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#ef4444">A(6;0)</text>
+                                    <text x="506" y="516" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#ef4444">A(6;0)</text>
 
                                     <circle cx="95" cy="295" r="9" fill="#0284c7" stroke="#fff" stroke-width="2.5"/>
-                                    <text x="112" y="286" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#0284c7">C(0;5)</text>
+                                    <text x="112" y="284" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#0284c7">C(0;5)</text>
 
                                     <circle cx="359" cy="389" r="10" fill="none" stroke="#ef4444" stroke-width="3" class="radar-pulse"/>
                                     <circle cx="359" cy="389" r="12" fill="#fbbf24" stroke="#122c4a" stroke-width="3"/>
-                                    <rect x="380" y="346" width="132" height="36" fill="#0f4c81"/>
-                                    <text x="446" y="371" text-anchor="middle" font-family="JetBrains Mono" font-size="20" font-weight="800" fill="#fbbf24">B(4; 3) ★</text>
+                                    <rect x="378" y="342" width="160" height="42" rx="3" fill="#0f4c81"/>
+                                    <text x="458" y="371" text-anchor="middle" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#fbbf24">B(4; 3) ★</text>
                                 </g>
                             </svg>
 
@@ -3468,22 +3474,22 @@
 
                             <div class="v-brief">
                                 <div class="vb-tag" style="background:var(--ink);">O(0;0)</div>
-                                <div><strong>Ở nhà đắp chăn ngủ cả ngày</strong><div style="font-size:15px;color:var(--ink-soft);">Giao điểm trục Ox &amp; Oy</div></div>
+                                <div><strong>Ở nhà đắp chăn ngủ cả ngày</strong><div style="font-size:19px;color:var(--ink-soft);">Giao điểm trục Ox &amp; Oy</div></div>
                             </div>
                             <div class="v-brief">
                                 <div class="vb-tag">A(6;0)</div>
-                                <div><strong>Ngồi cà phê suốt 6 giờ</strong><div style="font-size:15px;color:var(--ink-soft);">3x + 2y = 18 cắt y = 0</div></div>
+                                <div><strong>Ngồi cà phê suốt 6 giờ</strong><div style="font-size:19px;color:var(--ink-soft);">3x + 2y = 18 cắt y = 0</div></div>
                             </div>
                             <div class="v-brief win">
                                 <div class="vb-tag">B(4;3)</div>
-                                <div><strong>Kết hợp cả hai mặt trận!</strong><div style="font-size:15px;color:var(--cream-soft);">Giao điểm d₁ ∩ d₂ (x=4, y=3)</div></div>
+                                <div><strong>Kết hợp cả hai mặt trận!</strong><div style="font-size:19px;color:var(--cream-soft);">Giao điểm d₁ ∩ d₂ (x=4, y=3)</div></div>
                             </div>
                             <div class="v-brief">
                                 <div class="vb-tag" style="background:var(--steel);">C(0;5)</div>
-                                <div><strong>Đánh giải 5 trận liên tiếp</strong><div style="font-size:15px;color:var(--ink-soft);">x + 2y = 10 cắt x = 0</div></div>
+                                <div><strong>Đánh giải 5 trận liên tiếp</strong><div style="font-size:19px;color:var(--ink-soft);">x + 2y = 10 cắt x = 0</div></div>
                             </div>
 
-                            <div class="meaning-bar" style="margin-top:14px;font-size:18px;">
+                            <div class="meaning-bar" style="margin-top:14px;font-size:21px;">
                                 <strong>Hệ giao điểm:</strong> 3x + 2y = 18 và x + 2y = 10 ⇒ 2x = 8 ⇒ x = 4, y = 3 ⇒ <strong>B(4; 3)</strong>.
                             </div>
                         </div>
@@ -3503,12 +3509,12 @@
 
                     <div class="s7-grid">
                         <div class="lab-map rv-zoom d1">
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:17px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:21px;gap:12px;">
                                 <span><strong>Chạm / kéo</strong> điểm trên bản đồ để kiểm tra lịch trình!</span>
                                 <span class="mono" style="background:var(--dark);color:var(--gold);padding:4px 12px;font-weight:700;" id="kReadout">F = 2x + 3y = 0 điểm</span>
                             </div>
 
-                            <svg id="simSvg" class="sim-svg" viewBox="0 0 760 535" aria-label="Bản đồ tương tác">
+                            <svg id="simSvg" class="sim-svg" viewBox="0 0 760 552" aria-label="Bản đồ tương tác">
                                 <g id="simGrid"></g>
                                 <polygon points="80,480 452,480 328,345 80,255" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="2.2"/>
                                 <line x1="80" y1="75" x2="452" y2="480" stroke="#ef4444" stroke-width="4.5"/>
@@ -3518,13 +3524,13 @@
                                 <line x1="80" y1="480" x2="726" y2="480" stroke="#122c4a" stroke-width="3"/>
                                 <line x1="80" y1="480" x2="80" y2="25" stroke="#122c4a" stroke-width="3"/>
                                 <line id="sweepLine" x1="80" y1="225" x2="607" y2="480" stroke="#d97706" stroke-width="4.5" stroke-dasharray="10 7"/>
-                                <g font-family="JetBrains Mono" font-size="14" font-weight="800">
+                                <g font-family="JetBrains Mono" font-size="20" font-weight="800">
                                     <circle cx="452" cy="480" r="6" fill="#ef4444"/><text x="460" y="466" fill="#ef4444">A(6;0)</text>
-                                    <circle cx="80" cy="255" r="6" fill="#0284c7"/><text x="92" y="294" fill="#0284c7">C(0;5)</text>
+                                    <circle cx="80" cy="255" r="6" fill="#0284c7"/><text x="94" y="242" fill="#0284c7">C(0;5)</text>
                                     <circle cx="328" cy="345" r="7" fill="#fbbf24" stroke="#122c4a" stroke-width="2"/><text x="352" y="334" fill="#122c4a">B(4;3)</text>
                                 </g>
-                                <text x="400" y="524" font-family="Be Vietnam Pro" font-size="16" font-weight="700" text-anchor="middle">Số giờ cà phê x (giờ)</text>
-                                <text x="20" y="255" font-family="Be Vietnam Pro" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(-90 20 255)">Số trận kéo rank / đá banh y (trận)</text>
+                                <text x="400" y="542" font-family="Be Vietnam Pro" font-size="21" font-weight="800" text-anchor="middle">Số giờ cà phê x (giờ)</text>
+                                <text x="24" y="255" font-family="Be Vietnam Pro" font-size="21" font-weight="800" text-anchor="middle" transform="rotate(-90 24 255)">Số trận kéo rank / đá banh y (trận)</text>
                                 <g id="simPointGroup" style="cursor:grab;">
                                     <circle id="simHalo" cx="328" cy="345" r="24" fill="rgba(245,183,49,0.34)"/>
                                     <circle id="simDot" cx="328" cy="345" r="11" fill="#fbbf24" stroke="#122c4a" stroke-width="3.5"/>
@@ -3532,9 +3538,9 @@
                             </svg>
 
                             <div class="lab-slider-bar">
-                                <span class="mono" style="font-size:15px;font-weight:700;white-space:nowrap;">QUÉT k:</span>
+                                <span class="mono" style="font-size:20px;font-weight:800;white-space:nowrap;">QUÉT k:</span>
                                 <input type="range" id="kSlider" class="k-slider" min="0" max="22" step="1" value="17">
-                                <button type="button" id="playSweepBtn" class="tac-btn" style="padding:8px 16px;font-size:14px;">▶ QUÉT TỰ ĐỘNG</button>
+                                <button type="button" id="playSweepBtn" class="tac-btn" style="padding:10px 18px;font-size:18px;white-space:nowrap;">▶ QUÉT TỰ ĐỘNG</button>
                             </div>
                         </div>
 
@@ -3545,26 +3551,26 @@
                                 </div>
                                 <div style="display:flex;justify-content:space-between;align-items:baseline;">
                                     <div>
-                                        <div class="mono" style="font-size:14px;color:var(--cream-soft);">TỌA ĐỘ (x; y)</div>
+                                        <div class="mono" style="font-size:19px;font-weight:700;color:var(--cream-soft);">TỌA ĐỘ (x; y)</div>
                                         <div class="mono" style="font-size:48px;font-weight:800;" id="dashCoord">(4; 3)</div>
                                     </div>
                                     <div style="text-align:right;">
-                                        <div class="mono" style="font-size:14px;color:var(--cream-soft);">ĐIỂM GẮN KẾT</div>
+                                        <div class="mono" style="font-size:19px;font-weight:700;color:var(--cream-soft);">ĐIỂM GẮN KẾT</div>
                                         <div class="doc-title" style="font-size:80px;color:var(--gold);line-height:0.95;" id="dashScore">17</div>
                                     </div>
                                 </div>
-                                <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(245,239,228,0.16);font-style:italic;font-size:20px;color:var(--cream-soft);" id="dashJoke">“Tọa độ chân ái của tình bạn lớp 12A12 — vừa khít tiền, trọn vẹn sức!”</div>
+                                <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(245,239,228,0.16);font-style:italic;font-size:24px;line-height:1.38;color:var(--cream-soft);" id="dashJoke">“Tọa độ chân ái của tình bạn lớp 12A12 — vừa khít tiền, trọn vẹn sức!”</div>
                             </div>
 
                             <div class="hud-bars">
                                 <div>
-                                    <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:17px;font-weight:700;margin-bottom:8px;">
+                                    <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:21px;font-weight:800;margin-bottom:8px;">
                                         <span>QUỸ ĐEN (≤ 90.000đ)</span><span style="color:var(--crimson);" id="moneyVal">90.000đ / 90.000đ</span>
                                     </div>
                                     <div class="m-track"><div class="m-fill" id="moneyFill" style="width:100%;"></div></div>
                                 </div>
                                 <div>
-                                    <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:17px;font-weight:700;margin-bottom:8px;">
+                                    <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:21px;font-weight:800;margin-bottom:8px;">
                                         <span>NĂNG LƯỢNG (≤ 10 đv NL)</span><span style="color:var(--steel);" id="energyVal">10 / 10 đv NL</span>
                                     </div>
                                     <div class="m-track"><div class="m-fill steel" id="energyFill" style="width:100%;"></div></div>
@@ -3578,7 +3584,7 @@
                                 <button type="button" class="p-btn" data-pt="0,5">C(0;5)</button>
                             </div>
 
-                            <div class="meaning-bar" style="font-family:var(--font-mono);font-size:16px;">
+                            <div class="meaning-bar" style="font-family:var(--font-mono);font-size:20px;">
                                 d₁: 3x + 2y ≤ 18 · d₂: x + 2y ≤ 10<br>
                                 <strong>Thử kéo điểm ra ngoài để xem cảnh báo!</strong>
                             </div>
@@ -3599,8 +3605,8 @@
                     </div>
 
                     <div class="rv d1" style="display:flex;align-items:center;justify-content:space-between;gap:24px;">
-                        <h2 class="doc-title" style="font-size:64px;">So sánh 4 phương án đi chơi</h2>
-                        <button type="button" class="map-btn" id="playCompareBtn" style="background:var(--dark);border-color:var(--dark);color:var(--gold);padding:13px 22px;font-size:16px;white-space:nowrap;">▶ SO SÁNH LẦN LƯỢT</button>
+                        <h2 class="doc-title" style="font-size:70px;">So sánh 4 phương án đi chơi</h2>
+                        <button type="button" class="map-btn" id="playCompareBtn" style="background:var(--dark);border-color:var(--dark);color:var(--gold);padding:14px 24px;font-size:20px;white-space:nowrap;">▶ SO SÁNH LẦN LƯỢT</button>
                     </div>
                     <p class="s8-sub rv d1">
                         Mỗi đỉnh <strong>(x; y)</strong> là 1 cách chia ngày Chủ Nhật: <strong>x giờ cà phê + y trận game</strong> → thay vào hàm <strong>F(x; y) = 2x + 3y</strong> để tìm điểm cao nhất.
@@ -3750,8 +3756,8 @@
                             </div>
                             <div style="text-align:center;">
                                 <div class="doc-title" style="font-size:52px;color:var(--gold);">B(4; 3)</div>
-                                <div class="mono" style="font-size:20px;color:var(--cream-soft);margin-top:6px;">4 giờ cà phê + 3 trận kéo rank</div>
-                                <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center;"><button type="button" class="tac-btn" id="sparkSlide9Btn" style="font-size:16px;padding:12px 26px;">✦ PHÁO SÁNG CHÚC MỪNG</button></div>
+                                <div class="mono" style="font-size:24px;font-weight:700;color:var(--cream-soft);margin-top:6px;">4 giờ cà phê + 3 trận kéo rank</div>
+                                <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center;"><button type="button" class="tac-btn" id="sparkSlide9Btn" style="font-size:20px;padding:13px 28px;">✦ PHÁO SÁNG CHÚC MỪNG</button></div>
                             </div>
                         </div>
                     </div>
@@ -3792,18 +3798,18 @@
 
                         <div class="s11-card rv-zoom d3">
                             <div class="red-pin" style="width:28px;height:28px;top:-14px;"></div>
-                            <div class="mono" style="font-size:17px;color:var(--crimson);font-weight:700;letter-spacing:0.12em;margin-bottom:14px;">CHIẾN DỊCH KHÉP LẠI</div>
-                            <h2 class="doc-title" style="font-size:66px;color:var(--ink);margin-bottom:18px;">Cảm ơn thầy cô<br>&amp; các bạn lớp 12A12!</h2>
-                            <p style="font-size:23px;line-height:1.52;color:var(--ink-soft);margin-bottom:32px;font-style:italic;">
+                            <div class="mono" style="font-size:22px;color:var(--crimson);font-weight:800;letter-spacing:0.08em;margin-bottom:14px;">CHIẾN DỊCH KHÉP LẠI</div>
+                            <h2 class="doc-title" style="font-size:72px;color:var(--ink);margin-bottom:18px;">Cảm ơn thầy cô<br>&amp; các bạn lớp 12A12!</h2>
+                            <p style="font-size:28px;line-height:1.45;color:var(--ink-soft);margin-bottom:26px;font-style:italic;">
                                 “Toán học không chỉ nằm trên giấy — nó giúp cả nhóm đi chơi đúng điệu, không cháy túi, không sập nguồn!”
                             </p>
                             <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
-                                <button type="button" class="tac-btn" id="restartBtn" style="background:var(--crimson);border-color:var(--crimson);color:#fff;padding:16px 36px;font-size:19px;">
+                                <button type="button" class="tac-btn" id="restartBtn" style="background:var(--crimson);border-color:var(--crimson);color:#fff;padding:16px 38px;font-size:23px;">
                                     ↺ XEM LẠI TỪ ĐẦU
                                 </button>
-                                <div id="s11MemeTrigger" style="display:inline-flex;align-items:center;gap:18px;padding:10px 22px 10px 10px;background:#fef3c7;border:3px solid var(--dark);color:var(--ink);font-family:var(--font-mono);font-size:16px;font-weight:800;transform:rotate(-1deg);box-shadow:0 12px 26px rgba(0,0,0,0.16);cursor:pointer;" title="Bấm để bung meme kết!">
+                                <div id="s11MemeTrigger" style="display:inline-flex;align-items:center;gap:18px;padding:10px 22px 10px 10px;background:#fef3c7;border:3px solid var(--dark);color:var(--ink);font-family:var(--font-mono);font-size:20px;font-weight:800;transform:rotate(-1deg);box-shadow:0 12px 26px rgba(0,0,0,0.16);cursor:pointer;" title="Bấm để bung meme kết!">
                                     <img src="memes/cam-on-nghe.jpg" alt="Meme cảm ơn cô và các bạn đã lắng nghe" style="width:162px;height:112px;object-fit:contain;background:#fff;border-radius:6px;border:2.5px solid var(--dark);flex-shrink:0;padding:2px;">
-                                    <span style="text-align:left;line-height:1.38;">Cảm ơn cô &amp; 12A12<br>đã lắng nghe hết mình!<br><small style="color:var(--steel);font-size:12px;">⤢ Bấm để phóng to</small></span>
+                                    <span style="text-align:left;line-height:1.38;">Cảm ơn cô &amp; 12A12<br>đã lắng nghe hết mình!<br><small style="color:var(--steel);font-size:16px;">⤢ Bấm để phóng to</small></span>
                                 </div>
                             </div>
                         </div>
@@ -3896,7 +3902,7 @@
                         <line class="ig-draw" pathLength="100" x1="54" y1="22" x2="234" y2="166" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
                         <line class="ig-draw d2" pathLength="100" x1="54" y1="74" x2="324" y2="166" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
                         <circle class="ig-poly" cx="174" cy="104" r="9" fill="#fbbf24" stroke="#ffffff" stroke-width="3"/>
-                        <text class="ig-poly" x="190" y="96" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#fef08a">B(4; 3) ★</text>
+                        <text class="ig-poly" x="184" y="96" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fef08a">B(4; 3) ★</text>
                     </svg>
                     <div class="intro-kicker">LỚP 12A12 · NĂM HỌC 2026</div>
                     <div class="intro-big-title" style="font-size:108px;">MỘT BÀI TOÁN<br>TỐI ƯU HOÁ</div>
@@ -4589,10 +4595,10 @@
                 vl.setAttribute('stroke', 'rgba(29,94,168,0.15)');
                 simGrid.appendChild(vl);
                 const tx = document.createElementNS(ns, 'text');
-                tx.setAttribute('x', gx(i)); tx.setAttribute('y', OY + 22);
+                tx.setAttribute('x', gx(i)); tx.setAttribute('y', OY + 28);
                 tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('font-family', 'JetBrains Mono');
-                tx.setAttribute('font-size', '13'); tx.setAttribute('font-weight', '700'); tx.textContent = i;
-                simGrid.appendChild(tx);
+                tx.setAttribute('font-size', '18'); tx.setAttribute('font-weight', '800'); tx.textContent = i;
+                if (i > 0) simGrid.appendChild(tx);
 
                 const hl = document.createElementNS(ns, 'line');
                 hl.setAttribute('x1', gx(0)); hl.setAttribute('y1', gy(i));
@@ -4601,9 +4607,9 @@
                 simGrid.appendChild(hl);
                 if (i > 0) {
                     const ty = document.createElementNS(ns, 'text');
-                    ty.setAttribute('x', OX - 12); ty.setAttribute('y', gy(i) + 5);
+                    ty.setAttribute('x', OX - 10); ty.setAttribute('y', gy(i) + 6);
                     ty.setAttribute('text-anchor', 'end'); ty.setAttribute('font-family', 'JetBrains Mono');
-                    ty.setAttribute('font-size', '13'); ty.setAttribute('font-weight', '700'); ty.textContent = i;
+                    ty.setAttribute('font-size', '18'); ty.setAttribute('font-weight', '800'); ty.textContent = i;
                     simGrid.appendChild(ty);
                 }
             }
@@ -5334,7 +5340,7 @@
                     ring.appendChild(chip);
                 });
             };
-            place(outer, outerItems, 825, 425);
+            place(outer, outerItems, 825, 465);
             place(inner, innerItems, 685, 355);
         })();
 
