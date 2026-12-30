@@ -3588,13 +3588,13 @@
                     });
                 }
 
-                // Stamp slam micro-recoil + deep meme boom
+                // Stamp slam micro-recoil + deep meme boom (silent on Slide 8)
                 if (el.querySelector('.stamp') && !reduce) {
                     addSlideTimer(() => {
                         el.classList.remove('stage-recoil');
                         void el.offsetWidth;
                         el.classList.add('stage-recoil');
-                        SFX.boom(0.45);
+                        if (i !== 7) SFX.boom(0.45);
                     }, 1500);
                 }
 
@@ -4092,16 +4092,11 @@
                     const card = cards[idx];
                     card?.classList.add('auto-focus');
                     replayCardMetrics(card);
-                    if (idx === 3) {
-                        SFX.fanfare();
-                        if (btn) btn.textContent = '↻ CHẠY LẠI';
-                    } else {
-                        SFX.step(idx);
-                    }
+                    if (idx === 3 && btn) btn.textContent = '↻ CHẠY LẠI';
                 }, 300 + pos * 2900);
             });
             schedulePipMeme('dinhnoc', 300 + 3 * 2900 + 1100, 'pip-bl', 6800, false, {
-                sfx: 'muoi_diem',
+                sfx: 'silent',
                 tag: 'CHỐT HẠ 4 PHƯƠNG ÁN',
                 title: 'B(4; 3) VÔ ĐỊCH — 17 ĐIỂM!',
                 sub: 'Hơn A(6;0) tận 5đ & C(0;5) tận 2đ!'
@@ -4456,7 +4451,9 @@
                 muoidiem: 'muoi_diem', cam_on: 'this_is_the_end', nhom_tiep: 'this_is_the_end',
                 ualasao: 'vine_boom', like: 'anime_wow'
             };
-            playMemeSound(MEME_KEY_SOUND[key] || 'vine_boom', 0.85);
+            if (!deck || deck.current !== 7) {
+                playMemeSound(MEME_KEY_SOUND[key] || 'vine_boom', 0.85);
+            }
             if (autoCloseMs > 0) {
                 const secTxt = (autoCloseMs / 1000).toFixed(1).replace(/\.0$/, '');
                 if (memeHintBar) memeHintBar.textContent = `Tự đóng sau ${secTxt}s · Bấm hoặc nhấn M / Esc để đóng ngay`;
