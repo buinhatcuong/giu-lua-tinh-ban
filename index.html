@@ -308,7 +308,7 @@
 
         .tl-labels {
             display: grid;
-            grid-template-columns: repeat(10, 1fr);
+            grid-template-columns: repeat(11, 1fr);
             font-family: var(--font-mono);
             font-size: 13px;
             font-weight: 700;
@@ -967,7 +967,7 @@
         .stamp {
             display: inline-block;
             padding: 8px 22px;
-            margin-right: 380px;
+            margin-right: 458px;
             border: 5px solid var(--crimson);
             color: var(--crimson);
             background: rgba(255, 255, 255, 0.92);
@@ -2346,6 +2346,391 @@
             text-align: center;
             position: relative;
         }
+
+        /* ===================================================
+           SLIDE 2: ĐỘI HÌNH 12A12 (DEDICATED TEAM ROSTER)
+           =================================================== */
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px 36px;
+            margin: 18px auto 0;
+            max-width: 1580px;
+            flex: 1;
+            align-content: center;
+        }
+        .member-card {
+            position: relative;
+            width: 472px;
+            background: var(--paper-card);
+            border: 2px solid rgba(15, 76, 129, 0.22);
+            border-top: 9px solid var(--mc, var(--dark));
+            padding: 28px 30px 26px;
+            box-shadow: 0 18px 42px rgba(15, 76, 129, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            transition: transform 0.38s var(--ease-cine), box-shadow 0.38s var(--ease-cine), border-color 0.3s ease;
+        }
+        .member-card:hover {
+            transform: translateY(-10px) rotate(-0.6deg);
+            box-shadow: 0 28px 56px rgba(15, 76, 129, 0.22);
+            border-color: var(--gold);
+        }
+        .mc-num {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--mc, var(--dark));
+            opacity: 0.72;
+        }
+        .mc-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--mc, var(--dark));
+            color: #fff;
+            font-family: var(--font-display);
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 24px rgba(15, 76, 129, 0.24), 0 0 0 3px var(--mc, var(--dark));
+        }
+        .mc-info { min-width: 0; }
+        .mc-tag {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--mc, var(--crimson));
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .mc-name {
+            font-family: var(--font-display);
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--ink);
+            text-transform: uppercase;
+            line-height: 1.08;
+        }
+        .mc-role {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-top: 6px;
+        }
+        .team-footer-note {
+            margin-top: 18px;
+            padding: 14px 26px;
+            background: var(--dark);
+            color: #fff;
+            border-left: 7px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 19px;
+        }
+        .team-footer-note strong { color: var(--gold); }
+
+        /* ===================================================
+           EPIC CINEMATIC TRAILER INTRO OVERLAY (#cineIntro)
+           =================================================== */
+        .cine-intro {
+            position: absolute;
+            inset: 0;
+            z-index: 260;
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px),
+                linear-gradient(rgba(186, 230, 253, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(186, 230, 253, 0.04) 1px, transparent 1px),
+                radial-gradient(ellipse 1100px 720px at 50% 42%, rgba(251, 191, 36, 0.24), transparent 62%),
+                radial-gradient(ellipse 960px 660px at 18% 82%, rgba(56, 189, 248, 0.24), transparent 60%),
+                linear-gradient(135deg, #062140 0%, #0d4375 50%, #0b5d78 100%);
+            background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px, 100% 100%, 100% 100%, 100% 100%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.85s var(--ease-cine);
+        }
+        .cine-intro.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .cine-intro.exiting {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.04);
+            transition: opacity 0.9s ease, transform 0.95s var(--ease-cine);
+        }
+        .intro-rings {
+            position: absolute;
+            width: 980px;
+            height: 980px;
+            opacity: 0.26;
+            pointer-events: none;
+            animation: protractorSpin 90s linear infinite;
+        }
+        .intro-rings-rev {
+            position: absolute;
+            width: 720px;
+            height: 720px;
+            opacity: 0.30;
+            pointer-events: none;
+            animation: introSpinRev 60s linear infinite;
+        }
+        @keyframes introSpinRev {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .intro-flash {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.9), rgba(251, 191, 36, 0.25) 45%, transparent 72%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 12;
+        }
+        .intro-flash.bang {
+            animation: introFlashBang 0.95s ease-out forwards;
+        }
+        @keyframes introFlashBang {
+            0% { opacity: 0; transform: scale(0.6); }
+            18% { opacity: 0.95; transform: scale(1.05); }
+            100% { opacity: 0; transform: scale(1.4); }
+        }
+        .intro-letterbox-top, .intro-letterbox-bot {
+            position: absolute;
+            left: 0; right: 0;
+            height: 54px;
+            background: rgba(4, 17, 34, 0.94);
+            z-index: 14;
+        }
+        .intro-letterbox-top { top: 0; border-bottom: 2px solid rgba(251, 191, 36, 0.45); }
+        .intro-letterbox-bot { bottom: 0; border-top: 2px solid rgba(251, 191, 36, 0.45); }
+
+        .intro-scene {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 90px;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.92);
+            transition: opacity 0.85s var(--ease-cine), transform 1.05s var(--ease-cine);
+            z-index: 6;
+        }
+        .intro-scene.on {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+        .intro-scene.fade-out {
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 0.75s ease, transform 0.85s ease;
+        }
+        .intro-kicker {
+            font-family: var(--font-mono);
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.24em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+        .intro-big-title {
+            font-family: var(--font-display);
+            font-size: 138px;
+            font-weight: 700;
+            line-height: 1.14;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            background: linear-gradient(180deg, #ffffff 0%, #fef08a 52%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 18px 46px rgba(245, 158, 11, 0.42));
+            padding: 18px 8px 14px;
+        }
+        .intro-sub {
+            margin-top: 20px;
+            font-family: var(--font-mono);
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #bae6fd;
+        }
+        .intro-start-btn {
+            margin-top: 42px;
+            padding: 20px 48px;
+            border: 3px solid #fef08a;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #07294d;
+            font-family: var(--font-display);
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 18px 48px rgba(245, 158, 11, 0.50), 0 0 0 8px rgba(251, 191, 36, 0.18);
+            transition: transform 0.22s var(--ease-stamp), box-shadow 0.22s ease;
+        }
+        .intro-start-btn:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 24px 60px rgba(245, 158, 11, 0.65), 0 0 0 12px rgba(251, 191, 36, 0.26);
+        }
+        .intro-skip-link {
+            margin-top: 18px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.72);
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+        .intro-skip-link:hover { color: var(--gold); }
+
+        .intro-coord-ticker {
+            margin-top: 28px;
+            padding: 10px 28px;
+            border: 2px solid rgba(125, 211, 252, 0.55);
+            background: rgba(6, 33, 64, 0.68);
+            font-family: var(--font-mono);
+            font-size: 26px;
+            font-weight: 800;
+            color: #fef08a;
+            letter-spacing: 0.12em;
+        }
+        .intro-cast-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 26px;
+            width: 100%;
+            max-width: 1680px;
+            margin-top: 30px;
+        }
+        .cast-card {
+            background: rgba(255, 255, 255, 0.10);
+            border: 2px solid rgba(254, 240, 138, 0.35);
+            border-top: 7px solid var(--cc, #fbbf24);
+            backdrop-filter: blur(10px);
+            padding: 36px 20px 32px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(68px) scale(0.86);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+            transition: opacity 0.72s var(--ease-cine), transform 0.85s var(--ease-cine), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .cast-card.lit {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            border-color: var(--gold);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.44), 0 0 36px rgba(251, 191, 36, 0.28);
+        }
+        .cast-num {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 800;
+            color: #7dd3fc;
+            letter-spacing: 0.18em;
+            margin-bottom: 18px;
+        }
+        .cast-init {
+            width: 104px;
+            height: 104px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--cc, #fbbf24);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 40px;
+            font-weight: 700;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+        .cast-name {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            line-height: 1.12;
+        }
+        .cast-role {
+            margin-top: 8px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+        }
+        .intro-hud-bar {
+            position: absolute;
+            left: 56px;
+            right: 56px;
+            bottom: 10px;
+            height: 36px;
+            z-index: 16;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 800;
+        }
+        .intro-prog-track {
+            flex: 1;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .intro-prog-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #38bdf8, #fbbf24, #ef4444);
+            transform-origin: 0 50%;
+            transform: scaleX(0);
+        }
+        .intro-ctrl-btn {
+            padding: 5px 14px;
+            border: 1.5px solid rgba(254, 240, 138, 0.55);
+            border-radius: 999px;
+            background: rgba(15, 76, 129, 0.55);
+            color: #fef08a;
+            font: inherit;
+            cursor: pointer;
+            transition: background 0.16s ease, color 0.16s ease;
+        }
+        .intro-ctrl-btn:hover { background: var(--gold); color: #07294d; }
     </style>
 </head>
 <body>
@@ -2358,8 +2743,9 @@
             <!-- Stage-scaled minimal presenter controls -->
             <div class="deck-controls" aria-label="Điều khiển slide">
                 <button class="ctrl-btn" id="prevBtn" type="button" title="Trước (←)">‹</button>
-                <span id="currNum" style="color:var(--gold);min-width:56px;text-align:center;">01/10</span>
+                <span id="currNum" style="color:var(--gold);min-width:56px;text-align:center;">01/11</span>
                 <button class="ctrl-btn" id="nextBtn" type="button" title="Tiếp (→ / Space)">›</button>
+                <button class="ctrl-btn" id="introTopBtn" type="button" title="Phát lại trailer mở màn" style="width:auto;padding:0 11px;font-size:12.5px;font-weight:800;background:rgba(255,255,255,0.20);color:#fef08a;">INTRO</button>
                 <button class="ctrl-btn" id="autoPlayBtn" type="button" title="Tự động chuyển slide (A)" style="font-size:15px;">▶</button>
                 <button class="ctrl-btn" id="sfxBtn" type="button" title="Tắt âm thanh (S)" style="background:rgba(56,189,248,0.28);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                 <button class="ctrl-btn" id="memeTopBtn" type="button" title="Bật meme lớn của slide này (M)" style="width:auto;padding:0 12px;font-size:13px;font-weight:800;background:var(--gold);color:var(--dark);">MEME</button>
@@ -2457,7 +2843,80 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 2: KHAI MẠC CHIẾN DỊCH (MATCHING FRAME 2)
+                 SLIDE 2: ĐỘI HÌNH 12A12 (THÀNH VIÊN NHÓM)
+                 =================================================== -->
+            <section class="slide bg-parchment" data-theme="light" aria-label="Thành viên nhóm thuyết trình">
+                <div class="ghost-watermark">12A12</div>
+                <div class="pad">
+                    <div class="header-row">
+                        <div class="kicker">ĐỘI HÌNH THỰC HIỆN · LỚP 12A12</div>
+                        <div class="stamp">5 THÀNH VIÊN</div>
+                    </div>
+
+                    <div class="rv d1">
+                        <h2 class="doc-title" style="font-size:66px;color:var(--ink);">Thành viên nhóm thuyết trình</h2>
+                        <p style="font-size:21px;color:var(--ink-soft);margin-top:8px;">
+                            Toán 12 · Chuyên đề 2 · Bài 3 — <strong>Chiến dịch “Giữ lửa tình bạn”</strong> (bấm phím <span class="mono" style="background:rgba(15,76,129,0.1);padding:2px 8px;border-radius:4px;font-weight:700;">E</span> nếu muốn ghi thêm vai trò)
+                        </p>
+                    </div>
+
+                    <div class="team-grid">
+                        <div class="member-card rv-zoom d2" style="--mc:#ef4444;">
+                            <div class="mc-num">01</div>
+                            <div class="mc-avatar">NC</div>
+                            <div class="mc-info">
+                                <div class="mc-tag">Thành viên 01</div>
+                                <div class="mc-name">Nhật Cường</div>
+                                <div class="mc-role">Thành viên · Lớp 12A12</div>
+                            </div>
+                        </div>
+                        <div class="member-card rv-zoom d3" style="--mc:#0284c7;">
+                            <div class="mc-num">02</div>
+                            <div class="mc-avatar">AT</div>
+                            <div class="mc-info">
+                                <div class="mc-tag">Thành viên 02</div>
+                                <div class="mc-name">Mai Anh Thư</div>
+                                <div class="mc-role">Thành viên · Lớp 12A12</div>
+                            </div>
+                        </div>
+                        <div class="member-card rv-zoom d4" style="--mc:#d97706;">
+                            <div class="mc-num">03</div>
+                            <div class="mc-avatar">PT</div>
+                            <div class="mc-info">
+                                <div class="mc-tag">Thành viên 03</div>
+                                <div class="mc-name">Phương Thảo</div>
+                                <div class="mc-role">Thành viên · Lớp 12A12</div>
+                            </div>
+                        </div>
+                        <div class="member-card rv-zoom d5" style="--mc:#059669;">
+                            <div class="mc-num">04</div>
+                            <div class="mc-avatar">MT</div>
+                            <div class="mc-info">
+                                <div class="mc-tag">Thành viên 04</div>
+                                <div class="mc-name">Minh Trí</div>
+                                <div class="mc-role">Thành viên · Lớp 12A12</div>
+                            </div>
+                        </div>
+                        <div class="member-card rv-zoom d6" style="--mc:#0f4c81;">
+                            <div class="mc-num">05</div>
+                            <div class="mc-avatar">KT</div>
+                            <div class="mc-info">
+                                <div class="mc-tag">Thành viên 05</div>
+                                <div class="mc-name">Kim Thuỳ</div>
+                                <div class="mc-role">Thành viên · Lớp 12A12</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-footer-note rv d6">
+                        <span><strong>CẢ NHÓM CÙNG ĐỒNG HÀNH:</strong> Toán 12 — Quy hoạch tuyến tính hai ẩn ứng dụng thực tế.</span>
+                        <button type="button" id="replayIntroSlide2Btn" class="tac-btn" style="padding:8px 18px;font-size:14px;">↺ PHÁT LẠI INTRO</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 3: KHAI MẠC CHIẾN DỊCH (MATCHING FRAME 2)
                  =================================================== -->
             <section class="slide bg-parchment" data-theme="light" aria-label="Bối cảnh chiến dịch">
                 <div class="ghost-watermark">KHAI MẠC</div>
@@ -3210,6 +3669,99 @@
                 </div>
                 <div class="tl-labels" id="tlLabels"></div>
             </div>
+
+            <!-- EPIC CINEMATIC TRAILER INTRO OVERLAY -->
+            <div class="cine-intro" id="cineIntro" aria-hidden="true">
+                <div class="intro-letterbox-top"></div>
+                <div class="intro-letterbox-bot"></div>
+                <div class="intro-flash" id="introFlash"></div>
+
+                <svg class="intro-rings" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+                    <circle cx="300" cy="300" r="286" stroke="#fbbf24" stroke-width="2" stroke-dasharray="10 12"/>
+                    <circle cx="300" cy="300" r="240" stroke="#7dd3fc" stroke-width="1.5"/>
+                    <line x1="300" y1="0" x2="300" y2="600" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="6 8"/>
+                    <line x1="0" y1="300" x2="600" y2="300" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="6 8"/>
+                    <polygon points="300,28 536,436 64,436" stroke="#fef08a" stroke-width="1.5" opacity="0.5"/>
+                </svg>
+                <svg class="intro-rings-rev" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                    <circle cx="200" cy="200" r="186" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="4 8"/>
+                    <circle cx="200" cy="200" r="136" stroke="#fbbf24" stroke-width="1.6"/>
+                </svg>
+
+                <!-- Theater Start Gate (Unlocks cinematic audio cleanly!) -->
+                <div class="intro-scene on" id="introGate">
+                    <div class="intro-kicker">TOÁN 12 · CHUYÊN ĐỀ 2 · BÀI 3 · LỚP 12A12</div>
+                    <div class="intro-big-title" style="font-size:122px;">GIỮ LỬA<br>TÌNH BẠN</div>
+                    <div class="intro-sub">NHẬT CƯỜNG · MAI ANH THƯ · PHƯƠNG THẢO · MINH TRÍ · KIM THUỲ</div>
+                    <button type="button" class="intro-start-btn" id="introStartBtn">▶ KHỞI CHIẾU INTRO</button>
+                    <button type="button" class="intro-skip-link" id="introGateSkip">Bỏ qua vào thẳng slide →</button>
+                </div>
+
+                <!-- Act 1: Blueprint Ignition -->
+                <div class="intro-scene" id="introAct1">
+                    <div class="intro-kicker">LỚP 12A12 · NĂM HỌC 2026</div>
+                    <div class="intro-big-title" style="font-size:112px;">MỘT BÀI TOÁN<br>TỐI ƯU HOÁ</div>
+                    <div class="intro-coord-ticker" id="introTicker">O(0; 0) → A(6; 0) → C(0; 5) → B(4; 3) ★</div>
+                </div>
+
+                <!-- Act 2: Main Title Slam -->
+                <div class="intro-scene" id="introAct2">
+                    <div class="intro-kicker">CHIẾN DỊCH NGÀY CHỦ NHẬT</div>
+                    <div class="intro-big-title" style="font-size:146px;">GIỮ LỬA<br>TÌNH BẠN</div>
+                    <div class="intro-sub">QUY HOẠCH TUYẾN TÍNH HAI ẨN · 90.000đ → 17 ĐIỂM</div>
+                </div>
+
+                <!-- Act 3: Member Credits Parade -->
+                <div class="intro-scene" id="introAct3">
+                    <div class="intro-kicker">ĐỘI HÌNH THỰC HIỆN · LỚP 12A12</div>
+                    <div style="font-family:var(--font-display);font-size:66px;font-weight:700;text-transform:uppercase;color:#fff;letter-spacing:0.04em;">5 THÀNH VIÊN NHÓM</div>
+                    <div class="intro-cast-row" id="introCastRow">
+                        <div class="cast-card" style="--cc:#ef4444;">
+                            <div class="cast-num">01 / 05</div>
+                            <div class="cast-init">NC</div>
+                            <div class="cast-name">Nhật Cường</div>
+                            <div class="cast-role">LỚP 12A12</div>
+                        </div>
+                        <div class="cast-card" style="--cc:#0284c7;">
+                            <div class="cast-num">02 / 05</div>
+                            <div class="cast-init">AT</div>
+                            <div class="cast-name">Mai Anh Thư</div>
+                            <div class="cast-role">LỚP 12A12</div>
+                        </div>
+                        <div class="cast-card" style="--cc:#d97706;">
+                            <div class="cast-num">03 / 05</div>
+                            <div class="cast-init">PT</div>
+                            <div class="cast-name">Phương Thảo</div>
+                            <div class="cast-role">LỚP 12A12</div>
+                        </div>
+                        <div class="cast-card" style="--cc:#059669;">
+                            <div class="cast-num">04 / 05</div>
+                            <div class="cast-init">MT</div>
+                            <div class="cast-name">Minh Trí</div>
+                            <div class="cast-role">LỚP 12A12</div>
+                        </div>
+                        <div class="cast-card" style="--cc:#0f4c81;">
+                            <div class="cast-num">05 / 05</div>
+                            <div class="cast-init">KT</div>
+                            <div class="cast-name">Kim Thuỳ</div>
+                            <div class="cast-role">LỚP 12A12</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Act 4: Ready to Launch -->
+                <div class="intro-scene" id="introAct4">
+                    <div class="intro-kicker">TẤT CẢ ĐÃ SẴN SÀNG</div>
+                    <div class="intro-big-title" style="font-size:128px;">BẮT ĐẦU<br>THUYẾT TRÌNH!</div>
+                </div>
+
+                <div class="intro-hud-bar" id="introHudBar" style="display:none;">
+                    <span style="color:#fef08a;letter-spacing:0.12em;">TRAILER · 12A12</span>
+                    <div class="intro-prog-track"><div class="intro-prog-fill" id="introProgFill"></div></div>
+                    <button type="button" class="intro-ctrl-btn" id="introReplayBtn">↺ PHÁT LẠI</button>
+                    <button type="button" class="intro-ctrl-btn" id="introSkipBtn">BỎ QUA (Esc)</button>
+                </div>
+            </div>
         </main>
     </div>
 
@@ -3382,8 +3934,8 @@
         /* ===================================================
            3. MAIN PRESENTATION CONTROLLER + MORPH TIMELINE
            =================================================== */
-        const labels = ['MỞ MÀN', 'BỐI CẢNH', 'SỐ LIỆU', 'HỆ BPT', 'MỤC TIÊU', 'BẢN ĐỒ', 'TÁC CHIẾN', '4 ĐỈNH', 'ĐẠI THẮNG', 'KẾT'];
-        const SLIDE_DURATIONS = [12000, 13000, 13000, 14500, 12000, 19000, 19000, 19500, 14500, 13000];
+        const labels = ['MỞ MÀN', 'NHÓM', 'BỐI CẢNH', 'SỐ LIỆU', 'HỆ BPT', 'MỤC TIÊU', 'BẢN ĐỒ', 'TÁC CHIẾN', '4 ĐỈNH', 'ĐẠI THẮNG', 'KẾT'];
+        const SLIDE_DURATIONS = [12000, 12000, 13000, 13000, 14500, 12000, 19000, 19000, 19500, 14500, 13000];
         let slideTimers = [];
         function addSlideTimer(fn, ms) {
             const id = setTimeout(fn, ms);
@@ -3542,21 +4094,21 @@
 
                 // Presenter-paced by default: stay calm until user clicks a run button!
                 // (Only auto-play sequences when full-deck Auto-Play mode is explicitly turned ON.)
-                if (i === 3) {
+                if (i === 4) {
                     setSimpState(false, false);
                     if (!reduce) {
                         playDivideEquationSequence(true);
                     }
                 }
 
-                if (i === 5) {
+                if (i === 6) {
                     setGraphStep(reduce ? 4 : 0, !reduce);
                     if (this.autoPlaying && !reduce) {
                         addSlideTimer(() => playMapSequence(), 1500);
                     }
                 }
 
-                if (i === 6) {
+                if (i === 7) {
                     simCurX = 0; simCurY = 0;
                     updateSim(0, 0, true, false);
                     if (this.autoPlaying && !reduce) {
@@ -3564,21 +4116,21 @@
                     }
                 }
 
-                if (i === 7) {
+                if (i === 8) {
                     el.querySelectorAll('.reel-card').forEach(c => c.classList.remove('auto-focus'));
                     if (this.autoPlaying && !reduce) {
                         addSlideTimer(() => playCompareSequence(), 1600);
                     }
                 }
 
-                if (i === 8 && !reduce) {
+                if (i === 9 && !reduce) {
                     addSlideTimer(() => {
                         fireGoldSparks(1465, 360, 72, 96);
                         SFX.fanfare();
                     }, 3400);
                 }
 
-                if (i === 9 && !reduce) {
+                if (i === 10 && !reduce) {
                     addSlideTimer(() => playMemeSound('this_is_the_end', 0.85, 7000), 1600);
                     schedulePipMeme('nhom_tiep', 4200, 'pip-bl', 7500, false, {
                         sfx: 'silent',
@@ -3588,13 +4140,13 @@
                     });
                 }
 
-                // Stamp slam micro-recoil + deep meme boom (silent on Slide 8)
+                // Stamp slam micro-recoil + deep meme boom (silent on Slide 9: 4 ĐỈNH)
                 if (el.querySelector('.stamp') && !reduce) {
                     addSlideTimer(() => {
                         el.classList.remove('stage-recoil');
                         void el.offsetWidth;
                         el.classList.add('stage-recoil');
-                        if (i !== 7) SFX.boom(0.45);
+                        if (i !== 8) SFX.boom(0.45);
                     }, 1500);
                 }
 
@@ -3659,6 +4211,7 @@
                     else document.exitFullscreen?.();
                 };
                 document.addEventListener('keydown', (e) => {
+                    if (typeof introActive !== 'undefined' && introActive) return;
                     if (e.target.getAttribute('contenteditable') === 'true' || e.target.tagName === 'INPUT') return;
                     if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); this.next(); }
                     else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.prev(); }
@@ -3671,6 +4224,7 @@
                     else if (e.key === 'f' || e.key === 'F') this.fsBtn.click();
                 });
                 window.addEventListener('wheel', (e) => {
+                    if (typeof introActive !== 'undefined' && introActive) return;
                     if (this.wheelLock || Math.abs(e.deltaY) < 42 || document.body.classList.contains('editing')) return;
                     this.wheelLock = true;
                     if (e.deltaY > 0) this.next(); else this.prev();
@@ -4047,7 +4601,7 @@
            =================================================== */
         const EDIT_KEY = 'giu-lua-math-atlas-v6';
         const hz = document.querySelector('.edit-hotzone'), et = document.getElementById('editToggle');
-        const es = 'h1, h2, h3, p, .s1-lead, .s2-quote-text, .s9-joke, .meaning-bar';
+        const es = 'h1, h2, h3, p, .s1-lead, .s2-quote-text, .s9-joke, .meaning-bar, .mc-name, .mc-role';
         let ed = false, ht = null;
         function toggleEd() {
             ed = !ed;
@@ -4320,7 +4874,7 @@
                 sfxBtn.title = sfxEnabled ? 'Tắt âm thanh (S)' : 'Bật âm thanh (S)';
             }
             if (sfxEnabled) playMemeSound('vine_boom', 0.72);
-            else stopAllMemeSounds();
+            else { stopAllMemeSounds(); if (typeof stopIntroScore === 'function') stopIntroScore(); }
         }
         sfxBtn?.addEventListener('click', toggleSfx);
 
@@ -4364,15 +4918,16 @@
         // Exact slide-matched memes & captions so pressing M ALWAYS matches the slide you are on!
         const SLIDE_DEFAULT_MEME_SPEC = [
             { key: 'dinhnoc',   opts: { tag: 'CHIẾN DỊCH 12A12', title: '90.000Đ — 17 ĐIỂM!',    sub: 'Bí kíp tối ưu ngày Chủ Nhật — vừa khít ví, trọn vẹn sức!' } }, // S1
-            { key: 'het_vi',    opts: { tag: 'BỐI CẢNH CHỦ NHẬT', title: 'CÒN ĐÚNG 90.000Đ &amp; 10 ĐV NL!', sub: 'Đi cà phê hay kéo rank? Tính kỹ kẻo cháy túi!' } }, // S2
-            null, // S3 (meme removed per user request)
+            null, // S2 (Team roster slide)
+            { key: 'het_vi',    opts: { tag: 'BỐI CẢNH CHỦ NHẬT', title: 'CÒN ĐÚNG 90.000Đ &amp; 10 ĐV NL!', sub: 'Đi cà phê hay kéo rank? Tính kỹ kẻo cháy túi!' } }, // S3
             null, // S4 (meme removed per user request)
-            { key: 'ualasao',   opts: null }, // S5
-            null, // S6 (meme removed per user request)
+            null, // S5 (meme removed per user request)
+            { key: 'ualasao',   opts: null }, // S6
             null, // S7 (meme removed per user request)
-            { key: 'dinhnoc',   opts: { tag: 'CHỐT HẠ 4 PHƯƠNG ÁN', title: 'B(4; 3) VÔ ĐỊCH — 17 ĐIỂM!', sub: 'Hơn A(6; 0) tận 5 điểm &amp; hơn C(0; 5) tận 2 điểm!' } }, // S8
-            null, // S9 (meme removed per user request)
-            { key: 'cam_on',    opts: null }  // S10 (overridden by PIP nhom_tiep when PIP is open!)
+            null, // S8 (meme removed per user request)
+            { key: 'dinhnoc',   opts: { tag: 'CHỐT HẠ 4 PHƯƠNG ÁN', title: 'B(4; 3) VÔ ĐỊCH — 17 ĐIỂM!', sub: 'Hơn A(6; 0) tận 5 điểm &amp; hơn C(0; 5) tận 2 điểm!' } }, // S9 (4 ĐỈNH - silent!)
+            null, // S10 (meme removed per user request)
+            { key: 'cam_on',    opts: null }  // S11 (overridden by PIP nhom_tiep when PIP is open!)
         ];
 
         function openMemePip(key, posClass = 'pip-br', autoCloseMs = 4200, isAlert = false, customOpts = null) {
@@ -4451,7 +5006,7 @@
                 muoidiem: 'muoi_diem', cam_on: 'this_is_the_end', nhom_tiep: 'this_is_the_end',
                 ualasao: 'vine_boom', like: 'anime_wow'
             };
-            if (!deck || deck.current !== 7) {
+            if (!deck || deck.current !== 8) {
                 playMemeSound(MEME_KEY_SOUND[key] || 'vine_boom', 0.85);
             }
             if (autoCloseMs > 0) {
@@ -4529,8 +5084,275 @@
             SFX.fanfare();
         });
 
-        // Boot deck!
+        /* ===================================================
+           EPIC CINEMATIC TRAILER INTRO + WEB AUDIO SCORE
+           =================================================== */
+        const cineIntro = document.getElementById('cineIntro');
+        const introGate = document.getElementById('introGate');
+        const introAct1 = document.getElementById('introAct1');
+        const introAct2 = document.getElementById('introAct2');
+        const introAct3 = document.getElementById('introAct3');
+        const introAct4 = document.getElementById('introAct4');
+        const introFlash = document.getElementById('introFlash');
+        const introHudBar = document.getElementById('introHudBar');
+        const introProgFill = document.getElementById('introProgFill');
+        const introCastCards = Array.from(document.querySelectorAll('#introCastRow .cast-card'));
+        const introTicker = document.getElementById('introTicker');
+        let introTimers = [];
+        let introNodes = [];
+        let introActive = false;
+
+        function clearIntroTimers() {
+            introTimers.forEach(clearTimeout);
+            introTimers = [];
+        }
+        function addIntroTimer(fn, ms) {
+            const id = setTimeout(fn, ms);
+            introTimers.push(id);
+            return id;
+        }
+        function stopIntroScore() {
+            introNodes.forEach(n => {
+                try { n.stop?.(); } catch (_) {}
+                try { n.disconnect?.(); } catch (_) {}
+            });
+            introNodes = [];
+        }
+
+        function playIntroScore() {
+            stopIntroScore();
+            if (!sfxEnabled) return;
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const t0 = ctx.currentTime + 0.04;
+            const master = ctx.createGain();
+            master.gain.setValueAtTime(0.32, t0);
+            master.connect(ctx.destination);
+            introNodes.push(master);
+
+            // Helper: warm brass/string pad chord
+            const pad = (freq, start, dur, vol, type = 'sawtooth', fStart = 280, fPeak = 1350) => {
+                const o = ctx.createOscillator();
+                const flt = ctx.createBiquadFilter();
+                const g = ctx.createGain();
+                o.type = type;
+                o.frequency.setValueAtTime(freq, t0 + start);
+                flt.type = 'lowpass';
+                flt.frequency.setValueAtTime(fStart, t0 + start);
+                flt.frequency.exponentialRampToValueAtTime(fPeak, t0 + start + Math.min(dur * 0.45, 1.4));
+                flt.frequency.exponentialRampToValueAtTime(Math.max(180, fStart * 0.9), t0 + start + dur);
+                g.gain.setValueAtTime(0.0001, t0 + start);
+                g.gain.linearRampToValueAtTime(vol, t0 + start + 0.08);
+                g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+                o.connect(flt); flt.connect(g); g.connect(master);
+                o.start(t0 + start); o.stop(t0 + start + dur + 0.06);
+                introNodes.push(o, g);
+            };
+            // Helper: cinematic timpani/sub-drop
+            const subHit = (start, f0 = 115, f1 = 36, dur = 1.1, vol = 0.52) => {
+                const o = ctx.createOscillator();
+                const g = ctx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(f0, t0 + start);
+                o.frequency.exponentialRampToValueAtTime(f1, t0 + start + dur);
+                g.gain.setValueAtTime(0.0001, t0 + start);
+                g.gain.linearRampToValueAtTime(vol, t0 + start + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+                o.connect(g); g.connect(master);
+                o.start(t0 + start); o.stop(t0 + start + dur + 0.05);
+                introNodes.push(o, g);
+            };
+            // Helper: noise swell riser
+            const riser = (start, dur, vol = 0.20) => {
+                const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+                const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+                const src = ctx.createBufferSource();
+                src.buffer = buf;
+                const flt = ctx.createBiquadFilter();
+                flt.type = 'bandpass';
+                flt.Q.value = 1.8;
+                flt.frequency.setValueAtTime(180, t0 + start);
+                flt.frequency.exponentialRampToValueAtTime(3200, t0 + start + dur);
+                const g = ctx.createGain();
+                g.gain.setValueAtTime(0.0001, t0 + start);
+                g.gain.exponentialRampToValueAtTime(vol, t0 + start + dur * 0.92);
+                g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+                src.connect(flt); flt.connect(g); g.connect(master);
+                src.start(t0 + start); src.stop(t0 + start + dur + 0.05);
+                introNodes.push(src, g);
+            };
+            // Helper: crystal member chime
+            const chime = (freq, start, dur = 1.1, vol = 0.24) => {
+                [1, 2].forEach((m, idx) => {
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.type = idx === 0 ? 'triangle' : 'sine';
+                    o.frequency.setValueAtTime(freq * m, t0 + start);
+                    g.gain.setValueAtTime(0.0001, t0 + start);
+                    g.gain.linearRampToValueAtTime(vol * (idx === 0 ? 1 : 0.4), t0 + start + 0.015);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+                    o.connect(g); g.connect(master);
+                    o.start(t0 + start); o.stop(t0 + start + dur + 0.04);
+                    introNodes.push(o, g);
+                });
+            };
+
+            // Act 1 (0.0s - 3.0s): Blueprint tension heartbeat + high shimmering drone + riser
+            subHit(0.05, 82, 40, 0.9, 0.42);
+            subHit(1.05, 82, 40, 0.85, 0.36);
+            subHit(2.05, 90, 42, 0.85, 0.42);
+            pad(146.83, 0.0, 3.0, 0.14, 'sawtooth', 220, 620); // D3
+            pad(220.00, 0.0, 3.0, 0.12, 'triangle', 400, 900); // A3
+            riser(1.15, 1.85, 0.18);
+
+            // Act 2 (3.0s - 6.2s): MASSIVE BRASS BRAAM TITLE SLAM!
+            subHit(3.0, 130, 34, 2.2, 0.68);
+            pad(73.42,  3.0, 3.1, 0.24, 'sawtooth', 200, 1450); // D2
+            pad(110.00, 3.0, 3.1, 0.18, 'sawtooth', 260, 1550); // A2
+            pad(146.83, 3.0, 3.1, 0.18, 'sawtooth', 320, 1800); // D3
+            pad(293.66, 3.05, 2.9, 0.12, 'triangle', 600, 2200); // D4
+            pad(440.00, 3.10, 2.8, 0.10, 'sine', 900, 2600);     // A4
+
+            // Act 3 (6.2s - 11.8s): Warm pad + 5 crystal member chimes
+            pad(146.83, 6.1, 5.7, 0.14, 'sawtooth', 300, 950);
+            pad(185.00, 6.1, 5.7, 0.10, 'triangle', 420, 1100); // F#3
+            pad(220.00, 6.1, 5.7, 0.10, 'triangle', 480, 1200); // A3
+            [587.33, 659.25, 739.99, 880.00, 1174.66].forEach((f, idx) => {
+                chime(f, 6.3 + idx * 0.9, 1.35, 0.24);
+                subHit(6.3 + idx * 0.9, 98, 42, 0.45, 0.20);
+            });
+            riser(10.6, 1.4, 0.20);
+
+            // Act 4 (12.0s - 14.0s): Grand D-Major-9th triumphant finale chord!
+            subHit(12.0, 138, 36, 2.0, 0.58);
+            [146.83, 185.00, 220.00, 277.18, 329.63, 440.00].forEach((f, i) => {
+                pad(f, 12.0, 2.4, i < 2 ? 0.16 : 0.11, i < 3 ? 'sawtooth' : 'triangle', 450, 2200);
+            });
+        }
+
+        function setIntroScene(activeEl) {
+            [introGate, introAct1, introAct2, introAct3, introAct4].forEach(s => {
+                if (!s) return;
+                if (s === activeEl) {
+                    s.classList.remove('fade-out');
+                    s.classList.add('on');
+                } else {
+                    if (s.classList.contains('on')) s.classList.add('fade-out');
+                    s.classList.remove('on');
+                }
+            });
+        }
+
+        function triggerIntroFlash() {
+            if (!introFlash) return;
+            introFlash.classList.remove('bang');
+            void introFlash.offsetWidth;
+            introFlash.classList.add('bang');
+        }
+
+        function showIntroGate() {
+            if (!cineIntro) return;
+            clearIntroTimers();
+            stopIntroScore();
+            introActive = true;
+            introHudBar.style.display = 'none';
+            introCastCards.forEach(c => c.classList.remove('lit'));
+            cineIntro.classList.remove('exiting');
+            cineIntro.classList.add('show');
+            cineIntro.setAttribute('aria-hidden', 'false');
+            setIntroScene(introGate);
+        }
+
+        function runIntroTrailer() {
+            if (!cineIntro) return;
+            clearIntroTimers();
+            stopIntroScore();
+            deck?.stopAutoPlay();
+            introActive = true;
+            cineIntro.classList.remove('exiting');
+            cineIntro.classList.add('show');
+            cineIntro.setAttribute('aria-hidden', 'false');
+            introCastCards.forEach(c => c.classList.remove('lit'));
+            introHudBar.style.display = 'flex';
+            introProgFill.style.transition = 'none';
+            introProgFill.style.transform = 'scaleX(0)';
+            void introProgFill.offsetWidth;
+            introProgFill.style.transition = 'transform 14000ms linear';
+            introProgFill.style.transform = 'scaleX(1)';
+
+            playIntroScore();
+
+            // Act 1: 0.0s - 3.0s
+            setIntroScene(introAct1);
+            const coords = ['O(0; 0) → 0 điểm', 'A(6; 0) → 12 điểm', 'C(0; 5) → 15 điểm', 'B(4; 3) → 17 ĐIỂM ★'];
+            coords.forEach((txt, idx) => {
+                addIntroTimer(() => { if (introTicker) introTicker.textContent = txt; }, idx * 650);
+            });
+
+            // Act 2: 3.0s - 6.2s (Title Slam!)
+            addIntroTimer(() => {
+                triggerIntroFlash();
+                fireGoldSparks(960, 500, 95, 110);
+                setIntroScene(introAct2);
+            }, 3000);
+
+            // Act 3: 6.2s - 12.0s (5 Member Cards Parade!)
+            addIntroTimer(() => {
+                setIntroScene(introAct3);
+            }, 6150);
+            introCastCards.forEach((card, idx) => {
+                addIntroTimer(() => {
+                    card.classList.add('lit');
+                    const xs = [320, 640, 960, 1280, 1600];
+                    fireGoldSparks(xs[idx], 560, 26, 20);
+                }, 6300 + idx * 900);
+            });
+
+            // Act 4: 12.0s - 14.0s (Grand Finale!)
+            addIntroTimer(() => {
+                triggerIntroFlash();
+                fireGoldSparks(960, 480, 110, 90);
+                setIntroScene(introAct4);
+            }, 12000);
+
+            // Seamless Curtain Lift into Slide 01/11!
+            addIntroTimer(() => exitIntro(false), 14000);
+        }
+
+        function exitIntro(immediate = false) {
+            if (!cineIntro) return;
+            clearIntroTimers();
+            if (immediate) stopIntroScore();
+            else setTimeout(stopIntroScore, 950);
+            introActive = false;
+            cineIntro.classList.add('exiting');
+            cineIntro.setAttribute('aria-hidden', 'true');
+            setTimeout(() => {
+                cineIntro.classList.remove('show', 'exiting');
+                introHudBar.style.display = 'none';
+            }, immediate ? 260 : 900);
+        }
+
+        document.getElementById('introStartBtn')?.addEventListener('click', runIntroTrailer);
+        document.getElementById('introGateSkip')?.addEventListener('click', () => exitIntro(true));
+        document.getElementById('introSkipBtn')?.addEventListener('click', () => exitIntro(true));
+        document.getElementById('introReplayBtn')?.addEventListener('click', runIntroTrailer);
+        document.getElementById('introTopBtn')?.addEventListener('click', runIntroTrailer);
+        document.getElementById('replayIntroSlide2Btn')?.addEventListener('click', runIntroTrailer);
+        document.addEventListener('keydown', (e) => {
+            if (introActive && e.key === 'Escape') exitIntro(true);
+            else if (introActive && (e.key === ' ' || e.key === 'Enter')) {
+                if (introGate.classList.contains('on')) { e.preventDefault(); runIntroTrailer(); }
+            }
+        });
+
+        // Boot deck! Show intro theater gate on default opening (skip when deep-linked via ?slide=N or #slide=N)
         var deck = new CineDeck();
+        if (!window.location.search.includes('slide=') && !window.location.hash.includes('slide=')) {
+            showIntroGate();
+        }
     </script>
 </body>
 </html>
