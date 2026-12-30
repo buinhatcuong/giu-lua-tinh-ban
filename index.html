@@ -596,12 +596,15 @@
                 rgba(10, 42, 74, 0.72);
             backdrop-filter: blur(4px);
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.25s ease, visibility 0s linear 0.25s;
         }
         .meme-stage.open {
             opacity: 1;
+            visibility: visible;
             pointer-events: auto;
+            transition: opacity 0.25s ease, visibility 0s linear 0s;
         }
         .meme-pop-card {
             position: relative;
@@ -721,19 +724,25 @@
             box-shadow: 0 22px 54px rgba(7, 30, 56, 0.50), 0 0 0 5px var(--dark);
             text-align: left;
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
             transform: scale(0.28) rotate(-6deg) translateY(36px);
-            transition: opacity 0.18s ease;
+            transition: opacity 0.18s ease, visibility 0s linear 0.18s;
         }
         .meme-pip.pip-bl { left: 82px; bottom: 96px; --pip-rot: -0.9deg; }
         .meme-pip.pip-br { right: 74px; bottom: 96px; --pip-rot: 0.9deg; }
         .meme-pip.pip-tr { right: 74px; top: 96px; --pip-rot: 1.2deg; }
         .meme-pip.open {
             opacity: 1;
+            visibility: visible;
             pointer-events: auto;
+            transition: opacity 0.18s ease, visibility 0s linear 0s;
             animation: pipSlamIn 0.88s cubic-bezier(0.16, 1.36, 0.34, 1) forwards;
         }
         .meme-pip.open.is-alert {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
             border-color: var(--crimson);
             box-shadow: 0 22px 54px rgba(185, 28, 28, 0.48), 0 0 0 5px var(--crimson-dark);
             animation: pipSlamIn 0.78s cubic-bezier(0.16, 1.36, 0.34, 1) forwards, pipShake 0.55s ease 0.78s 2;
@@ -2460,7 +2469,8 @@
                 linear-gradient(135deg, #062140 0%, #0d4375 50%, #0b5d78 100%);
             background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px, 100% 100%, 100% 100%, 100% 100%;
             color: #fff;
-            display: flex;
+            display: none;
+            visibility: hidden;
             align-items: center;
             justify-content: center;
             opacity: 0;
@@ -2468,10 +2478,14 @@
             transition: opacity 0.85s var(--ease-cine);
         }
         .cine-intro.show {
+            display: flex;
+            visibility: visible;
             opacity: 1;
             pointer-events: auto;
         }
         .cine-intro.exiting {
+            display: flex;
+            visibility: visible;
             opacity: 0;
             pointer-events: none;
             transform: scale(1.04);
@@ -2538,7 +2552,7 @@
             transition: opacity 0.85s var(--ease-cine), transform 1.05s var(--ease-cine);
             z-index: 6;
         }
-        .intro-scene.on {
+        .cine-intro.show .intro-scene.on {
             opacity: 1;
             pointer-events: auto;
             transform: scale(1);
@@ -3689,7 +3703,7 @@
                 </svg>
 
                 <!-- Theater Start Gate (Unlocks cinematic audio cleanly!) -->
-                <div class="intro-scene on" id="introGate">
+                <div class="intro-scene" id="introGate">
                     <div class="intro-kicker">TOÁN 12 · CHUYÊN ĐỀ 2 · BÀI 3 · LỚP 12A12</div>
                     <div class="intro-big-title" style="font-size:122px;">GIỮ LỬA<br>TÌNH BẠN</div>
                     <div class="intro-sub">NHẬT CƯỜNG · MAI ANH THƯ · PHƯƠNG THẢO · MINH TRÍ · KIM THUỲ</div>
@@ -5103,10 +5117,13 @@
         let introTimers = [];
         let introNodes = [];
         let introActive = false;
+        let introExitTimer = null;
 
         function clearIntroTimers() {
             introTimers.forEach(clearTimeout);
             introTimers = [];
+            clearTimeout(introExitTimer);
+            introExitTimer = null;
         }
         function addIntroTimer(fn, ms) {
             const id = setTimeout(fn, ms);
@@ -5327,14 +5344,21 @@
             if (!cineIntro) return;
             clearIntroTimers();
             if (immediate) stopIntroScore();
-            else setTimeout(stopIntroScore, 950);
             introActive = false;
-            cineIntro.classList.add('exiting');
-            cineIntro.setAttribute('aria-hidden', 'true');
-            setTimeout(() => {
+            [introGate, introAct1, introAct2, introAct3, introAct4].forEach(s => s?.classList.remove('on', 'fade-out'));
+            introHudBar.style.display = 'none';
+            if (immediate) {
                 cineIntro.classList.remove('show', 'exiting');
-                introHudBar.style.display = 'none';
-            }, immediate ? 260 : 900);
+                cineIntro.setAttribute('aria-hidden', 'true');
+            } else {
+                cineIntro.classList.add('exiting');
+                cineIntro.classList.remove('show');
+                cineIntro.setAttribute('aria-hidden', 'true');
+                introExitTimer = setTimeout(() => {
+                    cineIntro.classList.remove('exiting');
+                    stopIntroScore();
+                }, 920);
+            }
         }
 
         document.getElementById('introStartBtn')?.addEventListener('click', runIntroTrailer);
